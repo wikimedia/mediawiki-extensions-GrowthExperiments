@@ -4,6 +4,7 @@ namespace GrowthExperiments\Mentorship;
 
 use GrowthExperiments\HelpPanel;
 use GrowthExperiments\Mentorship\Store\MentorStore;
+use MediaWiki\Notification\NotificationService;
 use MediaWiki\User\UserFactory;
 use MediaWiki\User\UserIdentity;
 use Psr\Log\LoggerInterface;
@@ -17,6 +18,7 @@ class ChangeMentorFactory {
 	private UserFactory $userFactory;
 	private IConnectionProvider $connectionProvider;
 	private HelpPanel $helpPanel;
+	private NotificationService $notificationService;
 
 	public function __construct(
 		LoggerInterface $logger,
@@ -24,7 +26,8 @@ class ChangeMentorFactory {
 		MentorStore $mentorStore,
 		HelpPanel $helpPanel,
 		UserFactory $userFactory,
-		IConnectionProvider $connectionProvider
+		IConnectionProvider $connectionProvider,
+		NotificationService $notificationService
 	) {
 		$this->logger = $logger;
 		$this->mentorManager = $mentorManager;
@@ -32,6 +35,7 @@ class ChangeMentorFactory {
 		$this->helpPanel = $helpPanel;
 		$this->userFactory = $userFactory;
 		$this->connectionProvider = $connectionProvider;
+		$this->notificationService = $notificationService;
 	}
 
 	public function newChangeMentor(
@@ -47,7 +51,8 @@ class ChangeMentorFactory {
 			$this->mentorStore,
 			$this->helpPanel,
 			$this->userFactory,
-			$this->connectionProvider
+			$this->connectionProvider,
+			$this->notificationService
 		);
 	}
 }

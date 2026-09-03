@@ -6,10 +6,11 @@ use GrowthExperiments\HelpPanel;
 use GrowthExperiments\HomepageHooks;
 use GrowthExperiments\Mentorship\Store\MentorStore;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Extension\Notifications\Model\Event;
 use MediaWiki\Logging\LogPage;
 use MediaWiki\Logging\ManualLogEntry;
-use MediaWiki\Registration\ExtensionRegistry;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\WikiNotification;
 use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
@@ -20,7 +21,7 @@ use Wikimedia\Rdbms\IConnectionProvider;
 
 class ChangeMentor {
 	private ?UserIdentity $mentor;
-	private ?UserIdentity $newMentor;
+	private UserIdentity $newMentor;
 	private ?User $menteeUser = null;
 
 	public function __construct(
@@ -32,7 +33,8 @@ class ChangeMentor {
 		private MentorStore $mentorStore,
 		private HelpPanel $helpPanel,
 		private UserFactory $userFactory,
-		private IConnectionProvider $connectionProvider
+		private IConnectionProvider $connectionProvider,
+		private NotificationService $notificationService
 	) {
 		$this->mentor = $mentor ? $mentor->getUserIdentity() : null;
 	}
@@ -156,42 +158,43 @@ class ChangeMentor {
 	 * @param string $reason Reason for the change
 	 */
 	protected function notify( string $reason ) {
-		if ( ExtensionRegistry::getInstance()->isLoaded( 'Echo' ) ) {
-			DeferredUpdates::addCallableUpdate( function () use ( $reason ) {
-				$this->logger->debug( 'Notify {mentee} about mentor change done by {performer}', [
-					'mentee' => $this->mentee,
-					'performer' => $this->performer,
-				] );
-				$extraData = [
-					'mentee' => $this->mentee->getId(),
-				];
-				if ( $this->mentor !== null && !$this->isHidden( $this->mentor ) ) {
-					$extraData['oldMentor'] = $this->mentor->getName();
-				}
-				Event::create( [
-					'type' => 'mentor-changed',
-					'title' => $this->getMenteeUser()->getUserPage(),
-					'extra' => $extraData,
-					'agent' => $this->newMentor,
-				] );
+		DeferredUpdates::addCallableUpdate( function () use ( $reason ) {
+			$this->logger->debug( 'Notify {mentee} about mentor change done by {performer}', [
+				'mentee' => $this->mentee,
+				'performer' => $this->performer,
+			] );
+			$extraData = [];
+			if ( $this->mentor !== null && !$this->isHidden( $this->mentor ) ) {
+				$extraData['oldMentor'] = $this->mentor->getName();
+			}
+			$this->notificationService->notify(
+				new WikiNotification(
+					'mentor-changed',
+					$this->getMenteeUser()->getUserPage(),
+					$this->newMentor,
+					$extraData
+				),
+				new RecipientSet( $this->mentee )
+			);
 
-				if (
-					$this->performer->equals( $this->newMentor ) &&
-					$this->mentor !== null
-				) {
-					// mentee was claimed, notify old mentor as well
-					Event::create( [
-						'type' => 'mentee-claimed',
-						'title' => $this->getMenteeUser()->getUserPage(),
-						'extra' => [
-							'mentor' => $this->mentor->getId(),
+			if (
+				$this->performer->equals( $this->newMentor ) &&
+				$this->mentor !== null
+			) {
+				// mentee was claimed, notify old mentor as well
+				$this->notificationService->notify(
+					new WikiNotification(
+						'mentee-claimed',
+						$this->getMenteeUser()->getUserPage(),
+						$this->performer,
+						[
 							'reason' => $reason,
-						],
-						'agent' => $this->performer,
-					] );
-				}
-			} );
-		}
+						]
+					),
+					new RecipientSet( $this->mentor )
+				);
+			}
+		} );
 	}
 
 	/**

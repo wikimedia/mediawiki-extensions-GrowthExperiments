@@ -12,7 +12,9 @@ use GrowthExperiments\UserImpact\ExpensiveUserImpact;
 use GrowthExperiments\UserImpact\UserImpactLookup;
 use MediaWiki\Config\Config;
 use MediaWiki\DomainEvent\DomainEventIngress;
-use MediaWiki\Extension\Notifications\Model\Event;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\AgentNotification;
 use MediaWiki\Page\Event\PageLatestRevisionChangedEvent;
 use MediaWiki\Page\Event\PageLatestRevisionChangedListener;
 use MediaWiki\Registration\ExtensionRegistry;
@@ -36,6 +38,7 @@ class NewcomerMilestoneIngress extends DomainEventIngress implements
 	private UserImpactLookup $userImpactLookup;
 	private Config $config;
 	private ConfigurationLoader $configurationLoader;
+	private NotificationService $notificationService;
 
 	/**
 	 * @param UserEditTracker $userEditTracker For edit count retrieval
@@ -43,28 +46,29 @@ class NewcomerMilestoneIngress extends DomainEventIngress implements
 	 * @param NewcomerTasksUserOptionsLookup $userOptionsLookup For task selection checking
 	 * @param UserImpactLookup $userImpactLookup For computed impact data
 	 * @param Config $config MediaWiki configuration
+	 * @param NotificationService $notificationService
 	 */
 	public function __construct(
 		UserEditTracker $userEditTracker,
 		ConfigurationLoader $configurationLoader,
 		NewcomerTasksUserOptionsLookup $userOptionsLookup,
 		UserImpactLookup $userImpactLookup,
-		Config $config
+		Config $config,
+		NotificationService $notificationService
 	) {
 		$this->userEditTracker = $userEditTracker;
 		$this->configurationLoader = $configurationLoader;
 		$this->userOptionsLookup = $userOptionsLookup;
 		$this->userImpactLookup = $userImpactLookup;
 		$this->config = $config;
+		$this->notificationService = $notificationService;
 	}
 
 	public function handlePageLatestRevisionChangedEvent(
 		PageLatestRevisionChangedEvent $event
 	): void {
-		$extensionRegistry = ExtensionRegistry::getInstance();
-		// Echo is needed for sending a notification,
 		// PageViewInfo is needed for adding the view count to the notification.
-		if ( !$extensionRegistry->isLoaded( 'Echo' ) || !$extensionRegistry->isLoaded( 'PageViewInfo' ) ) {
+		if ( !ExtensionRegistry::getInstance()->isLoaded( 'PageViewInfo' ) ) {
 			return;
 		}
 		$user = $event->getPerformer();
@@ -155,13 +159,12 @@ class NewcomerMilestoneIngress extends DomainEventIngress implements
 	private function createMilestoneNotification(
 		UserIdentity $user, int $threshold, ExpensiveUserImpact $userImpact
 	): void {
-		Event::create( [
-			'type' => 'newcomer-milestone-reached',
-			'agent' => $user,
-			'extra' => [
+		$this->notificationService->notify(
+			new AgentNotification( 'newcomer-milestone-reached', $user, [
 				'threshold' => $threshold,
 				'views-count' => array_sum( $userImpact->getDailyTotalViews() ),
-			],
-		] );
+			] ),
+			new RecipientSet( $user )
+		);
 	}
 }

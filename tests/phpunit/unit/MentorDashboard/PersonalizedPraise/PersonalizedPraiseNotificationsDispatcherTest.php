@@ -8,7 +8,11 @@ use GrowthExperiments\MentorDashboard\PersonalizedPraise\PersonalizedPraiseSetti
 use LogicException;
 use MediaWiki\Config\Config;
 use MediaWiki\Config\HashConfig;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\WikiNotification;
 use MediaWiki\SpecialPage\SpecialPageFactory;
+use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\User\UserIdentityValue;
 use MediaWikiUnitTestCase;
@@ -47,6 +51,28 @@ class PersonalizedPraiseNotificationsDispatcherTest extends MediaWikiUnitTestCas
 		return $personalizedPraiseSettingsMock;
 	}
 
+	private function getMockSpecialPageFactory( Title $title ) {
+		$specialPageFactoryMock = $this->createMock( SpecialPageFactory::class );
+		$specialPageFactoryMock->method( 'getTitleForAlias' )
+			->with( 'MentorDashboard' )
+			->willReturn( $title );
+		return $specialPageFactoryMock;
+	}
+
+	private function getMockNotificationService( bool $doesNotify, Title $title ) {
+		$notificationServiceMock = $this->createMock( NotificationService::class );
+		$notificationServiceMock->expects( $doesNotify ? $this->once() : $this->never() )
+			->method( 'notify' )
+			->willReturnCallback( function ( $notification, RecipientSet $recipients ) use ( $title ) {
+				$this->assertInstanceOf( WikiNotification::class, $notification );
+				$this->assertSame( 'new-praiseworthy-mentees', $notification->getType() );
+				$this->assertSame( $title, $notification->getTitle() );
+				$this->assertSame( $this->mentorUser, $notification->getAgent() );
+				$this->assertSame( [ $this->mentorUser ], $recipients->getRecipients() );
+			} );
+		return $notificationServiceMock;
+	}
+
 	private function getMockPersonalizedPraiseLogger( bool $doesLog ) {
 		$personalizedPraiseLoggerMock = $this->createMock( PersonalizedPraiseLogger::class );
 		$personalizedPraiseLoggerMock->expects( $doesLog ? $this->once() : $this->never() )
@@ -69,13 +95,15 @@ class PersonalizedPraiseNotificationsDispatcherTest extends MediaWikiUnitTestCas
 		string $consequence
 	) {
 		ConvertibleTimestamp::setFakeTime( '20230601123100' );
+		$title = $this->createMock( Title::class );
 
 		$dispatcher = new PersonalizedPraiseNotificationsDispatcher(
 			$this->getConfig(),
 			new HashBagOStuff(),
-			$this->createNoOpMock( SpecialPageFactory::class ),
+			$this->getMockSpecialPageFactory( $title ),
 			$this->getMockPersonalizedPraiseSettings( $frequency ),
-			$this->getMockPersonalizedPraiseLogger( $consequence === 'notification' )
+			$this->getMockPersonalizedPraiseLogger( $consequence === 'notification' ),
+			$this->getMockNotificationService( $consequence === 'notification', $title )
 		);
 		$dispatcherTesting = TestingAccessWrapper::newFromObject( $dispatcher );
 
@@ -122,13 +150,15 @@ class PersonalizedPraiseNotificationsDispatcherTest extends MediaWikiUnitTestCas
 		int $frequency
 	) {
 		ConvertibleTimestamp::setFakeTime( '20230601123100' );
+		$title = $this->createMock( Title::class );
 
 		$dispatcher = new PersonalizedPraiseNotificationsDispatcher(
 			$this->getConfig(),
 			new HashBagOStuff(),
-			$this->createNoOpMock( SpecialPageFactory::class ),
+			$this->getMockSpecialPageFactory( $title ),
 			$this->getMockPersonalizedPraiseSettings( $frequency, $hasPending ),
-			$this->getMockPersonalizedPraiseLogger( $expectedNotify )
+			$this->getMockPersonalizedPraiseLogger( $expectedNotify ),
+			$this->getMockNotificationService( $expectedNotify, $title )
 		);
 		$dispatcherTesting = TestingAccessWrapper::newFromObject( $dispatcher );
 

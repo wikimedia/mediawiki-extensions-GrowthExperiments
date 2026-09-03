@@ -77,24 +77,12 @@ class MentorHooks implements
 			'group' => 'positive',
 			'section' => 'alert',
 			'presentation-model' => EchoMentorChangePresentationModel::class,
-			AttributeManager::ATTR_LOCATORS => [
-				[
-					UserLocator::locateFromEventExtra( ... ),
-					[ 'mentee' ],
-				],
-			],
 		];
 		$notifications['mentee-claimed'] = [
 			'category' => 'ge-mentorship',
 			'group' => 'positive',
 			'section' => 'message',
 			'presentation-model' => EchoMenteeClaimPresentationModel::class,
-			AttributeManager::ATTR_LOCATORS => [
-				[
-					UserLocator::locateFromEventExtra( ... ),
-					[ 'mentor' ],
-				],
-			],
 		];
 		$notifications['new-praiseworthy-mentees'] = [
 			'category' => 'ge-mentorship',

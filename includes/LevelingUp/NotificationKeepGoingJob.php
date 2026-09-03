@@ -2,7 +2,9 @@
 
 namespace GrowthExperiments\LevelingUp;
 
-use MediaWiki\Extension\Notifications\Model\Event;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\WikiNotification;
 use MediaWiki\SpecialPage\SpecialPageFactory;
 use MediaWiki\Title\Title;
 use MediaWiki\User\UserIdentityLookup;
@@ -29,7 +31,8 @@ class NotificationKeepGoingJob extends AbstractDelayedNotificationJob {
 		StatsFactory $statsFactory,
 		private UserIdentityLookup $userIdentityLookup,
 		private SpecialPageFactory $specialPageFactory,
-		private LevelingUpManager $levelingUpManager
+		private LevelingUpManager $levelingUpManager,
+		private NotificationService $notificationService
 	) {
 		parent::__construct(
 			self::JOB_NAME, $params,
@@ -43,15 +46,18 @@ class NotificationKeepGoingJob extends AbstractDelayedNotificationJob {
 	public function run() {
 		$userIdentity = $this->userIdentityLookup->getUserIdentityByUserId( $this->params['userId'] );
 		if ( $userIdentity && $this->levelingUpManager->shouldSendKeepGoingNotification( $userIdentity ) ) {
-			Event::create( [
-				// Prior versions of the job did not have the param 'eventType', add some fallback (T405514)
-				'type' => $this->params['eventType'] ?? 'keep-going',
-				'title' => $this->specialPageFactory->getTitleForAlias( 'Homepage' ),
-				'extra' => [
-					'suggestededitcount' => $this->levelingUpManager->getSuggestedEditsCount( $userIdentity ),
-				],
-				'agent' => $userIdentity,
-			] );
+			$this->notificationService->notify(
+				new WikiNotification(
+					// Prior versions of the job did not have the param 'eventType', add some fallback (T405514)
+					$this->params['eventType'] ?? 'keep-going',
+					$this->specialPageFactory->getTitleForAlias( 'Homepage' ),
+					$userIdentity,
+					[
+						'suggestededitcount' => $this->levelingUpManager->getSuggestedEditsCount( $userIdentity ),
+					]
+				),
+				new RecipientSet( $userIdentity )
+			);
 			$this->measureNotificationDelay();
 		}
 		return true;

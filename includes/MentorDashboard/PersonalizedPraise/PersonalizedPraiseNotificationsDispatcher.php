@@ -4,7 +4,9 @@ namespace GrowthExperiments\MentorDashboard\PersonalizedPraise;
 
 use GrowthExperiments\EventLogging\PersonalizedPraiseLogger;
 use MediaWiki\Config\Config;
-use MediaWiki\Extension\Notifications\Model\Event;
+use MediaWiki\Notification\NotificationService;
+use MediaWiki\Notification\RecipientSet;
+use MediaWiki\Notification\Types\WikiNotification;
 use MediaWiki\SpecialPage\SpecialPageFactory;
 use MediaWiki\User\UserIdentity;
 use MediaWiki\Utils\MWTimestamp;
@@ -18,19 +20,22 @@ class PersonalizedPraiseNotificationsDispatcher {
 	private SpecialPageFactory $specialPageFactory;
 	private PersonalizedPraiseSettings $personalizedPraiseSettings;
 	private PersonalizedPraiseLogger $eventLogger;
+	private NotificationService $notificationService;
 
 	public function __construct(
 		Config $config,
 		BagOStuff $cache,
 		SpecialPageFactory $specialPageFactory,
 		PersonalizedPraiseSettings $personalizedPraiseSettings,
-		PersonalizedPraiseLogger $personalizedPraiseLogger
+		PersonalizedPraiseLogger $personalizedPraiseLogger,
+		NotificationService $notificationService
 	) {
 		$this->config = $config;
 		$this->cache = $cache;
 		$this->specialPageFactory = $specialPageFactory;
 		$this->personalizedPraiseSettings = $personalizedPraiseSettings;
 		$this->eventLogger = $personalizedPraiseLogger;
+		$this->notificationService = $notificationService;
 	}
 
 	private function makeLastNotifiedKey( UserIdentity $mentor ): string {
@@ -119,15 +124,14 @@ class PersonalizedPraiseNotificationsDispatcher {
 			return;
 		}
 
-		if ( !defined( 'MW_PHPUNIT_TEST' ) ) {
-			// Event::create accesses global state, avoid calling it when running the test
-			// suite.
-			Event::create( [
-				'type' => 'new-praiseworthy-mentees',
-				'title' => $this->specialPageFactory->getTitleForAlias( 'MentorDashboard' ),
-				'agent' => $mentor,
-			] );
-		}
+		$this->notificationService->notify(
+			new WikiNotification(
+				'new-praiseworthy-mentees',
+				$this->specialPageFactory->getTitleForAlias( 'MentorDashboard' ),
+				$mentor
+			),
+			new RecipientSet( $mentor )
+		);
 
 		$this->eventLogger->logNotified( $mentor );
 		$this->setLastNotified( $mentor, MWTimestamp::getInstance()->getTimestamp( TimestampFormat::MW ) );

@@ -220,7 +220,8 @@ return [
 			$geServices->getMentorStore(),
 			$geServices->getHelpPanel(),
 			$services->getUserFactory(),
-			$services->getConnectionProvider()
+			$services->getConnectionProvider(),
+			$services->getNotificationService()
 		);
 	},
 
@@ -902,7 +903,8 @@ return [
 			$services->getMainObjectStash(),
 			$services->getSpecialPageFactory(),
 			$geServices->getPersonalizedPraiseSettings(),
-			$geServices->getPersonalizedPraiseLogger()
+			$geServices->getPersonalizedPraiseLogger(),
+			$services->getNotificationService()
 		);
 	},
 

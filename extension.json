@@ -115,7 +115,8 @@
 				"StatsFactory",
 				"UserIdentityLookup",
 				"SpecialPageFactory",
-				"GrowthExperimentsLevelingUpManager"
+				"GrowthExperimentsLevelingUpManager",
+				"NotificationService"
 			]
 		},
 		"notificationGetStartedJob": {
@@ -124,7 +125,8 @@
 				"StatsFactory",
 				"UserIdentityLookup",
 				"SpecialPageFactory",
-				"GrowthExperimentsLevelingUpManager"
+				"GrowthExperimentsLevelingUpManager",
+				"NotificationService"
 			]
 		},
 		"notificationReEngageJob": {
@@ -133,7 +135,8 @@
 				"StatsFactory",
 				"UserIdentityLookup",
 				"SpecialPageFactory",
-				"GrowthExperimentsLevelingUpManager"
+				"GrowthExperimentsLevelingUpManager",
+				"NotificationService"
 			]
 		}
 	},
@@ -658,7 +661,8 @@
 				"GrowthExperimentsNewcomerTasksConfigurationLoader",
 				"GrowthExperimentsNewcomerTasksUserOptionsLookup",
 				"GrowthExperimentsUserImpactLookup_Computed",
-				"MainConfig"
+				"MainConfig",
+				"NotificationService"
 			]
 		}
 	],

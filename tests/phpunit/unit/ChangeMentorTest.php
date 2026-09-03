@@ -8,6 +8,7 @@ use GrowthExperiments\Mentorship\ChangeMentor;
 use GrowthExperiments\Mentorship\IMentorManager;
 use GrowthExperiments\Mentorship\Mentor;
 use GrowthExperiments\Mentorship\Store\MentorStore;
+use MediaWiki\Notification\NotificationService;
 use MediaWiki\Status\Status;
 use MediaWiki\User\User;
 use MediaWiki\User\UserFactory;
@@ -45,7 +46,8 @@ class ChangeMentorTest extends MediaWikiUnitTestCase {
 				$this->createNoOpMock( MentorStore::class ),
 				$this->createNoOpMock( HelpPanel::class ),
 				$this->createNoOpMock( UserFactory::class ),
-				$this->createMock( IConnectionProvider::class )
+				$this->createMock( IConnectionProvider::class ),
+				$this->createMock( NotificationService::class )
 			)
 		);
 	}
@@ -91,7 +93,8 @@ class ChangeMentorTest extends MediaWikiUnitTestCase {
 			$this->createMock( MentorStore::class ),
 			$this->createNoOpMock( HelpPanel::class ),
 			$this->getMockUserFactory(),
-			$connProvider
+			$connProvider,
+			$this->createMock( NotificationService::class )
 		);
 		$this->assertNotFalse( $changeMentor->wasMentorChanged() );
 	}
@@ -114,7 +117,8 @@ class ChangeMentorTest extends MediaWikiUnitTestCase {
 			$this->createMock( MentorStore::class ),
 			$this->createNoOpMock( HelpPanel::class ),
 			$this->getMockUserFactory(),
-			$this->createMock( IConnectionProvider::class )
+			$this->createMock( IConnectionProvider::class ),
+			$this->createMock( NotificationService::class )
 		);
 		$changeMentorWrapper = TestingAccessWrapper::newFromObject( $changeMentor );
 		$changeMentorWrapper->newMentor = $this->getUserMock( 'NewMentor', 4 );
@@ -141,7 +145,8 @@ class ChangeMentorTest extends MediaWikiUnitTestCase {
 			$this->createMock( MentorStore::class ),
 			$this->createNoOpMock( HelpPanel::class ),
 			$this->getMockUserFactory(),
-			$this->createMock( IConnectionProvider::class )
+			$this->createMock( IConnectionProvider::class ),
+			$this->createMock( NotificationService::class )
 		);
 		$changeMentorWrapper = TestingAccessWrapper::newFromObject( $changeMentor );
 		$changeMentorWrapper->newMentor = $this->getUserMock( 'NewMentor', 4 );
@@ -168,7 +173,8 @@ class ChangeMentorTest extends MediaWikiUnitTestCase {
 			$this->createMock( MentorStore::class ),
 			$this->createNoOpMock( HelpPanel::class ),
 			$this->getMockUserFactory(),
-			$this->createMock( IConnectionProvider::class )
+			$this->createMock( IConnectionProvider::class ),
+			$this->createMock( NotificationService::class )
 		);
 		$changeMentorWrapper = TestingAccessWrapper::newFromObject( $changeMentor );
 		$changeMentorWrapper->newMentor = $this->getUserMock( 'SameMentor', 3 );
@@ -196,7 +202,8 @@ class ChangeMentorTest extends MediaWikiUnitTestCase {
 			$this->createMock( MentorStore::class ),
 			$this->createNoOpMock( HelpPanel::class ),
 			$this->getMockUserFactory(),
-			$this->createMock( IConnectionProvider::class )
+			$this->createMock( IConnectionProvider::class ),
+			$this->createMock( NotificationService::class )
 		);
 		$status = $changeMentor->execute( $this->getUserMock( 'SameMentor', 3 ), 'test' );
 		$this->assertStatusError( 'growthexperiments-homepage-claimmentee-already-mentor', $status );
@@ -257,7 +264,8 @@ class ChangeMentorTest extends MediaWikiUnitTestCase {
 			$mentorStoreMock,
 			$this->createNoOpMock( HelpPanel::class ),
 			$this->getMockUserFactory(),
-			$this->createMock( IConnectionProvider::class )
+			$this->createMock( IConnectionProvider::class ),
+			$this->createMock( NotificationService::class )
 		);
 		$changeMentor->isMentorshipEnabled = $isMentorshipEnabled;
 
