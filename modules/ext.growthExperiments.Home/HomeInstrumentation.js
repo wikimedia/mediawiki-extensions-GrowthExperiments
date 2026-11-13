@@ -38,12 +38,17 @@ function createHomeModuleInstrumentation( moduleElementId, elementFriendlyName )
 	/**
 	 * @param {string} friendlyName The element_friendly_name of the clicked element
 	 * @param {?Object} [context] More data for action_context
+	 * @param {?string} actionSubtype
 	 */
-	instrumentation.sendClick = ( friendlyName, context = null ) => {
+	instrumentation.sendClick = ( friendlyName, context = null, actionSubtype = null ) => {
 		const interactionData = {
 			// eslint-disable-next-line camelcase
 			element_friendly_name: friendlyName,
 		};
+		if ( actionSubtype !== null ) {
+			// eslint-disable-next-line camelcase
+			interactionData.action_subtype = actionSubtype;
+		}
 		if ( context !== null ) {
 			// eslint-disable-next-line camelcase
 			interactionData.action_context = JSON.stringify( context );
@@ -55,16 +60,17 @@ function createHomeModuleInstrumentation( moduleElementId, elementFriendlyName )
 	 * @param {Object} [context] More data for action_context
 	 */
 	instrumentation.sendModuleReady = ( context = {} ) => {
-		instrumentation.send( 'module_ready', {
+		instrumentation.send( 'module_ready',
+			{
 			// eslint-disable-next-line camelcase
-			action_context: JSON.stringify( Object.assign(
+				action_context: JSON.stringify( Object.assign(
 				// eslint-disable-next-line camelcase
-				{ ready_ms: Math.round( performance.now() ) },
-				context,
-			) ),
-			// eslint-disable-next-line camelcase
-			element_friendly_name: elementFriendlyName,
-		} );
+					{ ready_ms: Math.round( performance.now() ) },
+					context,
+				) ),
+				// eslint-disable-next-line camelcase
+				element_friendly_name: elementFriendlyName,
+			} );
 	};
 
 	/**

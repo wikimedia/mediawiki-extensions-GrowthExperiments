@@ -72,7 +72,7 @@ module.exports = exports = defineComponent( {
 			default: false,
 		},
 	},
-	emits: [ 'update:open', 'saved' ],
+	emits: [ 'update:open', 'saved', 'selector-dismiss' ],
 	setup( props, { emit } ) {
 		const tasksStore = rootStore.newcomerTasks;
 		const filtersStore = tasksStore.filters;
@@ -183,6 +183,7 @@ module.exports = exports = defineComponent( {
 			// The count is for the discarded selection. Remove it, and stop a lookup that has
 			// not finished, so that the dialog does not show it when it opens again.
 			resetTaskCount();
+			emit( 'selector-dismiss' );
 		} );
 
 		const isMobile = mw.config.get( 'skin' ) === 'minerva';

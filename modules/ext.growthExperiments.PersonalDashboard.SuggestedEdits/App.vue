@@ -10,8 +10,8 @@
 		<!-- The no match notice also tells the user to select interests. -->
 		<interests-notice
 			v-if="showInterestsNotice && !showNoMatchNotice"
-			@select-interests="openPanel = 'interests'"
-			@dismiss="onInterestsNoticeDismissed"></interests-notice>
+			@select-interests="onSelectInterestsButtonClick"
+			@dismiss="userDismissesInterestsNotice"></interests-notice>
 
 		<welcome-back-dialog
 			v-model:open="showWelcomeBack"
@@ -89,7 +89,8 @@
 				:get-saved-count="getSavedCount"
 				:exclude-exceeded-quota-task-types="true"
 				@update:open="closeInterestSelectorPanel"
-				@saved="onInterestsSaved"></interest-selector-dialog>
+				@saved="onInterestsSaved"
+				@selector-dismiss="onSelectorDismiss"></interest-selector-dialog>
 		</module-header-menu>
 	</teleport>
 </template>
@@ -264,20 +265,21 @@ module.exports = exports = defineComponent( {
 		const selectedTaskTypeCount = ref( selectedTaskTypes.length );
 		const taskTypesIcon = ref( getTaskTypesMenuIcon( selectedTaskTypes ) );
 
+		let entrypointToInterestSelection = '';
 		const selectedInterestCount = ref( newcomerTasks.filters.getSelectedInterests().length );
-
-		// Only Special:Home sets the action, so other dashboards never show the notice.
-		const showInterestsNotice = ref(
-			INTERESTS_NOTICE_ACTIONS.includes( mw.config.get( 'wgGEHomeOnboardingAction' ) ),
-		);
 
 		// The dialog saves that the user saw it.
 		const showWelcomeBack = ref( mw.config.get( 'wgGEHomeOnboardingAction' ) === WELCOME_BACK_ACTION );
-
-		// The task type stays set when the dialog closes, so the text does not
-		// disappear while the dialog fades out.
-		const showQualityGate = ref( false );
-		const qualityGateTaskType = ref( null );
+		const hasSeenWelcomeBackDialog = mw.config.get( 'wgGEHomeOnboardingAction' ) === WELCOME_BACK_ACTION;
+		if ( showWelcomeBack.value ) {
+			instrumentation.send( 'impression',
+				/* eslint-disable-next-line camelcase */
+				{ element_friendly_name: 'module_suggested_edits_welcome_back_dialog',
+					/* eslint-disable-next-line camelcase */
+					action_context: JSON.stringify( getContextData() ) },
+				[ 'mediawiki_skin', 'mediawiki_site_content_language' ],
+			);
+		}
 
 		// True when no suggested edits matched the selection in the last load, which
 		// ended with no error. Then the feed shows fallback items or none. A load
@@ -290,6 +292,27 @@ module.exports = exports = defineComponent( {
 		);
 		const showNoMatchNotice = computed( () => hasNoMatch.value && !noMatchNoticeDismissed.value );
 		const noMatchNotice = ref( null );
+		// Only Special:Home sets the action, so other dashboards never show the notice.
+		const showInterestsNotice = ref(
+			INTERESTS_NOTICE_ACTIONS.includes( mw.config.get( 'wgGEHomeOnboardingAction' ) ),
+		);
+		if ( showInterestsNotice.value && !showNoMatchNotice.value ) {
+			instrumentation.send( 'impression',
+				{
+					/* eslint-disable camelcase */
+					element_friendly_name: 'module_suggested_edits_interests_notice',
+					action_context: JSON.stringify( getContextData() ),
+					action_source: 'above_fold',
+					/* eslint-enable camelcase */
+				},
+				[ 'mediawiki_skin', 'mediawiki_site_content_language' ],
+			);
+		}
+
+		// The task type stays set when the dialog closes, so the text does not
+		// disappear while the dialog fades out.
+		const showQualityGate = ref( false );
+		const qualityGateTaskType = ref( null );
 
 		// When the notice goes, it can hold the focus: the user dismissed it, or a
 		// dialog opened from it gave the focus back to it. Without the notice the
@@ -313,13 +336,24 @@ module.exports = exports = defineComponent( {
 
 		function onThreeDotMenuOpen() {
 			shouldPopoverBeOpen.value = false;
-			instrumentation.sendClick( 'module_suggested_edits_options' );
+			instrumentation.sendClick( 'module_suggested_edits_options',
+				getContextData() );
 		}
 
 		const possiblyShowPopover = () => {
 			if ( !popoverDismissed.value && popoverPending ) {
 				shouldPopoverBeOpen.value = true;
 				popoverPending = false;
+				instrumentation.send( 'impression',
+					{
+						/* eslint-disable camelcase */
+						element_friendly_name: 'module_suggested_edits_interests_popover',
+						action_context: JSON.stringify( getContextData() ),
+						action_source: 'above_fold',
+						/* eslint-enable camelcase */
+					},
+					[ 'mediawiki_skin', 'mediawiki_site_content_language' ],
+				);
 			}
 		};
 
@@ -336,17 +370,35 @@ module.exports = exports = defineComponent( {
 			} );
 		};
 
+		function getContextData() {
+			/* eslint-disable camelcase */
+			return {
+				entrypoint_to_interest_selection: entrypointToInterestSelection,
+				has_seen_welcome_back_dialog: hasSeenWelcomeBackDialog,
+			};
+			/* eslint-enable camelcase */
+		}
+
 		const onInterestsNoticeDismissed = () => {
 			popoverPending = true;
 			showInterestsNotice.value = false;
 			hideInterestsNotice();
 			possiblyShowPopover();
+
 			new mw.Api().saveOption( INTERESTS_NOTICE_INTERACTED_PREF, 1 ).catch( ( error ) => {
 				mw.errorLogger.logError(
 					new Error( 'Unable to save the interests notice dismissal: ' + error ),
 					'error.growthexperiments',
 				);
 			} );
+		};
+
+		const userDismissesInterestsNotice = () => {
+			instrumentation.sendClick(
+				'module_suggested_edits_interests_notice_dismiss',
+				getContextData(),
+			);
+			onInterestsNoticeDismissed();
 		};
 
 		const closePanel = () => {
@@ -387,6 +439,9 @@ module.exports = exports = defineComponent( {
 					'error.growthexperiments',
 				);
 			} );
+			instrumentation.sendClick( 'module_suggested_edits_interests_popover',
+				getContextData(),
+				'submit' );
 		};
 
 		function sendModuleShownOnceWhenVisible() {
@@ -402,6 +457,10 @@ module.exports = exports = defineComponent( {
 					task_types: selectedTaskTypeCount.value,
 					// eslint-disable-next-line camelcase
 					has_error: feedState.error !== null,
+					// eslint-disable-next-line camelcase
+					entrypoint_to_interest_selection: entrypointToInterestSelection,
+					// eslint-disable-next-line camelcase
+					has_seen_welcome_back_dialog: hasSeenWelcomeBackDialog,
 				},
 			);
 		}
@@ -427,13 +486,27 @@ module.exports = exports = defineComponent( {
 		);
 
 		/**
+		 * fires when the Select Interests button is clicked in the interests notice
+		 */
+		function onSelectInterestsButtonClick() {
+			entrypointToInterestSelection = 'suggested-edits-select-interests-button';
+			instrumentation.sendClick( 'module_suggested_edits_select_interests_button', getContextData(), 'submit' );
+			openPanel.value = 'interests';
+		}
+
+		/**
 		 * @param {string} menuValue
 		 */
 		function onThreeDotMenuItemSelect( menuValue ) {
+			entrypointToInterestSelection = 'suggested-edits-three-dot-menu';
 			if ( menuValue === 'interests' ) {
-				instrumentation.sendClick( 'module_suggested_edits_option_interests' );
+				instrumentation.sendClick(
+					'module_suggested_edits_option_interests',
+					getContextData() );
 			} else if ( menuValue === 'taskTypes' ) {
-				instrumentation.sendClick( 'module_suggested_edits_option_types' );
+				instrumentation.sendClick(
+					'module_suggested_edits_option_types',
+					getContextData() );
 			}
 			openPanel.value = menuValue;
 		}
@@ -456,6 +529,7 @@ module.exports = exports = defineComponent( {
 
 		return {
 			defaultPopoverAction,
+			onSelectInterestsButtonClick,
 			onThreeDotMenuOpen,
 			onThreeDotMenuItemSelect,
 			onTaskCardClick,
@@ -479,7 +553,12 @@ module.exports = exports = defineComponent( {
 			showWelcomeBack,
 			closeInterestSelectorPanel,
 			openInterestsFromWelcomeBack: () => {
+				entrypointToInterestSelection = 'module_suggested_edits_welcome_back_dialog';
 				showWelcomeBack.value = false;
+				instrumentation.sendClick(
+					'module_suggested_edits_welcome_back_dialog_interest_selector_btn',
+					getContextData(),
+				);
 				openPanel.value = 'interests';
 			},
 			onTaskTypesSaved: () => {
@@ -489,7 +568,12 @@ module.exports = exports = defineComponent( {
 				load( FULL_LIMIT ).then( () => {
 					sendModuleShownOnceWhenVisible();
 				} );
-				instrumentation.sendClick( 'module_suggested_edits_option_types_done' );
+				instrumentation.sendClick( 'module_suggested_edits_option_types_done',
+					/* eslint-disable-next-line camelcase */
+					{ has_seen_welcome_back_dialog: hasSeenWelcomeBackDialog }, 'submit' );
+			},
+			onSelectorDismiss: () => {
+				instrumentation.sendClick( 'module_suggested_edits_interest_selector_closed', getContextData() );
 			},
 			// The dialog saves the interests, and the API reads them for itself, so the
 			// feed only has to ask again. Start the load now, so that the feed shows the
@@ -504,12 +588,20 @@ module.exports = exports = defineComponent( {
 					hideInterestsNotice();
 					possiblyShowPopover();
 				}
+
 				load( FULL_LIMIT, saving ).then( () => {
 					sendModuleShownOnceWhenVisible();
 				} );
-				instrumentation.sendClick( 'module_suggested_edits_option_interests_done' );
+				instrumentation.sendClick( 'module_suggested_edits_option_interests_done',
+					/* eslint-disable camelcase */
+					{ saved_interests_count: newcomerTasks.filters.getSelectedInterests().length,
+						user_motivation: mw.user.options.get( 'growthexperiments-account-setup-motivation' ),
+						...getContextData(),
+					},
+					'submit' );
+				/* eslint-enable camelcase */
 			},
-			onInterestsNoticeDismissed,
+			userDismissesInterestsNotice,
 			menuItems: computed( () => [
 				{
 					value: 'interests',

@@ -104,6 +104,7 @@ const mockInstrumentation = {
 	recordModuleShownAfterVisibleOnce: jest.fn(),
 	sendClick: jest.fn(),
 	sendModuleReady: jest.fn(),
+	send: jest.fn(),
 };
 
 /**
@@ -465,10 +466,21 @@ describe( 'App instrumentation', () => {
 		return wrapper.findComponent( { name: 'ModuleHeaderMenu' } );
 	}
 
+	/**
+	 * @param {Object} wrapper
+	 * @return {Object} the wrapper of the no interests notice
+	 */
+	function interestsNotice( wrapper ) {
+		return wrapper.findComponent( { name: 'InterestsNotice' } );
+	}
+
 	beforeEach( () => {
+		mockSaveOption.mockReset().mockResolvedValue( {} );
+		global.mw.Api = jest.fn( () => ( { saveOption: mockSaveOption } ) );
 		mockLoad.mockClear();
 		mockInstrumentation.recordModuleShownAfterVisibleOnce.mockClear();
 		mockInstrumentation.sendClick.mockClear();
+		mockInstrumentation.send.mockClear();
 		mockInstrumentation.sendModuleReady.mockClear();
 		mockFilters.getSelectedInterests.mockReturnValue( [ 'Dandelion', 'Tulip' ] );
 		mockFilters.getSelectedTaskTypes.mockReturnValue( [ 'copyedit' ] );
@@ -477,6 +489,71 @@ describe( 'App instrumentation', () => {
 	afterEach( () => {
 		mockFeedState.items = [];
 		mockFeedState.error = null;
+	} );
+
+	it( 'does not log an impression for the welcome back dialog when the dialog is hidden', async () => {
+		const wrapper = mountApp();
+		await wrapper.vm.$nextTick();
+
+		expect( mockInstrumentation.send ).not.toHaveBeenCalledWith(
+			'impression',
+			/* eslint-disable camelcase */
+			{ element_friendly_name: 'module_suggested_edits_welcome_back_dialog',
+				action_context: {
+					entrypoint_to_interest_selection: '',
+					has_seen_welcome_back_dialog: false,
+				},
+				/* eslint-enable camelcase */
+			},
+			[ 'mediawiki_skin', 'mediawiki_site_content_language' ] );
+	} );
+
+	it( 'dismissing the show-no-interests-notice logs click', async () => {
+		const wrapper = mountApp( 'show-no-interests-notice' );
+		await wrapper.find( '.growthexperiments-interests-notice__button' ).trigger( 'click' );
+		interestsNotice( wrapper ).vm.$emit( 'dismiss' );
+		await wrapper.vm.$nextTick();
+
+		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith(
+			'module_suggested_edits_interests_notice_dismiss',
+			/* eslint-disable camelcase */
+			{
+				entrypoint_to_interest_selection: 'suggested-edits-select-interests-button',
+				has_seen_welcome_back_dialog: false,
+			},
+			/* eslint-enable camelcase */
+		);
+	} );
+
+	it( 'logs a popover impression', async () => {
+		const wrapper = mountApp( 'show-no-interests-notice' );
+		await wrapper.find( '.growthexperiments-interests-notice__button' ).trigger( 'click' );
+		interestsNotice( wrapper ).vm.$emit( 'dismiss' );
+		await wrapper.vm.$nextTick();
+
+		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith(
+			'module_suggested_edits_interests_notice_dismiss',
+			/* eslint-disable camelcase */
+			{
+				entrypoint_to_interest_selection: 'suggested-edits-select-interests-button',
+				has_seen_welcome_back_dialog: false,
+			},
+			/* eslint-enable camelcase */
+		);
+		expect( mockInstrumentation.send ).toHaveBeenCalledWith(
+			'impression',
+			/* eslint-disable camelcase */
+			{
+				element_friendly_name: 'module_suggested_edits_interests_popover',
+				action_context: JSON.stringify( {
+					entrypoint_to_interest_selection: 'suggested-edits-select-interests-button',
+					has_seen_welcome_back_dialog: false,
+				} ),
+				action_source: 'above_fold',
+			},
+			/* eslint-enable camelcase */
+			[ 'mediawiki_skin', 'mediawiki_site_content_language' ],
+		);
 	} );
 
 	it( 'sends module_ready and module_shown after the feed loads', async () => {
@@ -489,14 +566,15 @@ describe( 'App instrumentation', () => {
 		expect( mockInstrumentation.sendModuleReady ).toHaveBeenCalledTimes( 1 );
 		expect( mockInstrumentation.recordModuleShownAfterVisibleOnce ).toHaveBeenCalledTimes( 1 );
 		expect( mockInstrumentation.recordModuleShownAfterVisibleOnce ).toHaveBeenCalledWith( {
-			// eslint-disable-next-line camelcase
+			/* eslint-disable camelcase */
 			has_suggestions: false,
 			fallback: 'none_found',
 			interests: 2,
-			// eslint-disable-next-line camelcase
 			task_types: 1,
-			// eslint-disable-next-line camelcase
 			has_error: false,
+			entrypoint_to_interest_selection: '',
+			has_seen_welcome_back_dialog: false,
+			/* eslint-enable camelcase */
 		} );
 	} );
 
@@ -537,7 +615,13 @@ describe( 'App instrumentation', () => {
 
 		headerMenu( wrapper ).vm.$emit( 'menu-open' );
 
-		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith( 'module_suggested_edits_options' );
+		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith( 'module_suggested_edits_options',
+			{
+				/* eslint-disable camelcase */
+				entrypoint_to_interest_selection: '',
+				has_seen_welcome_back_dialog: false,
+				/* eslint-enable camelcase */
+			} );
 		expect( wrapper.vm.shouldPopoverBeOpen ).toBe( false );
 	} );
 
@@ -550,7 +634,13 @@ describe( 'App instrumentation', () => {
 		headerMenu( wrapper ).vm.$emit( 'select', menuValue );
 
 		expect( mockInstrumentation.sendClick ).toHaveBeenCalledTimes( 1 );
-		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith( friendlyName );
+		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith( friendlyName,
+			{
+				/* eslint-disable camelcase */
+				entrypoint_to_interest_selection: 'suggested-edits-three-dot-menu',
+				has_seen_welcome_back_dialog: false,
+				/* eslint-enable camelcase */
+			} );
 	} );
 
 	it( 'sends no click when the user selects the about menu item', () => {
@@ -588,16 +678,20 @@ describe( 'App instrumentation', () => {
 
 		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith(
 			'module_suggested_edits_option_types_done',
+			// eslint-disable-next-line camelcase
+			{ has_seen_welcome_back_dialog: false },
+			'submit',
 		);
 		expect( mockInstrumentation.recordModuleShownAfterVisibleOnce ).toHaveBeenCalledWith( {
-			// eslint-disable-next-line camelcase
+			/* eslint-disable camelcase */
 			has_suggestions: false,
 			fallback: 'none_found',
 			interests: 2,
-			// eslint-disable-next-line camelcase
 			task_types: 3,
-			// eslint-disable-next-line camelcase
 			has_error: false,
+			entrypoint_to_interest_selection: '',
+			has_seen_welcome_back_dialog: false,
+			/* eslint-enable camelcase */
 		} );
 		expect( mockInstrumentation.sendModuleReady ).toHaveBeenCalledTimes( 1 );
 	} );
@@ -613,16 +707,25 @@ describe( 'App instrumentation', () => {
 
 		expect( mockInstrumentation.sendClick ).toHaveBeenCalledWith(
 			'module_suggested_edits_option_interests_done',
+			/* eslint-disable camelcase */
+			{
+				saved_interests_count: 1,
+				entrypoint_to_interest_selection: '',
+				has_seen_welcome_back_dialog: false,
+			},
+			/* eslint-enable camelcase */
+			'submit',
 		);
 		expect( mockInstrumentation.recordModuleShownAfterVisibleOnce ).toHaveBeenCalledWith( {
-			// eslint-disable-next-line camelcase
+			/* eslint-disable camelcase */
 			has_suggestions: false,
 			fallback: 'none_found',
 			interests: 1,
-			// eslint-disable-next-line camelcase
 			task_types: 1,
-			// eslint-disable-next-line camelcase
 			has_error: false,
+			entrypoint_to_interest_selection: '',
+			has_seen_welcome_back_dialog: false,
+			/* eslint-enable camelcase */
 		} );
 		expect( mockInstrumentation.sendModuleReady ).toHaveBeenCalledTimes( 1 );
 	} );

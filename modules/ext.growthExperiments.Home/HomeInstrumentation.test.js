@@ -165,6 +165,37 @@ describe( 'createHomeModuleInstrumentation', () => {
 		);
 	} );
 
+	it( 'sends action_subtype when action_subtype exists', () => {
+		const instrumentation = newInstrumentation();
+		const sender = newEventSender();
+		instrumentation( sender );
+
+		instrumentation.sendClick( 'friendly_module_name', { foo: 'bar' }, 'submit' );
+
+		expect( sender.send ).toHaveBeenCalledWith(
+			'click',
+			// eslint-disable-next-line camelcase
+			{ element_friendly_name: 'friendly_module_name', action_subtype: 'submit', action_context: JSON.stringify( { foo: 'bar' } ) },
+			[],
+		);
+	} );
+
+	it( 'does not send action_subtype when action_subtype is null', () => {
+		const instrumentation = newInstrumentation();
+		const sender = newEventSender();
+		instrumentation( sender );
+
+		instrumentation.sendClick( 'friendly_module_name', { foo: 'bar' } );
+
+		expect( sender.send ).toHaveBeenCalledWith(
+			'click',
+			// eslint-disable-next-line camelcase
+			{ element_friendly_name: 'friendly_module_name', action_context: JSON.stringify( { foo: 'bar' } ) },
+			[],
+		);
+
+	} );
+
 	describe( 'sendModuleReady', () => {
 		beforeEach( () => {
 			jest.spyOn( performance, 'now' ).mockReturnValue( 1234.6 );
