@@ -573,7 +573,6 @@
 		],
 		"ResourceLoaderRegisterModules": "tour",
 		"SpecialContributionsBeforeMainOutput": "homepage",
-		"SidebarBeforeOutput": "homepage",
 		"SiteNoticeAfter": [
 			"homepage",
 			"tour"
@@ -1226,15 +1225,6 @@
 			],
 			"styles": [
 				"index.less"
-			]
-		},
-		"ext.growthExperiments.mobileMenu.icons": {
-			"class": "MediaWiki\\ResourceLoader\\OOUIIconPackModule",
-			"selectorWithoutVariant": ".minerva-icon.minerva-icon--{name}",
-			"useMaskImage": true,
-			"defaultColor": "#54595d",
-			"icons": [
-				"newspaper"
 			]
 		},
 		"ext.growthExperiments.SuggestedEditSession": {

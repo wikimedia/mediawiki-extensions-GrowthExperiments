@@ -64,7 +64,6 @@ use MediaWiki\RecentChanges\Hook\RecentChange_saveHook;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader as RL;
 use MediaWiki\ResourceLoader\Hook\ResourceLoaderExcludeUserOptionsHook;
-use MediaWiki\Skin\Hook\SidebarBeforeOutputHook;
 use MediaWiki\Skin\Hook\SiteNoticeAfterHook;
 use MediaWiki\Skin\Hook\SkinTemplateNavigation__UniversalHook;
 use MediaWiki\Skin\Skin;
@@ -103,7 +102,6 @@ class HomepageHooks implements
 	SpecialPage_initListHook,
 	BeforePageDisplayHook,
 	SkinTemplateNavigation__UniversalHook,
-	SidebarBeforeOutputHook,
 	GetPreferencesHook,
 	ResourceLoaderExcludeUserOptionsHook,
 	LocalUserCreatedHook,
@@ -327,11 +325,6 @@ class HomepageHooks implements
 		}
 
 		$isSuggestedEditsEnabled = SuggestedEdits::isEnabledForAnyone( $context->getConfig() );
-		if (
-			Util::isMobile( $skin )
-		) {
-			$out->addModuleStyles( 'ext.growthExperiments.mobileMenu.icons' );
-		}
 		if ( $context->getTitle()->inNamespaces( NS_MAIN, NS_TALK ) &&
 			$isSuggestedEditsEnabled
 		) {
@@ -918,41 +911,6 @@ class HomepageHooks implements
 			$links['user-page'] = [
 					'homepage' => $userItem,
 			] + $links['user-page'];
-		}
-	}
-
-	/**
-	 * Helper method to update the "Home" menu entry in the Mobile Menu.
-	 *
-	 * We want "Home" to read "Main Page", because Special:Homepage is intended to be "Home"
-	 * for users with Growth features.
-	 */
-	private function updateHomeMenuEntry( array &$sidebar ) {
-		foreach ( $sidebar['navigation'] ?? [] as $key => $item ) {
-			$id = $item['id'] ?? null;
-			if ( $id === 'n-mainpage-description' ) {
-				// MinervaNeue's BuilderUtil::getDiscoveryTools will override 'text'
-				// with the message key set in 'msg'.
-				$item['msg'] = 'mainpage-nstab';
-				$item['icon'] = 'newspaper';
-				$sidebar['navigation'][$key] = $item;
-			}
-		}
-	}
-
-	/**
-	 * @inheritDoc
-	 */
-	public function onSidebarBeforeOutput( $skin, &$sidebar ): void {
-		if ( !Util::isMobile( $skin ) ) {
-			return;
-		}
-		$user = $skin->getUser();
-		if ( !self::isHomepageEnabled( $user ) ) {
-			return;
-		}
-		if ( $this->userHasPersonalToolsPrefEnabled( $user ) ) {
-			$this->updateHomeMenuEntry( $sidebar );
 		}
 	}
 
