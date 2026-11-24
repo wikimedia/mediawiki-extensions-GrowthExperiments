@@ -89,6 +89,20 @@ describe( 'InterestSelectorDialog', () => {
 		await flushPromises();
 	}
 
+	describe( 'the task types over their daily limit', () => {
+		it( 'are in the count by default', async () => {
+			await mountOpenDialog();
+
+			expect( mockFetchTasks.mock.lastCall[ 2 ].excludeExceededQuotaTaskTypes ).toBe( false );
+		} );
+
+		it( 'are not in the count when the parent asks for that', async () => {
+			await mountOpenDialog( { excludeExceededQuotaTaskTypes: true } );
+
+			expect( mockFetchTasks.mock.lastCall[ 2 ].excludeExceededQuotaTaskTypes ).toBe( true );
+		} );
+	} );
+
 	it( 'shows that it is finding suggested edits in the footer before the count is known', async () => {
 		await mountOpenDialog();
 		expect( wrapper.find( announcerSelector ).exists() ).toBe( true );

@@ -86,6 +86,7 @@
 				:stacked-actions="true"
 				:open="openPanel === 'interests'"
 				:get-saved-count="getSavedCount"
+				:exclude-exceeded-quota-task-types="true"
 				@update:open="closeInterestSelectorPanel"
 				@saved="onInterestsSaved"></interest-selector-dialog>
 		</module-header-menu>

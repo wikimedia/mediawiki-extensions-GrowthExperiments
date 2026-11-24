@@ -125,6 +125,12 @@
 	 *   constructor.
 	 * @param {number[]} [config.excludePageIds] List of page IDs to exclude in query performed
 	 *   in ElasticSearch.
+	 * @param {boolean} [config.excludeExceededQuotaTaskTypes] Leave out the task types whose
+	 *   daily limit the user reached. The API removes them before the search, so the count does
+	 *   not include them. NewcomerTasksStore.fetchTasks() has an option with the same name, but
+	 *   that option removes the tasks from the response, and the count stays the same. The
+	 *   store does not give its option to this method. Do not change that without a check of
+	 *   the counts and the cache use on Special:Homepage and after an edit.
 	 *
 	 * @return {jQuery.Promise<{count: number, tasks: Array<mw.libs.ge.TaskData>}>} An abortable
 	 *   promise with three fields:
@@ -198,6 +204,9 @@
 		}
 		if ( config.excludePageIds && config.excludePageIds.length ) {
 			apiParams.ggtexcludepageids = config.excludePageIds;
+		}
+		if ( config.excludeExceededQuotaTaskTypes ) {
+			apiParams.ggtexcludeexceededquota = 1;
 		}
 		if ( url.searchParams.has( 'debug' ) ) {
 			apiParams.ggtdebug = 1;

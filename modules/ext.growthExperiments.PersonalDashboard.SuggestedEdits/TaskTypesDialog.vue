@@ -129,7 +129,12 @@ module.exports = exports = defineComponent( {
 			// set per user. A request with other task types replaces it, and the next feed load
 			// must build it again.
 			new InterestFilters( { interests: filters.getSelectedInterests() } ),
-			{ context: 'personaldashboard_suggestededits_filters' },
+			// Count the same tasks as the feed, which leaves out the task types over their daily
+			// limit.
+			{
+				context: 'personaldashboard_suggestededits_filters',
+				excludeExceededQuotaTaskTypes: true,
+			},
 		) );
 
 		// True from the moment the dialog opens until the first count. That count is for the

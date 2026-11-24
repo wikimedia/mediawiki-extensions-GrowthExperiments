@@ -61,6 +61,16 @@ module.exports = exports = defineComponent( {
 			type: Function,
 			default: null,
 		},
+		/**
+		 * Leave out the task types over their daily limit from the count. Set it when the
+		 * feed of the parent leaves them out. Only Special:Home sets it.
+		 * TODO: Remove the prop and always leave them out when Special:Homepage is
+		 * removed (T446575).
+		 */
+		excludeExceededQuotaTaskTypes: {
+			type: Boolean,
+			default: false,
+		},
 	},
 	emits: [ 'update:open', 'saved' ],
 	setup( props, { emit } ) {
@@ -99,7 +109,10 @@ module.exports = exports = defineComponent( {
 			// queue is fetched with. For interests the API reports how many suggestions
 			// the request collected rather than how many exist, so asking for fewer tasks
 			// here would report a smaller number than the pager goes on to show.
-			{ context: 'interestSelectorDialog.updateTaskCount' },
+			{
+				context: 'interestSelectorDialog.updateTaskCount',
+				excludeExceededQuotaTaskTypes: props.excludeExceededQuotaTaskTypes,
+			},
 		) );
 
 		// The dialog is mounted with the page, so only look up counts once it is open.

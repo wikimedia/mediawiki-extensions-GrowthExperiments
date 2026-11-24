@@ -58,6 +58,9 @@ function requestTasks( taskTypes, interestFilters, limit, context ) {
 		getDescription: mw.config.get( 'GESuggestedEditsDescriptionsAvailable' ),
 		size: limit,
 		context,
+		// The user cannot open the tasks of a task type over its daily limit. Do not show
+		// them. This applies also to the fallback requests.
+		excludeExceededQuotaTaskTypes: true,
 	} );
 }
 

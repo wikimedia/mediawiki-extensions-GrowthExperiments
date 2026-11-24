@@ -170,6 +170,33 @@ QUnit.test( 'should send the interests parameter for an explicit interest select
 	} );
 } );
 
+QUnit.test( 'should ask the API to leave out the task types over their daily limit', function ( assert ) {
+	const done = assert.async();
+	const api = new GrowthTasksApi( {
+		taskTypes: {
+			copyedit: { id: 'copyedit' },
+		},
+		suggestedEditsConfig: {
+			GENewcomerTasksTopicFiltersPref: 'preference-name',
+			GESearchTaskSuggesterDefaultLimit: 20,
+		},
+	} );
+	this.sandbox.stub( mw.Api.prototype, 'get' ).returns(
+		$.Deferred().resolve( {
+			batchcomplete: true,
+			query: { pages: [] },
+			growthtasks: { totalCount: 0 },
+		} ).promise( {
+			abort: function () {},
+		} ),
+	);
+
+	api.fetchTasks( [ 'copyedit' ], null, { excludeExceededQuotaTaskTypes: true } ).then( () => {
+		assert.strictEqual( mw.Api.prototype.get.getCall( 0 ).args[ 0 ].ggtexcludeexceededquota, 1 );
+		done();
+	} );
+} );
+
 QUnit.test( 'should read topic filters and topics match mode preferences', function ( assert ) {
 	const api = new GrowthTasksApi( {
 		taskTypes: {

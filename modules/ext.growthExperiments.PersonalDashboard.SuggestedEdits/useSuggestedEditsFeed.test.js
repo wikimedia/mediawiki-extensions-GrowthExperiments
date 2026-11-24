@@ -191,6 +191,21 @@ describe( 'useSuggestedEditsFeed', () => {
 			] );
 		} );
 
+		it( 'leave out the task types over their daily limit, as the main request does', async () => {
+			mockFetchTasks.mockReset()
+				.mockImplementationOnce( () => tasksResponse( 0, [] ) )
+				.mockImplementationOnce( () => tasksResponse( 0, [] ) )
+				.mockImplementation( () => tasksResponse( 30, [ 'Tulip' ] ) );
+			const { load } = useSuggestedEditsFeed();
+
+			await load( 10 );
+
+			expect( mockFetchTasks ).toHaveBeenCalledTimes( 3 );
+			mockFetchTasks.mock.calls.forEach( ( [ , , config ] ) => {
+				expect( config.excludeExceededQuotaTaskTypes ).toBe( true );
+			} );
+		} );
+
 		it( 'ask only for all available task types when the user has no interests', async () => {
 			mockFilters.getSelectedInterests.mockReturnValue( [] );
 			const { load } = useSuggestedEditsFeed();

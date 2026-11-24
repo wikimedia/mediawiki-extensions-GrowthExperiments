@@ -201,6 +201,12 @@ describe( 'TaskTypesDialog', () => {
 		expect( filters.getInterests() ).toEqual( [ 'Botany' ] );
 	} );
 
+	it( 'leaves out the task types over their daily limit from the count, as the feed does', async () => {
+		await mountOpen( [ 'copyedit' ] );
+
+		expect( mockApi.fetchTasks.mock.lastCall[ 2 ].excludeExceededQuotaTaskTypes ).toBe( true );
+	} );
+
 	it( 'shows that it is finding suggested edits while the next count loads', async () => {
 		const wrapper = await mountOpen( [ 'copyedit' ] );
 		mockApi.fetchTasks.mockImplementation( () => $.Deferred().promise( { abort: jest.fn() } ) );
