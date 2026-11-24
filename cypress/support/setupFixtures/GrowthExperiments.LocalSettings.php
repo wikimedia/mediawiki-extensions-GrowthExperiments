@@ -15,6 +15,7 @@ use GrowthExperiments\NewcomerTasks\TaskType\ReviseToneTaskType;
 use GrowthExperiments\NewcomerTasks\TaskType\TemplateBasedTaskType;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Title\TitleValue;
+use MediaWiki\WikiMap\WikiMap;
 
 // Use the same article path in the CLI and under php-fpm. Parsoid output that
 // the CLI puts in the parser cache contains the article path in its
@@ -122,7 +123,10 @@ $wgHooks['MediaWikiServices'][] = static function ( MediaWikiServices $services 
 							$growthServices->getImageRecommendationSubmissionLogFactory(),
 							$growthServices->getSectionImageRecommendationSubmissionLogFactory(),
 							$growthServices->getLinkRecommendationSubmissionLogFactory(),
-							$growthServices->getGrowthExperimentsCampaignConfig()
+							$growthServices->getGrowthExperimentsCampaignConfig(),
+							$growthServices->getNewcomerTasksUserOptionsLookup(),
+							$services->getStatsFactory(),
+							WikiMap::getCurrentWikiId()
 						]
 					],
 				],

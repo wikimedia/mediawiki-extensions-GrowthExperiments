@@ -79,6 +79,7 @@ class ApiQueryGrowthTasks extends ApiQueryGeneratorBase {
 		$offset = $params['offset'];
 		$debug = $params['debug'];
 		$excludePageIds = $params['excludepageids'] ?? [];
+		$excludeExceededQuota = $params['excludeexceededquota'];
 		// The topics parameter defaults to an empty array, which counts as set.
 		$this->requireMaxOneParameter(
 			[ 'topics' => $topics ?: null, 'interests' => $params['interests'] ],
@@ -113,6 +114,7 @@ class ApiQueryGrowthTasks extends ApiQueryGeneratorBase {
 				'debug' => $debug,
 				'excludePageIds' => $excludePageIds,
 				'useCache' => $useCache,
+				'excludeExceededQuotaTaskTypes' => $excludeExceededQuota,
 			]
 		);
 		if ( $tasks instanceof StatusValue ) {
@@ -269,6 +271,10 @@ class ApiQueryGrowthTasks extends ApiQueryGeneratorBase {
 				ParamValidator::PARAM_ISMULTI => true,
 				ParamValidator::PARAM_ISMULTI_LIMIT1 => 1000,
 				ParamValidator::PARAM_ISMULTI_LIMIT2 => 1000,
+			],
+			'excludeexceededquota' => [
+				ParamValidator::PARAM_TYPE => 'boolean',
+				ParamValidator::PARAM_DEFAULT => false,
 			],
 		];
 	}

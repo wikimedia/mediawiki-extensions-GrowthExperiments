@@ -360,6 +360,28 @@ class ApiQueryGrowthTasksTest extends ApiTestCase {
 		];
 	}
 
+	/**
+	 * @dataProvider provideExcludeExceededQuota
+	 */
+	public function testExcludeExceededQuota( array $params, bool $expected ) {
+		$recorder = $this->setUpRecordingTaskSuggester();
+
+		$this->doApiRequest( [
+			'action' => 'query',
+			'list' => 'growthtasks',
+			'gttasktypes' => 'copyedit',
+		] + $params, null, null, $this->getTestUser()->getUser() );
+
+		$this->assertSame( $expected, $recorder->options['excludeExceededQuotaTaskTypes'] );
+	}
+
+	public static function provideExcludeExceededQuota(): array {
+		return [
+			'not set' => [ [], false ],
+			'set' => [ [ 'gtexcludeexceededquota' => 1 ], true ],
+		];
+	}
+
 	public function testError() {
 		$suggesterFactory = new StaticTaskSuggesterFactory(
 			new ErrorForwardingTaskSuggester(
