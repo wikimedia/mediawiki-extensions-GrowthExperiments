@@ -50,8 +50,8 @@ describe( 'utils', () => {
 		};
 
 		expect( getters.filters( state ) ).toEqual( defaultPresets );
-		expect( mw.log.error ).toBeCalledTimes( 0 );
-		expect( mw.log.warn ).toBeCalledTimes( 2 );
+		expect( mw.log.error ).toHaveBeenCalledTimes( 0 );
+		expect( mw.log.warn ).toHaveBeenCalledTimes( 2 );
 		expect( mw.log.warn ).toHaveBeenNthCalledWith( 2,
 			'Failed parsing JSON stored preference growthexperiments-mentee-overview-presets',
 		);
