@@ -30,6 +30,11 @@ module.exports = defineConfig( [
 		// This is linted by the dedicated eslint run in that directory,
 		// which then also has the dependencies installed
 		'documentation/frontend/',
+
+		// Language files written automatically by TranslateWiki
+		'**/i18n/**/*.json',
+		'!**/i18n/**/en.json',
+		'!**/i18n/**/qqq.json',
 	] ),
 
 	// jest.config.js, etc.
