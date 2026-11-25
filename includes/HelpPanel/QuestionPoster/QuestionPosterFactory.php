@@ -44,7 +44,7 @@ class QuestionPosterFactory {
 	 * @param HelpPanel $helpPanel
 	 * @param bool $helpDeskPostOnTop Whether to post on top of the help desk
 	 *   (as opposed to the bottom). Only affects wikitext pages.
-	 * @param bool $confirmEditInstalled
+	 * @param bool $assignSkipCaptchaToEveryone
 	 * @param bool $flowInstalled
 	 */
 	public function __construct(
@@ -58,7 +58,7 @@ class QuestionPosterFactory {
 		private UserFactory $userFactory,
 		private HelpPanel $helpPanel,
 		private bool $helpDeskPostOnTop,
-		private bool $confirmEditInstalled,
+		private bool $assignSkipCaptchaToEveryone,
 		private bool $flowInstalled
 	) {
 	}
@@ -95,7 +95,7 @@ class QuestionPosterFactory {
 				$this->permissionManager,
 				$this->statsFactory,
 				$this->helpPanel,
-				$this->confirmEditInstalled,
+				$this->assignSkipCaptchaToEveryone,
 				$this->flowInstalled,
 				$context,
 				$context,
@@ -114,7 +114,7 @@ class QuestionPosterFactory {
 				$this->permissionManager,
 				$this->statsFactory,
 				$this->userFactory,
-				$this->confirmEditInstalled,
+				$this->assignSkipCaptchaToEveryone,
 				$this->flowInstalled,
 				$context,
 				$context,
@@ -131,7 +131,7 @@ class QuestionPosterFactory {
 				$this->permissionManager,
 				$this->statsFactory,
 				$this->userFactory,
-				$this->confirmEditInstalled,
+				$this->assignSkipCaptchaToEveryone,
 				$this->flowInstalled,
 				$context,
 				$context,

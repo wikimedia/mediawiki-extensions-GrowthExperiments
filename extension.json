@@ -2230,6 +2230,7 @@
 			]
 		},
 		"ext.growthExperiments.Help": {
+			"class": "GrowthExperiments\\ResourceLoaderFileModuleWithConfirmEdit",
 			"styles": [
 				"ext.growthExperiments.Help/HelpPanelProcessDialog.less",
 				"ext.growthExperiments.Help/HelpPanelSearchWidget.less",
@@ -3368,6 +3369,10 @@
 		"GENewcomerTasksMaxInterestsForQueries": {
 			"description": "The maximum number of user-provided interests to take into account when fetching new tasks with 'morelikethis:'. This will momentarily cause more queries due to the cache being invalidated for them, but should over time soften the load on the search cluster. See also GENewcomerTasksInterestBasedTaskPoolSize config option.",
 			"value": 10
+		},
+		"GEQuestionPosterSupportsCaptcha": {
+			"description": "Does QuestionPoster support Captcha? Without this set to true, GrowthExperiments pretends everyone has skipcaptcha",
+			"value": false
 		}
 	},
 	"DefaultUserOptions": {

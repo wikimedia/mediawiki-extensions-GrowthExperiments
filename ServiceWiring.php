@@ -990,7 +990,8 @@ return [
 			$services->getUserFactory(),
 			$growthServices->getHelpPanel(),
 			$growthServices->getGrowthWikiConfig()->get( 'GEHelpPanelHelpDeskPostOnTop' ),
-			ExtensionRegistry::getInstance()->isLoaded( 'ConfirmEdit' ),
+			ExtensionRegistry::getInstance()->isLoaded( 'ConfirmEdit' ) &&
+				!$growthServices->getGrowthConfig()->get( 'GEQuestionPosterSupportsCaptcha' ),
 			ExtensionRegistry::getInstance()->isLoaded( 'Flow' )
 		);
 	},

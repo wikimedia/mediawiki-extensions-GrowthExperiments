@@ -21,11 +21,50 @@ function AskHelpPanel( config ) {
 	this.relevantTitle = config.relevantTitle;
 	this.logger = config.logger;
 	this.panelTitleMessages = {};
+
+	this.supportsCaptcha = require( './data.json' ).GEQuestionPosterSupportsCaptcha &&
+		mw.loader.getState( 'ext.confirmEdit.CaptchaWidget' ) !== null;
+	this.renderCaptchaEarly = null;
+	this.$captchaContainer = null;
+	this.resetCaptcha();
+
 	this.initializePanelProperties();
 	this.buildContent();
 }
 
 OO.inheritClass( AskHelpPanel, OO.ui.PanelLayout );
+
+/**
+ * Clean the captcha widget's state and prepare it for a new question
+ */
+AskHelpPanel.prototype.resetCaptcha = function () {
+	if ( !this.supportsCaptcha ) {
+		return;
+	}
+
+	const neededCaptchaType = mw.libs.confirmEdit.CaptchaWidget.static.captchaNeededForEdit();
+
+	// Only hCaptcha can be rendered early so far
+	// REVIEW: Should this become a call to mw.libs.confirmEdit?
+	// Note: Inspired by DiscussionTools handling of hCaptcha.
+	this.renderCaptchaEarly = neededCaptchaType === 'hcaptcha';
+	this.captchaRenderedPromise = null;
+
+	// IMPORTANT: Preserve the container, do not recreate it.
+	// At this point, we do not have any way to inject it to the DOM (see the end of buildContent, which may get
+	// called BEFORE this function).
+	if ( this.$captchaContainer ) {
+		this.$captchaContainer.empty();
+	} else {
+		this.$captchaContainer = $( '<div>' );
+	}
+
+	this.captchaWidget = new mw.libs.confirmEdit.CaptchaWidget( {
+		container: this.$captchaContainer,
+		interfaceName: 'growthExperimentsAskHelpPanel',
+		type: neededCaptchaType,
+	} );
+};
 
 /**
  * Build the panel content
@@ -85,7 +124,7 @@ AskHelpPanel.prototype.buildContent = function () {
 				'mw-ge-askHelpPanel-mobile' :
 				'mw-ge-askHelpPanel-desktop',
 		] )
-		.append( [ content.$element, this.getCopyrightWarning() ] );
+		.append( [ content.$element, this.$captchaContainer, this.getCopyrightWarning() ] );
 };
 
 /**
@@ -266,6 +305,7 @@ AskHelpPanel.prototype.getQuestionCompleteConfirmationLabel = function () {
 AskHelpPanel.prototype.prepareToShowPanel = function () {
 	this.emit( 'askHelpTextInputChange', this.askhelpTextInput.getValue() );
 	this.questionIncludeFieldLayout.toggle( this.questionPosterAllowIncludingTitle );
+	this.ensureCaptchaRendered();
 };
 
 /**
@@ -276,15 +316,54 @@ AskHelpPanel.prototype.onQuestionPosted = function () {
 	this.askhelpTextInput.setValue( '' );
 	this.previousQuestionText = '';
 	mw.storage.set( this.storageKey, '' );
+	this.resetCaptcha();
+};
+
+/**
+ * Render the captcha, or re-render it after a captcha failure
+ *
+ * @param {Object} [captchaData] Captcha data from a failed API response
+ * @return {Promise}
+ */
+AskHelpPanel.prototype.renderCaptcha = function ( captchaData = undefined ) {
+	if (
+		!this.supportsCaptcha ||
+		( !this.renderCaptchaEarly && !captchaData )
+	) {
+		return Promise.resolve();
+	}
+
+	const promise = this.captchaWidget.updateForFailure( captchaData )
+		.then( () => this.captchaWidget.renderCaptcha() )
+		.catch( ( error ) => {
+			// Try again in getPostData()
+			if ( this.captchaRenderedPromise === promise ) {
+				this.captchaRenderedPromise = null;
+			}
+			throw error;
+		} );
+	this.captchaRenderedPromise = promise;
+	return this.captchaRenderedPromise;
+};
+
+AskHelpPanel.prototype.ensureCaptchaRendered = function () {
+	if ( !this.supportsCaptcha || !this.renderCaptchaEarly ) {
+		return Promise.resolve();
+	}
+
+	if ( this.captchaRenderedPromise === null ) {
+		this.captchaRenderedPromise = this.renderCaptcha();
+	}
+	return this.captchaRenderedPromise;
 };
 
 /**
  * Get the data to be submitted to helppanelquestionposter API
  *
- * @return {Object}
+ * @return {Promise<Object>}
  */
 AskHelpPanel.prototype.getPostData = function () {
-	return {
+	const defaultData = {
 		source: this.askSource,
 		action: 'helppanelquestionposter',
 		relevanttitle: this.questionIncludeTitleCheckbox.isSelected() ?
@@ -292,6 +371,20 @@ AskHelpPanel.prototype.getPostData = function () {
 			'',
 		body: this.askhelpTextInput.getValue(),
 	};
+
+	if (
+		!this.supportsCaptcha ||
+		( !this.captchaRenderedPromise && !this.renderCaptchaEarly )
+	) {
+		// If no CAPTCHA was rendered yet and is necessary to continue, server will ask for one.
+		// TODO: what renders it in that scenario
+		return Promise.resolve( defaultData );
+	}
+
+	// Get data from the CAPTCHA widget and merge it with our own POST data
+	return this.ensureCaptchaRendered()
+		.then( () => this.captchaWidget.getCaptchaDataForSubmission() )
+		.then( ( captchaData ) => Object.assign( defaultData, captchaData ) );
 };
 
 /**

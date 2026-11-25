@@ -879,7 +879,7 @@
 	/**
 	 * Publish the question the user entered via Ask Help panel
 	 *
-	 * @return {jQuery.Promise}
+	 * @return {Promise}
 	 */
 	HelpPanelProcessDialog.prototype.publishQuestionDeferred = function () {
 		// HACK: by default, the pending element is the head, but that results in brief
@@ -906,7 +906,9 @@
 		if ( shouldShowHelpPanelTour && mw.config.get( 'skin' ) !== 'minerva' ) {
 			mw.loader.load( 'ext.guidedTour.tour.helppanel' );
 		}
-		return new mw.Api().postWithToken( 'csrf', this.askhelpPanel.getPostData() )
+
+		// TODO: handle both exceptions by .always()
+		return this.askhelpPanel.getPostData().then( ( postData ) => new mw.Api().postWithToken( 'csrf', postData )
 			.then( ( data ) => {
 				this.logger.incrementUserEditCount();
 				this.logger.log( 'submit-success', Object.assign(
@@ -945,23 +947,31 @@
 				mw.hook( 'growthExperiments.helpPanelQuestionPosted' ).fire( data );
 				this.askhelpPanel.onQuestionPosted();
 			}, ( errorCode, errorData ) => {
+				const error = errorData && errorData.error;
+				if ( error && error.captcha ) {
+					// The server refused the API call because a CAPTCHA wasn't present; render it and try again
+					return this.askhelpPanel.renderCaptcha( error.captcha );
+				}
+
 				// Return a recoverable error. The user can either try again, or they
 				// can follow the instructions in the error message for how to post
 				// their message manually.
 				// Re-enable the submit button once the user is done with modal.
 				submitAttemptData.error = errorCode;
 				this.logger.log( 'submit-failure', submitAttemptData );
-				return $.Deferred().reject(
-					new OO.ui.Error( $( '<p>' ).append(
-						errorCode === 'hookaborted' ?
-							this.askhelpPanel.getSubmitFailureMessage() :
-							errorData.error.info,
-					) ),
-				).promise();
+				return this.askhelpPanel.renderCaptcha()
+					.then( () => $.Deferred().reject(
+						new OO.ui.Error( $( '<p>' ).append(
+							errorCode === 'hookaborted' ?
+								this.askhelpPanel.getSubmitFailureMessage() :
+								errorData.error.info,
+						) ),
+					).promise() );
 			} )
 			.always( () => {
 				this.setPendingElement( $( [] ) );
-			} );
+			} ),
+		);
 	};
 
 	module.exports = HelpPanelProcessDialog;
