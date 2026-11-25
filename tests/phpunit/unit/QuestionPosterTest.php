@@ -49,7 +49,7 @@ class QuestionPosterTest extends MediaWikiUnitTestCase {
 				static fn () => null
 			) );
 		$accessWrapper->permissionManager = $permissionManager;
-		$accessWrapper->confirmEditInstalled = true;
+		$accessWrapper->assignSkipCaptchaToEveryone = true;
 
 		return $questionPoster;
 	}

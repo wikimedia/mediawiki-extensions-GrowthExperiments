@@ -63,6 +63,14 @@ class ApiHelpPanelPostQuestion extends ApiBase {
 
 		$status = $questionPoster->submit();
 		if ( !$status->isGood() ) {
+			$captchaData = $status->statusData['captcha'] ?? null;
+			if ( $captchaData ) {
+				$this->dieWithError(
+					$status->getMessages()[0],
+					'captcha',
+					[ 'captcha' => $captchaData ],
+				);
+			}
 			$this->dieStatus( $status );
 		}
 

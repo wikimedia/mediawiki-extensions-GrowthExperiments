@@ -59,7 +59,7 @@ abstract class QuestionPoster {
 		private RedirectLookup $redirectLookup,
 		private PermissionManager $permissionManager,
 		private StatsFactory $statsFactory,
-		private bool $confirmEditInstalled,
+		private bool $assignSkipCaptchaToEveryone,
 		private bool $flowInstalled,
 		private IContextSource $context,
 		protected MessageLocalizer $messageLocalizer,
@@ -138,7 +138,7 @@ abstract class QuestionPoster {
 		$this->loadExistingQuestions();
 
 		// Do not let captcha to stop us
-		if ( $this->confirmEditInstalled ) {
+		if ( $this->assignSkipCaptchaToEveryone ) {
 			$scope = $this->permissionManager->addTemporaryUserRights(
 				$this->getContext()->getUser(),
 				'skipcaptcha'

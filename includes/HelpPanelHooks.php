@@ -16,6 +16,7 @@ use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\MediaWikiServices;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use MediaWiki\Preferences\Hook\GetPreferencesHook;
+use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader as RL;
 use MediaWiki\ResourceLoader\Hook\ResourceLoaderExcludeUserOptionsHook;
 use MediaWiki\User\Options\UserOptionsManager;
@@ -179,6 +180,11 @@ class HelpPanelHooks implements
 			'GEHelpPanelHelpDeskTitle' => $helpdeskTitle ? $helpdeskTitle->getPrefixedText() : null,
 			'GEAskHelpCopyrightWarning' => $copyrightWarningMessage->exists() ?
 				$copyrightWarningMessage->parse() : '',
+
+			// TODO: This is temporary, so we can verify hCaptcha support works as expected on
+			// testwiki.
+			'GEQuestionPosterSupportsCaptcha' => ExtensionRegistry::getInstance()->isLoaded( 'ConfirmEdit' )
+				&& $config->get( 'GEQuestionPosterSupportsCaptcha' ),
 		];
 	}
 
