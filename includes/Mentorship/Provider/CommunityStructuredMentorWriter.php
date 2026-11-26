@@ -2,7 +2,6 @@
 
 namespace GrowthExperiments\Mentorship\Provider;
 
-use GrowthExperiments\MentorDashboard\MentorTools\MentorStatusManager;
 use GrowthExperiments\Mentorship\Mentor;
 use GrowthExperiments\Mentorship\MentorshipSummaryCreator;
 use MediaWiki\Extension\CommunityConfiguration\Provider\IConfigurationProvider;
@@ -37,26 +36,18 @@ class CommunityStructuredMentorWriter implements IMentorWriter {
 	public const CHANGE_TAG = 'mentor list change';
 	public const CONFIG_KEY = 'Mentors';
 
-	protected LoggerInterface $logger;
-	protected MentorProvider $mentorProvider;
-	protected UserIdentityLookup $userIdentityLookup;
-	protected UserFactory $userFactory;
-
 	public function __construct(
-		LoggerInterface $logger,
-		MentorProvider $mentorProvider,
-		UserIdentityLookup $userIdentityLookup,
-		UserFactory $userFactory,
-		StatusFormatter $statusFormatter,
-		IConfigurationProvider $provider,
-		private readonly MentorStatusManager $mentorStatusManager,
+		protected LoggerInterface $logger,
+		protected MentorProvider $mentorProvider,
+		protected UserIdentityLookup $userIdentityLookup,
+		protected UserFactory $userFactory,
+		private StatusFormatter $statusFormatter,
+		private IConfigurationProvider $provider,
 	) {
-		$this->logger = $logger;
-		$this->mentorProvider = $mentorProvider;
-		$this->userIdentityLookup = $userIdentityLookup;
-		$this->userFactory = $userFactory;
-		$this->statusFormatter = $statusFormatter;
-		$this->provider = $provider;
+	}
+
+	private function getConfigurationProvider(): IConfigurationProvider {
+		return $this->provider;
 	}
 
 	protected function doSaveMentorData(
@@ -140,15 +131,7 @@ class CommunityStructuredMentorWriter implements IMentorWriter {
 			$bypassWarnings
 		);
 
-		if ( $result->isOK() ) {
-			$this->mentorProvider->invalidateMentorsCache();
-			if ( $mentorUserIdentity ) {
-				// MentorStatusManager has an in-process cache, if there's a mentor informed by callers, assume the
-				// status may have changed and the cache needs invalidation
-				$this->mentorStatusManager->invalidateAwayReasonCache( $mentorUserIdentity );
-			}
-		}
-
+		// Cache is invalidated via MentorListConfigProvider
 		return $result;
 	}
 

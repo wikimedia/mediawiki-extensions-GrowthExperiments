@@ -253,4 +253,29 @@ class MentorStatusManagerTest extends MediaWikiUnitTestCase {
 
 		$this->assertSame( [], $manager->getAwayMentors() );
 	}
+
+	public function testInvalidateAwayReasonCacheWithoutMentor() {
+		$mentor = $this->getTestMentor();
+
+		$userOptionsManager = $this->createMock( UserOptionsManager::class );
+		$userOptionsManager->expects( $this->exactly( 2 ) )
+			->method( 'getOption' )
+			->with( $mentor, MentorStatusManager::MENTOR_AWAY_TIMESTAMP_PREF )
+			->willReturnOnConsecutiveCalls( null, '22221231000000' );
+
+		$manager = new MentorStatusManager(
+			$userOptionsManager,
+			$this->createMock( UserIdentityLookup::class ),
+			$this->getMockUserFactory(),
+			$this->getMockBlockManager( false ),
+			$this->createMock( IConnectionProvider::class )
+		);
+
+		$this->assertNull( $manager->getAwayReason( $mentor ) );
+		$this->assertNull( $manager->getAwayReason( $mentor ) );
+
+		$manager->invalidateAwayReasonCache();
+
+		$this->assertSame( MentorStatusManager::AWAY_BECAUSE_TIMESTAMP, $manager->getAwayReason( $mentor ) );
+	}
 }

@@ -75,8 +75,12 @@ class MentorStatusManager {
 		);
 	}
 
-	public function invalidateAwayReasonCache( UserIdentity $mentor ): void {
-		$this->inprocessCache->delete( $this->makeAwayReasonCacheKey( $mentor ) );
+	public function invalidateAwayReasonCache( ?UserIdentity $mentor = null ): void {
+		if ( $mentor === null ) {
+			$this->inprocessCache->clear();
+		} else {
+			$this->inprocessCache->delete( $this->makeAwayReasonCacheKey( $mentor ) );
+		}
 		$this->awayMentors = null;
 	}
 

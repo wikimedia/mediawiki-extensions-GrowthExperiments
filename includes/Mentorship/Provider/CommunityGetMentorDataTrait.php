@@ -9,14 +9,15 @@ use RuntimeException;
 
 trait CommunityGetMentorDataTrait {
 
-	private IConfigurationProvider $provider;
 	private StatusFormatter $statusFormatter;
 
 	// NOTE: This needs to be protected, because MentorProvider declares this as protected
 	protected LoggerInterface $logger;
 
+	abstract private function getConfigurationProvider(): IConfigurationProvider;
+
 	protected function getMentorData(): array {
-		$result = $this->provider->loadValidConfiguration();
+		$result = $this->getConfigurationProvider()->loadValidConfiguration();
 		if ( !$result->isOK() ) {
 			// Loading the mentor list failed. Log an error and return an empty array.
 			$this->logger->error( ...$this->statusFormatter->getPsr3MessageAndContext( $result, [

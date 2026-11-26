@@ -729,7 +729,7 @@ return [
 			GrowthExperimentsServices::wrap( $services )->getLogger(),
 			$services->getUserIdentityLookup(),
 			new DerivativeContext( RequestContext::getMain() ),
-			CommunityConfigurationServices::wrap( $services )
+			static fn () => CommunityConfigurationServices::wrap( $services )
 				->getConfigurationProviderFactory()->newProvider( 'GrowthMentorList' ),
 			$services->getFormatterFactory()->getStatusFormatter( RequestContext::getMain() ),
 			$services->getMainWANObjectCache()
@@ -792,7 +792,6 @@ return [
 			$services->getFormatterFactory()->getStatusFormatter( RequestContext::getMain() ),
 			CommunityConfigurationServices::wrap( $services )
 				->getConfigurationProviderFactory()->newProvider( 'GrowthMentorList' ),
-			$geServices->getMentorStatusManager(),
 		);
 		return $writer;
 	},

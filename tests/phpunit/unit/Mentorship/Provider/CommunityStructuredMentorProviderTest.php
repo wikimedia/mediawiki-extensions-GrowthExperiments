@@ -3,6 +3,7 @@
 namespace GrowthExperiments\Tests\Unit;
 
 use ArrayIterator;
+use Closure;
 use GrowthExperiments\MentorDashboard\MentorTools\IMentorWeights;
 use GrowthExperiments\Mentorship\Mentor;
 use GrowthExperiments\Mentorship\Provider\CommunityStructuredMentorProvider;
@@ -61,11 +62,15 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 		789 => 'TestMentor4',
 	];
 
-	private function getMockConfigurationProvider( array $mentorData = self::TEST_MENTOR_DATA ) {
+	/**
+	 * @param array $mentorData
+	 * @return Closure():IConfigurationProvider
+	 */
+	private function getMockConfigurationProviderCreator( array $mentorData = self::TEST_MENTOR_DATA ): Closure {
 		$provider = $this->createMock( IConfigurationProvider::class );
 		$provider->method( 'loadValidConfiguration' )
 			->willReturn( Status::newGood( $mentorData ) );
-		return $provider;
+		return static fn () => $provider;
 	}
 
 	/**
@@ -147,7 +152,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$this->createMock( UserIdentityLookup::class ),
 			$this->createMock( MessageLocalizer::class ),
-			$this->getMockConfigurationProvider(),
+			$this->getMockConfigurationProviderCreator(),
 			$this->getMockStatusFormatter(),
 			$this->createMock( WANObjectCache::class )
 		);
@@ -176,7 +181,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			$logger,
 			$this->createMock( UserIdentityLookup::class ),
 			$this->createMock( MessageLocalizer::class ),
-			$ccProvider,
+			static fn () => $ccProvider,
 			$this->getMockStatusFormatter(),
 			$this->createMock( WANObjectCache::class )
 		);
@@ -195,7 +200,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$this->createMock( UserIdentityLookup::class ),
 			$this->createMock( MessageLocalizer::class ),
-			$this->getMockConfigurationProvider(),
+			$this->getMockConfigurationProviderCreator(),
 			$this->getMockStatusFormatter(),
 			$this->createMock( WANObjectCache::class )
 		);
@@ -262,7 +267,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$this->createMock( UserIdentityLookup::class ),
 			$this->getMockMessageLocalizer(),
-			$this->getMockConfigurationProvider(),
+			$this->getMockConfigurationProviderCreator(),
 			$this->getMockStatusFormatter(),
 			$this->createMock( WANObjectCache::class )
 		);
@@ -313,7 +318,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$userIdentityLookup,
 			$this->getMockMessageLocalizer(),
-			$this->getMockConfigurationProvider(),
+			$this->getMockConfigurationProviderCreator(),
 			$this->getMockStatusFormatter(),
 			$this->getWanCache()
 		);
@@ -355,7 +360,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$userIdentityLookup,
 			$this->getMockMessageLocalizer(),
-			$ccProvider,
+			static fn () => $ccProvider,
 			$this->getMockStatusFormatter(),
 			$this->getWanCache()
 		);
@@ -374,7 +379,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$this->getMockUserIdentityLookup(),
 			$this->getMockMessageLocalizer(),
-			$this->getMockConfigurationProvider(),
+			$this->getMockConfigurationProviderCreator(),
 			$this->getMockStatusFormatter(),
 			$this->getWanCache()
 		);
@@ -405,7 +410,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$this->getMockUserIdentityLookup(),
 			$this->getMockMessageLocalizer(),
-			$this->getMockConfigurationProvider(),
+			$this->getMockConfigurationProviderCreator(),
 			$this->getMockStatusFormatter(),
 			$this->getWanCache()
 		);
@@ -443,7 +448,7 @@ class CommunityStructuredMentorProviderTest extends MediaWikiUnitTestCase {
 			new NullLogger(),
 			$this->createMock( UserIdentityLookup::class ),
 			$this->getMockMessageLocalizer(),
-			$this->getMockConfigurationProvider( [ 'Mentors' => [
+			$this->getMockConfigurationProviderCreator( [ 'Mentors' => [
 				123 => [ 'message' => null, 'weight' => $storedWeight, 'username' => 'TestMentor1' ],
 			] ] ),
 			$this->getMockStatusFormatter(),

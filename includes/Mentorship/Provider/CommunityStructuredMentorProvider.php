@@ -2,6 +2,7 @@
 
 namespace GrowthExperiments\Mentorship\Provider;
 
+use Closure;
 use GrowthExperiments\MentorDashboard\MentorTools\IMentorWeights;
 use GrowthExperiments\Mentorship\Mentor;
 use MediaWiki\Extension\CommunityConfiguration\Provider\IConfigurationProvider;
@@ -17,29 +18,30 @@ use Wikimedia\ObjectCache\WANObjectCache;
 class CommunityStructuredMentorProvider extends MentorProvider {
 	use CommunityGetMentorDataTrait;
 
-	private UserIdentityLookup $userIdentityLookup;
-	private MessageLocalizer $messageLocalizer;
+	/** @var Closure():IConfigurationProvider */
+	private Closure $providerCreator;
+	private ?IConfigurationProvider $provider = null;
 	private ?array $mentorUsers = null;
 	private ?array $cachedMentorData = null;
 	private ?array $mentors = null;
-	private WANObjectCache $cache;
 	private const CACHE_TTL = 86400;
 
 	public function __construct(
 		LoggerInterface $logger,
-		UserIdentityLookup $userIdentityLookup,
-		MessageLocalizer $messageLocalizer,
-		IConfigurationProvider $provider,
-		StatusFormatter $statusFormatter,
-		WANObjectCache $cache
+		private UserIdentityLookup $userIdentityLookup,
+		private MessageLocalizer $messageLocalizer,
+		Closure $providerCreator,
+		private StatusFormatter $statusFormatter,
+		private WANObjectCache $cache
 	) {
 		parent::__construct( $logger );
 
-		$this->userIdentityLookup = $userIdentityLookup;
-		$this->messageLocalizer = $messageLocalizer;
-		$this->provider = $provider;
-		$this->statusFormatter = $statusFormatter;
-		$this->cache = $cache;
+		$this->providerCreator = $providerCreator;
+	}
+
+	private function getConfigurationProvider(): IConfigurationProvider {
+		$this->provider ??= ( $this->providerCreator )();
+		return $this->provider;
 	}
 
 	/**

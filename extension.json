@@ -706,7 +706,11 @@
 					"services": []
 				},
 				"GrowthMentorList": {
-					"class": "GrowthExperiments\\Config\\Providers\\MentorListConfigProvider"
+					"class": "GrowthExperiments\\Config\\Providers\\MentorListConfigProvider",
+					"services": [
+						"GrowthExperimentsMentorProvider",
+						"GrowthExperimentsMentorStatusManager"
+					]
 				}
 			},
 			"Providers": {
