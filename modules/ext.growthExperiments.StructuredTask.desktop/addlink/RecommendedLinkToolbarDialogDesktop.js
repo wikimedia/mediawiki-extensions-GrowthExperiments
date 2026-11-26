@@ -21,6 +21,8 @@ function RecommendedLinkToolbarDialogDesktop() {
 	} );
 	/** @property {mw.libs.ge.MinimizedToolbarDialogButton|null} toolbarDialogButton */
 	this.toolbarDialogButton = null;
+	/** @property {jQuery|null} $minimizedButtonLocation Dock item holding toolbarDialogButton */
+	this.$minimizedButtonLocation = null;
 }
 
 OO.inheritClass( RecommendedLinkToolbarDialogDesktop, RecommendedLinkToolbarDialog );
@@ -122,6 +124,12 @@ RecommendedLinkToolbarDialogDesktop.prototype.teardown = function () {
 	this.surface.getView().$documentNode
 		.attr( 'inputMode', '' )
 		.off( 'keydown', this.documentNodeKeydownHandler );
+	// Remove the "show suggestion" button from the dock, so it isn't left behind in
+	// Read mode (T421306).
+	if ( this.$minimizedButtonLocation ) {
+		this.$minimizedButtonLocation.remove();
+		this.$minimizedButtonLocation = null;
+	}
 	return RecommendedLinkToolbarDialogDesktop.super.prototype.teardown.apply( this, arguments );
 };
 
@@ -209,8 +217,8 @@ RecommendedLinkToolbarDialogDesktop.prototype.setupMinification = function () {
 	} );
 	this.toolbarDialogButton.on( 'click', this.onToolbarDialogButtonClicked.bind( this ) );
 	const minimizedButtonLocationDock = mw.util.addPortletLink( 'p-dock-bottom', '#', '' );
-	const $minimizedButtonLocation = $( minimizedButtonLocationDock ).html( '' );
-	this.toolbarDialogButton.$element.appendTo( $minimizedButtonLocation );
+	this.$minimizedButtonLocation = $( minimizedButtonLocationDock ).html( '' );
+	this.toolbarDialogButton.$element.appendTo( this.$minimizedButtonLocation );
 };
 
 /**

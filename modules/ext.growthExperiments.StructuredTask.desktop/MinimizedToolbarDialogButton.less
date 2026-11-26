@@ -8,6 +8,9 @@
 
 	&--hidden {
 		opacity: 0;
+		// Don't let the invisible button take clicks or keyboard focus (T421306).
+		// `visibility` switches at the end of the fade-out transition above.
+		visibility: hidden;
 	}
 
 	.oo-ui-buttonElement-button {

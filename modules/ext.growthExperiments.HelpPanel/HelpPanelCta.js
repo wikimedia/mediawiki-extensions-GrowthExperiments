@@ -158,7 +158,7 @@
 				target.on( 'surfaceReady', () => {
 					const surface = target.getSurface();
 					const onSurfacePadding = function () {
-						$buttonWrapper.css( 'bottom', surface.getPadding().bottom + 'px' );
+						$buttonWrapper.css( 'margin-bottom', surface.getPadding().bottom + 'px' );
 					};
 					const onSurfacePaddingDebounced = OO.ui.debounce( onSurfacePadding );
 					surface.on( 'padding', onSurfacePaddingDebounced );

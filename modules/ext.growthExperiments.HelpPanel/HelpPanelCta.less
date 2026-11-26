@@ -21,10 +21,9 @@
 	@media print {
 		display: none;
 	}
-	position: absolute;
-	right: 0;
-	bottom: 0;
-	transition-property: bottom;
+	// Stay in the dock's flow so other dock items, such as the Add Link "show suggestion"
+	// button, stack above the help button instead of covering it (T421306).
+	transition-property: margin-bottom;
 	transition-duration: @transition-duration-medium;
 	font-size: @font-size-small;
 
