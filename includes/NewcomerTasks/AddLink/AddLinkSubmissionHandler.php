@@ -130,7 +130,7 @@ class AddLinkSubmissionHandler extends AbstractSubmissionHandler implements Subm
 				'editRevId' => $editRevId,
 				'data' => json_encode( $data ),
 			] );
-			return StatusValue::newFatal( 'growthexperiments-addlink-handler-notfound' );
+			return StatusValue::newFatal( 'apierror-growthexperiments-addlink-handler-notfound' );
 		}
 		$links = $this->normalizeTargets( $linkRecommendation->getLinks() );
 
@@ -141,7 +141,7 @@ class AddLinkSubmissionHandler extends AbstractSubmissionHandler implements Subm
 		$allTargets = array_merge( $acceptedTargets, $rejectedTargets, $skippedTargets );
 		$unexpectedTargets = array_diff( $allTargets, $links );
 		if ( $unexpectedTargets ) {
-			return StatusValue::newFatal( 'growthexperiments-addlink-handler-wrongtargets',
+			return StatusValue::newFatal( 'apierror-growthexperiments-addlink-handler-wrongtargets',
 				Message::listParam( $unexpectedTargets, ListType::COMMA ) );
 		}
 
