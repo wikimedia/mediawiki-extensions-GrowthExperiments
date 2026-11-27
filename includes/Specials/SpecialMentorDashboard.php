@@ -9,7 +9,6 @@ use GrowthExperiments\MentorDashboard\MentorDashboardModuleRegistry;
 use GrowthExperiments\Mentorship\Provider\MentorProvider;
 use GrowthExperiments\Util;
 use MediaWiki\Deferred\DeferredUpdates;
-use MediaWiki\Exception\ErrorPageError;
 use MediaWiki\Exception\PermissionsError;
 use MediaWiki\Html\Html;
 use MediaWiki\JobQueue\JobQueueGroupFactory;
@@ -117,26 +116,11 @@ class SpecialMentorDashboard extends SpecialPage {
 	}
 
 	/**
-	 * Ensure the automatic mentor list is configured
-	 *
-	 * @throws ErrorPageError if mentor list is missing
-	 */
-	private function requireMentorList() {
-		if ( !$this->mentorProvider->getSignupTitle() ) {
-			throw new ErrorPageError(
-				'growthexperiments-mentor-dashboard-title',
-				'growthexperiments-mentor-dashboard-misconfigured-missing-list'
-			);
-		}
-	}
-
-	/**
 	 * @inheritDoc
 	 */
 	public function execute( $par ) {
 		$this->requireNamedUser();
 		$this->maybeRedirectToEnrollAsMentor();
-		$this->requireMentorList();
 
 		parent::execute( $par );
 
