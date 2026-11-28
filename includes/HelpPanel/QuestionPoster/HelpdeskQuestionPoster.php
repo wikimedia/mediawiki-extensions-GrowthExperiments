@@ -67,6 +67,22 @@ class HelpdeskQuestionPoster extends QuestionPoster {
 				->msg( 'growthexperiments-help-panel-question-subject-template' )
 				->inContentLanguage()->plain();
 		}
+		$relevantTitle = $this->getRelevantTitle();
+		if (
+			$relevantTitle &&
+			$relevantTitle->inNamespace( NS_USER ) &&
+			!$relevantTitle->isSubpage() &&
+			$relevantTitle->getText() !== $this->getContext()->getUser()->getName()
+		) {
+			// T440140: a link to someone else's user page in the heading counts as a
+			// mention, so Echo would notify that user about a question they have
+			// nothing to do with. Talk pages, sub-pages and the asker's own user
+			// page do not notify anyone else, so they stay linked.
+			return $this->messageLocalizer
+				->msg( 'growthexperiments-help-panel-question-subject-template-with-title-unlinked' )
+				->params( wfEscapeWikiText( $this->getWikitextLinkTarget() ) )
+				->inContentLanguage()->plain();
+		}
 		$contentModel = $this->getLinkTargetContentModel();
 		// T437928 - we want to display the description for Wikibase content models (e.g. item, property)
 		// and the most straightforward way to do that is to have the wikitext for this message include a

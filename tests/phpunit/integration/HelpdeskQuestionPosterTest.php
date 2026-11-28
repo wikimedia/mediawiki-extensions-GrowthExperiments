@@ -148,6 +148,72 @@ class HelpdeskQuestionPosterTest extends MediaWikiIntegrationTestCase {
 		);
 	}
 
+	/**
+	 * @group Database
+	 * @covers \GrowthExperiments\HelpPanel\QuestionPoster\HelpdeskQuestionPoster::submit
+	 * @dataProvider provideTestSectionHeaderForUserPages
+	 */
+	public function testSectionHeaderForUserPages(
+		int $namespace, ?string $pageName, string $expectedText, bool $expectLink
+	) {
+		$namespaceName = $this->getServiceContainer()->getNamespaceInfo()
+			->getCanonicalName( self::getDefaultWikitextNS() );
+		$this->overrideProviderConfig( [
+			'GEHelpPanelHelpDeskTitle' => $namespaceName . ':HelpDeskTest',
+		], 'HelpPanel' );
+		$title = Title::newFromText( 'HelpDeskTest', self::getDefaultWikitextNS() );
+		$this->insertPage( $title, '' );
+
+		$geServices = GrowthExperimentsServices::wrap( $this->getServiceContainer() );
+		$context = $this->buildContext();
+		$questionPoster = new HelpdeskQuestionPoster(
+			$this->getServiceContainer()->getWikiPageFactory(),
+			$this->getServiceContainer()->getTitleFactory(),
+			$this->getServiceContainer()->getRedirectLookup(),
+			$this->getServiceContainer()->getPermissionManager(),
+			$this->getServiceContainer()->getStatsFactory(),
+			$geServices->getHelpPanel(),
+			ExtensionRegistry::getInstance()->isLoaded( 'ConfirmEdit' ),
+			ExtensionRegistry::getInstance()->isLoaded( 'Flow' ),
+			$context,
+			$context,
+			'a great question'
+		);
+		$wrappedQuestionPoster = TestingAccessWrapper::newFromObject( $questionPoster );
+		$wrappedQuestionPoster->relevantTitleRaw = 'title';
+		// A null page name stands for the asker's own user page
+		$pageName ??= $context->getUser()->getName();
+		$wrappedQuestionPoster->relevantTitle = Title::makeTitle( $namespace, $pageName );
+
+		$questionPoster->submit();
+		$section = $this->getServiceContainer()->getWikiPageFactory()
+			->newFromTitle( $title )->getContent()->getSection( 1 )->serialize();
+		$heading = strtok( $section, "\n" );
+		$this->assertStringContainsString( $expectedText, $heading );
+		if ( $expectLink ) {
+			$this->assertStringContainsString( '[[', $heading );
+		} else {
+			$this->assertStringNotContainsString( '[[', $heading );
+		}
+	}
+
+	public static function provideTestSectionHeaderForUserPages() {
+		return [
+			'Another user\'s page is not linked (T440140)' => [
+				NS_USER, 'Example', 'Help panel question on User:Example', false,
+			],
+			'User talk page stays linked' => [
+				NS_USER_TALK, 'Example', 'User talk:Example', true,
+			],
+			'Sub-page of a user page stays linked' => [
+				NS_USER, 'Example/Sandbox', 'User:Example/Sandbox', true,
+			],
+			'The asker\'s own user page stays linked' => [
+				NS_USER, null, 'Help panel question on [[:User:', true,
+			],
+		];
+	}
+
 	public static function provideTestSectionHeader() {
 		return [
 			'Page is article' => [
