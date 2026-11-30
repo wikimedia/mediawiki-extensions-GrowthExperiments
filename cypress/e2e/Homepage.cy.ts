@@ -125,7 +125,7 @@ describe( 'Special:Homepage', () => {
 				.then( ( $card ) => (
 					$card.is( 'a' ) ? $card : $card.find( '.personal-dashboard-feed__card__link' )
 				) )
-				.should( 'have.attr', 'href' ).and( 'contain', 'newcomertask' )
+				.should( 'have.prop', 'href' ).and( 'contain', 'newcomertask' )
 				.then( ( href ) => {
 					cy.visit( String( href ) );
 				} );
