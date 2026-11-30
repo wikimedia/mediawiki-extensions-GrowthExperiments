@@ -166,7 +166,7 @@
 	"growthexperiments-help-panel-questioncomplete-notifications-email": "شما همچنین یک ایمیل در $1 ($2) دریافت خواهید کرد",
 	"growthexperiments-help-panel-questioncomplete-notifications-email-change": "تغییر",
 	"growthexperiments-help-panel-questioncomplete-notifications-email-unconfirmed": "اگر {{GENDER:$2|شما}} مایلید که توسط رایانامه آگاه‌سازی شوید، نشانی رایانه‌تان را الان تأیید کنید: $1",
-	"growthexperiments-help-panel-questioncomplete-notifications-email-unconfirmed-confirm": "تایید ایمیل",
+	"growthexperiments-help-panel-questioncomplete-notifications-email-unconfirmed-confirm": "ایمیل‌تان را تأیید کنید",
 	"growthexperiments-help-panel-questioncomplete-notifications-email-missing": "اگر {{GENDER:$1|مایلید}} که با ایمیل هم خبردار شوید، لطفاً نشانی ایمیل‌تان را در زیر وارد کنید.",
 	"growthexperiments-help-panel-questioncomplete-notifications-email-missing-add": "افزودن ایمیل",
 	"growthexperiments-help-panel-questioncomplete-more-about-this-feature-text": "دربارهٔ میز راهنما بیشتر بخوانید",

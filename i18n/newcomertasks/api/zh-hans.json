@@ -15,7 +15,6 @@
 	"apihelp-query+growthtasks-param-topics": "在任务建议里优先的条目主题。",
 	"apihelp-query+growthtasks-param-topicsmode": "主题的匹配模式。",
 	"apihelp-query+growthtasks-param-interests": "根据用户兴趣所推荐条目的标题。推荐条目来自与其兴趣相近的条目。默认使用用户已保存的兴趣。不能与<var>$1topics</var>同时使用。",
-	"apihelp-query+growthtasks-param-useinterests": "根据用户已保存的兴趣进行筛选，即使推荐原本会遵循用户的偏好主题。如果用户指定了<var>$1interests</var>或<var>$1topics</var>，则此筛选无效。",
 	"apihelp-query+growthtasks-param-limit": "回传任务建议的最大数量。",
 	"apihelp-query+growthtasks-param-excludepageids": "要从查询排除的页面ID。",
 	"apihelp-query+growthtasks-param-debug": "添加调试资料到输出里。",
