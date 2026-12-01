@@ -12,6 +12,7 @@
 	"apihelp-query+growthtasks-param-topics": "Artikelthemen, die bei den Aufgabenvorschlägen bevorzugt werden sollen.",
 	"apihelp-query+growthtasks-param-topicsmode": "Matching-Modus für Themen.",
 	"apihelp-query+growthtasks-param-interests": "Titel von Artikeln, die die Interessen des Nutzers widerspiegeln. Vorschläge stammen aus ähnlichen Artikeln. Standardmäßig werden die gespeicherten Interessen des Nutzers verwendet. Nicht mit <var>$1topics</var> kombinierbar.",
+	"apihelp-query+growthtasks-param-excludeexceededquota": "Lasse die Aufgabentypen weg, deren Tageslimit der Benutzer erreicht hat. Das Feld <samp>qualityGateConfig</samp> des Ergebnisses listet sie weiterhin auf.",
 	"apihelp-query+growthtasks-param-limit": "Maximale Wiederholungsanzahl von Aufgabenvorschlägen.",
 	"apihelp-query+growthtasks-param-excludepageids": "Seiten-IDs, die von der Abfrage ausgeschlossen werden sollen.",
 	"apihelp-query+growthtasks-param-debug": "Füge Debugging-Daten zur Ausgabe hinzu.",
