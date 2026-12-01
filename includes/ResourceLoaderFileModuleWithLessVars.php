@@ -22,13 +22,9 @@ class ResourceLoaderFileModuleWithLessVars extends RL\FileModule {
 	 *   - lessCallback: callable which takes a RL\Context
 	 *     and returns an array of LESS variables (name => value).
 	 *     The variables must not depend on anything other than the context.
-	 * @param string|null $localBasePath See RL\FileModule.
-	 * @param string|null $remoteBasePath See RL\FileModule.
 	 */
-	public function __construct(
-		array $options = [], $localBasePath = null, $remoteBasePath = null
-	) {
-		parent::__construct( $options, $localBasePath, $remoteBasePath );
+	public function __construct( array $options = [] ) {
+		parent::__construct( $options );
 		if ( isset( $options['lessCallback'] ) ) {
 			$this->lessCallback = $options['lessCallback'];
 		}
