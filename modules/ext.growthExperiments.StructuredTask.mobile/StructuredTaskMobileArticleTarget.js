@@ -1,7 +1,6 @@
 const StructuredTask = require( 'ext.growthExperiments.StructuredTask' ),
 	StructuredTaskArticleTarget = StructuredTask.StructuredTaskArticleTarget,
-	MachineSuggestionsMode = StructuredTask.MachineSuggestionsMode,
-	updateMobileEditorHistory = StructuredTask.updateMobileEditorHistory;
+	MachineSuggestionsMode = StructuredTask.MachineSuggestionsMode;
 
 /**
  * MobileArticleTarget for structured task editing flow
@@ -58,7 +57,6 @@ StructuredTaskMobileArticleTarget.prototype.setupToolbar = function () {
  * @override
  */
 StructuredTaskMobileArticleTarget.prototype.updateHistory = function () {
-	updateMobileEditorHistory();
 	this.maybeUpdateMobileEditorPreference();
 };
 

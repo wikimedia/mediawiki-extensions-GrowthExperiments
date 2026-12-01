@@ -2,7 +2,6 @@ const SuggestedEditSession = require( 'ext.growthExperiments.SuggestedEditSessio
 const suggestedEditSession = SuggestedEditSession.getInstance();
 const GrowthSuggestionToneCheck = require( './GrowthSuggestionToneCheck.js' );
 const simpleLevenshtein = require( '../../utils/SimpleLevenshtein.js' );
-const updateMobileEditorHistory = require( '../updateMobileEditorHistory.js' );
 
 const TASK_TYPE_ID = 'revise-tone';
 const PLUGIN_NAME = 'ge-task-' + TASK_TYPE_ID;
@@ -86,7 +85,6 @@ class ReviseToneInitializer {
 					this.addTaskPluginData( target );
 					this.isInitialEditSession = false;
 					const onSurfaceReady = () => {
-						updateMobileEditorHistory();
 						this.showToneEditCheck();
 					};
 					if ( target.surface ) {
