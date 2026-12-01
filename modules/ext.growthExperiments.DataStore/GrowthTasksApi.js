@@ -132,13 +132,16 @@
 	 *   store does not give its option to this method. Do not change that without a check of
 	 *   the counts and the cache use on Special:Homepage and after an edit.
 	 *
-	 * @return {jQuery.Promise<{count: number, tasks: Array<mw.libs.ge.TaskData>}>} An abortable
-	 *   promise with three fields:
+	 * @return {jQuery.Promise<{hasNext: (boolean|undefined), count: number,
+	 *   tasks: Array<mw.libs.ge.TaskData>, qualityGateConfig: Object<string, Object>}>} An
+	 *   abortable promise with these fields:
 	 *   - hasNext: whether the API has served the last batch of tasks available within
-	 *     the current taskset.
+	 *     the current taskset. Not set when the request has no task types.
 	 *   - count: the number of tasks available. Note this is the full count, not the
 	 *     task list length.
 	 *   - tasks: a list of task data objects
+	 *   - qualityGateConfig: the quality gate data of the task types, keyed by task type ID.
+	 *     It is also there when the response has no tasks.
 	 */
 	GrowthTasksApi.prototype.fetchTasks = function ( taskTypes, filters, config ) {
 		const startTime = mw.now(),
@@ -166,6 +169,7 @@
 			return $.Deferred().resolve( {
 				count: 0,
 				tasks: [],
+				qualityGateConfig: {},
 			} ).promise( {
 				abort: function () {},
 			} );
@@ -269,6 +273,7 @@
 				hasNext: tasks.length > config.size,
 				count: data.growthtasks.totalCount,
 				tasks: tasks.slice( 0, config.size ),
+				qualityGateConfig: data.growthtasks.qualityGateConfig || {},
 			};
 		} );
 

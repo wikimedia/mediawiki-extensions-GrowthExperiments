@@ -153,6 +153,55 @@ describe( 'TaskTypesDialog', () => {
 		expect( wrapper.text() ).toContain( 'growthexperiments-homepage-suggestededits-tasktype-machine-description' );
 	} );
 
+	describe( 'the hint for a task type over its daily limit', () => {
+		const HINT = 'growthexperiments-home-suggestededits-tasktype-dailylimit-description';
+		const MACHINE = 'growthexperiments-homepage-suggestededits-tasktype-machine-description';
+
+		/**
+		 * @param {Object} wrapper
+		 * @param {string} id Task type ID
+		 * @return {string} The text of the checkbox of the task type, with its description
+		 */
+		function checkboxText( wrapper, id ) {
+			return checkbox( wrapper, id ).element.closest( '.cdx-checkbox' ).textContent;
+		}
+
+		it( 'replaces the machine suggestions label', async () => {
+			const wrapper = await mountOpen( [ 'copyedit' ], { exceededTaskTypes: [ 'revise-tone' ] } );
+
+			expect( checkboxText( wrapper, 'revise-tone' ) ).toContain( HINT );
+			expect( checkboxText( wrapper, 'revise-tone' ) ).not.toContain( MACHINE );
+		} );
+
+		it( 'does not show for the other task types', async () => {
+			const wrapper = await mountOpen( [ 'copyedit' ], { exceededTaskTypes: [ 'revise-tone' ] } );
+
+			expect( checkboxText( wrapper, 'copyedit' ) ).not.toContain( HINT );
+		} );
+
+		it( 'does not replace the reason why a task type is unavailable', async () => {
+			const wrapper = await mountOpen( [ 'copyedit' ], { exceededTaskTypes: [ 'link-recommendation' ] } );
+
+			expect( checkboxText( wrapper, 'link-recommendation' ) ).toContain( 'You have done enough of these.' );
+			expect( checkboxText( wrapper, 'link-recommendation' ) ).not.toContain( HINT );
+		} );
+
+		it( 'keeps the task type enabled', async () => {
+			const wrapper = await mountOpen( [ 'copyedit' ], { exceededTaskTypes: [ 'revise-tone' ] } );
+
+			expect( checkbox( wrapper, 'revise-tone' ).attributes() ).not.toHaveProperty( 'disabled' );
+		} );
+
+		it( 'updates when the task types over their daily limit change', async () => {
+			const wrapper = await mountOpen( [ 'copyedit' ], { exceededTaskTypes: [ 'revise-tone' ] } );
+
+			await wrapper.setProps( { exceededTaskTypes: [] } );
+
+			expect( checkboxText( wrapper, 'revise-tone' ) ).toContain( MACHINE );
+			expect( checkboxText( wrapper, 'revise-tone' ) ).not.toContain( HINT );
+		} );
+	} );
+
 	it( 'starts from the stored selection', async () => {
 		const wrapper = await mountOpen( [ 'copyedit' ] );
 

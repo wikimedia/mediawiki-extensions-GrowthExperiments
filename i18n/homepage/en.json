@@ -290,6 +290,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>No suggested edits match your selections right now</strong>. Change them, or start with other suggestions.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Select interests",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Select types of edits",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Daily limit reached. More suggestions tomorrow.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Welcome back}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "You can now personalize your Home based on your interests.",
 	"growthexperiments-home-welcome-back-select-interests": "Select interests",

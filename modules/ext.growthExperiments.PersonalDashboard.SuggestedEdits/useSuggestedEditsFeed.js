@@ -10,6 +10,7 @@
  * here exactly as they do there.
  */
 
+const { ref } = require( 'vue' );
 const { useFeedState } = require( 'ext.personalDashboard.common' );
 const { CONSTANTS, newcomerTasks } = require( 'ext.growthExperiments.DataStore' );
 const InterestFilters = require( '../ext.growthExperiments.DataStore/InterestFilters.js' );
@@ -34,6 +35,10 @@ let lastItems = [];
 // filter dialog opens with the stored selection, so it can show this count, and it
 // does not have to ask again.
 let savedCount = null;
+
+// The task types over their daily limit, from the last load that did not fail. The feed does
+// not show their tasks. The response has them also when the user did not select them.
+const exceededTaskTypes = ref( [] );
 
 /**
  * @return {string} Identifies the stored selection. It changes when the user saves
@@ -169,6 +174,11 @@ async function fetchSuggestedEdits( limit, ready ) {
 			}
 		} );
 		result = await request;
+		const qualityGateConfig = result.qualityGateConfig || {};
+		exceededTaskTypes.value = Object.keys( qualityGateConfig ).filter( ( taskType ) => {
+			const qualityGate = qualityGateConfig[ taskType ];
+			return !!qualityGate && qualityGate.dailyLimit === true;
+		} );
 		// The count of the stored selection stays the count of the request above,
 		// also when the feed shows fallback items.
 		lastItems = result.tasks.length ?
@@ -212,12 +222,13 @@ function getSavedCount() {
 
 /**
  * @return {{feedState: Object, load: function(number): Promise<void>,
- *   getSavedCount: function(): (Promise<{count: number}>|null)}} The shared feed
- *   contract for this module (see useFeedState.js), its loader, and the count of the
- *   stored selection.
+ *   getSavedCount: function(): (Promise<{count: number}>|null),
+ *   exceededTaskTypes: Object}} The shared feed contract for this module (see
+ *   useFeedState.js), its loader, the count of the stored selection, and a ref to the
+ *   task types over their daily limit.
  */
 function useSuggestedEditsFeed() {
-	return { feedState, load, getSavedCount };
+	return { feedState, load, getSavedCount, exceededTaskTypes };
 }
 
 module.exports = { useSuggestedEditsFeed };

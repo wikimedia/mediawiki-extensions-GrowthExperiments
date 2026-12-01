@@ -39,6 +39,18 @@ function sentInterests( interestFilters ) {
 		null;
 }
 
+/**
+ * @return {Object} An abortable jQuery promise with tasks, and with image-recommendation over
+ *   its daily limit
+ */
+function gatedResponse() {
+	return $.Deferred().resolve( {
+		count: 12,
+		tasks: [ { title: 'Dandelion' } ],
+		qualityGateConfig: { 'image-recommendation': { dailyLimit: true, dailyCount: 25 } },
+	} ).promise( { abort: jest.fn() } );
+}
+
 describe( 'useSuggestedEditsFeed', () => {
 	let useSuggestedEditsFeed;
 
@@ -133,6 +145,54 @@ describe( 'useSuggestedEditsFeed', () => {
 			await flushPromises();
 
 			expect( getSavedCount() ).toBeNull();
+		} );
+	} );
+
+	describe( 'the task types over their daily limit', () => {
+		it( 'are none before the first load', () => {
+			const { exceededTaskTypes } = useSuggestedEditsFeed();
+
+			expect( exceededTaskTypes.value ).toEqual( [] );
+		} );
+
+		it( 'are the task types that the response marks over the limit, also when not selected', async () => {
+			mockFilters.getTaskTypesQuery.mockReturnValue( [ 'copyedit', 'image-recommendation' ] );
+			mockFetchTasks.mockReset().mockImplementation( () => $.Deferred().resolve( {
+				count: 12,
+				tasks: [ { title: 'Dandelion' } ],
+				qualityGateConfig: {
+					'image-recommendation': { dailyLimit: true, dailyCount: 25 },
+					'link-recommendation': { dailyLimit: true, dailyCount: 25 },
+					'section-image-recommendation': { dailyLimit: false, dailyCount: 3 },
+				},
+			} ).promise( { abort: jest.fn() } ) );
+			const { load, exceededTaskTypes } = useSuggestedEditsFeed();
+
+			await load( 10 );
+
+			expect( exceededTaskTypes.value ).toEqual( [ 'image-recommendation', 'link-recommendation' ] );
+		} );
+
+		it( 'are none when the response has no quality gate data', async () => {
+			const { load, exceededTaskTypes } = useSuggestedEditsFeed();
+
+			await load( 10 );
+
+			expect( exceededTaskTypes.value ).toEqual( [] );
+		} );
+
+		it( 'stay the same when a load fails', async () => {
+			mockFilters.getTaskTypesQuery.mockReturnValue( [ 'image-recommendation' ] );
+			mockFetchTasks.mockReset().mockImplementation( () => gatedResponse() );
+			const { load, exceededTaskTypes } = useSuggestedEditsFeed();
+			await load( 10 );
+
+			mockFetchTasks.mockReset().mockImplementation(
+				() => $.Deferred().reject( 'http' ).promise( { abort: jest.fn() } ),
+			);
+			await expect( load( 10 ) ).rejects.toThrow( 'http' );
+
+			expect( exceededTaskTypes.value ).toEqual( [ 'image-recommendation' ] );
 		} );
 	} );
 

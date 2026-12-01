@@ -53,11 +53,16 @@ const allTaskTypes = CONSTANTS.ALL_TASK_TYPES;
 
 /**
  * @param {Object} taskType Task type data from TaskTypes.json
+ * @param {boolean} isOverDailyLimit Whether the user reached the daily limit of the task type
  * @return {string|null}
  */
-function getDescription( taskType ) {
+function getDescription( taskType, isOverDailyLimit ) {
 	if ( taskType.unavailable ) {
 		return taskType.extraMessages ? taskType.extraMessages.unavailable : null;
+	}
+	// The user can keep the task type selected. Its tasks show again on the next day.
+	if ( isOverDailyLimit ) {
+		return mw.message( 'growthexperiments-home-suggestededits-tasktype-dailylimit-description' ).text();
 	}
 	if ( 'filterIcon' in taskType.iconData ) {
 		// Messages that can be used here:
@@ -67,8 +72,13 @@ function getDescription( taskType ) {
 	return null;
 }
 
-// Task types that configuration disables are not in ALL_TASK_TYPES at all.
-const groups = DIFFICULTIES.map( ( difficulty ) => ( {
+/**
+ * Task types that configuration disables are not in ALL_TASK_TYPES at all.
+ *
+ * @param {string[]} exceededTaskTypes IDs of the task types over their daily limit
+ * @return {Object[]} The groups of task types, one for each difficulty that has task types
+ */
+const getGroups = ( exceededTaskTypes ) => DIFFICULTIES.map( ( difficulty ) => ( {
 	difficulty,
 	// The following messages are used here:
 	// * growthexperiments-homepage-startediting-dialog-difficulty-level-easy-label
@@ -83,7 +93,7 @@ const groups = DIFFICULTIES.map( ( difficulty ) => ( {
 			id,
 			label: allTaskTypes[ id ].messages.label,
 			disabled: !!allTaskTypes[ id ].disabled,
-			description: getDescription( allTaskTypes[ id ] ),
+			description: getDescription( allTaskTypes[ id ], exceededTaskTypes.includes( id ) ),
 		} ) ),
 } ) ).filter( ( group ) => group.taskTypes.length );
 
@@ -107,9 +117,17 @@ module.exports = exports = defineComponent( {
 			type: Function,
 			default: null,
 		},
+		/**
+		 * IDs of the task types over their daily limit. Each one shows a hint below its name.
+		 */
+		exceededTaskTypes: {
+			type: Array,
+			default: () => [],
+		},
 	},
 	emits: [ 'update:open', 'saved' ],
 	setup( props, { emit } ) {
+		const groups = computed( () => getGroups( props.exceededTaskTypes ) );
 		const { api, filters } = newcomerTasks;
 		// A local copy, so that Cancel discards the changes without a store rollback.
 		const selected = ref( [] );

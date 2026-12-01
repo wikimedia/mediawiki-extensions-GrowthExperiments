@@ -24,7 +24,7 @@ jest.mock( './TaskCard.vue', () => ( {
 } ) );
 jest.mock( './TaskTypesDialog.vue', () => ( {
 	name: 'TaskTypesDialog',
-	props: [ 'open', 'getSavedCount' ],
+	props: [ 'open', 'getSavedCount', 'exceededTaskTypes' ],
 	emits: [ 'update:open', 'saved' ],
 	render: () => null,
 } ) );
@@ -45,11 +45,13 @@ const mockLoad = jest.fn( () => Promise.resolve() );
 const mockMenuFocus = jest.fn();
 const mockFeedState = require( 'vue' ).reactive( { items: [], isLoading: true, error: null } );
 const mockGetSavedCount = jest.fn();
+const mockExceededTaskTypes = require( 'vue' ).ref( [ 'image-recommendation' ] );
 jest.mock( './useSuggestedEditsFeed.js', () => ( {
 	useSuggestedEditsFeed: () => ( {
 		feedState: mockFeedState,
 		load: mockLoad,
 		getSavedCount: mockGetSavedCount,
+		exceededTaskTypes: mockExceededTaskTypes,
 	} ),
 } ) );
 jest.mock( 'ext.personalDashboard.common', () => ( {
@@ -633,6 +635,13 @@ describe( 'App filter dialogs', () => {
 		expect( wrapper.findComponent( { name: 'TaskTypesDialog' } ).props( 'getSavedCount' ) )
 			.toBe( mockGetSavedCount );
 		expect( interestSelector( wrapper ).props( 'getSavedCount' ) ).toBe( mockGetSavedCount );
+	} );
+
+	it( 'gives the types of edits dialog the types of edits over their daily limit', () => {
+		const wrapper = mountApp( null );
+
+		expect( wrapper.findComponent( { name: 'TaskTypesDialog' } ).props( 'exceededTaskTypes' ) )
+			.toEqual( [ 'image-recommendation' ] );
 	} );
 } );
 

@@ -197,6 +197,33 @@ QUnit.test( 'should ask the API to leave out the task types over their daily lim
 	} );
 } );
 
+QUnit.test( 'should return the quality gate data of the response', function ( assert ) {
+	const done = assert.async();
+	const api = new GrowthTasksApi( {
+		taskTypes: {
+			copyedit: { id: 'copyedit' },
+		},
+		suggestedEditsConfig: {
+			GENewcomerTasksTopicFiltersPref: 'preference-name',
+			GESearchTaskSuggesterDefaultLimit: 20,
+		},
+	} );
+	const qualityGateConfig = { 'image-recommendation': { dailyLimit: true, dailyCount: 25 } };
+	this.sandbox.stub( mw.Api.prototype, 'get' ).returns(
+		$.Deferred().resolve( {
+			batchcomplete: true,
+			growthtasks: { totalCount: 0, qualityGateConfig },
+		} ).promise( {
+			abort: function () {},
+		} ),
+	);
+
+	api.fetchTasks( [ 'copyedit' ] ).then( ( result ) => {
+		assert.deepEqual( result.qualityGateConfig, qualityGateConfig );
+		done();
+	} );
+} );
+
 QUnit.test( 'should read topic filters and topics match mode preferences', function ( assert ) {
 	const api = new GrowthTasksApi( {
 		taskTypes: {
