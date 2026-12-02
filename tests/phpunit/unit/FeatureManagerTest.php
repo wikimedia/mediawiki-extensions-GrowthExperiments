@@ -12,9 +12,12 @@ use MediaWiki\Config\HashConfig;
 use MediaWiki\Extension\TestKitchen\Sdk\ExperimentCoordinatorInterface;
 use MediaWiki\Extension\TestKitchen\Sdk\ExperimentInterface;
 use MediaWiki\Extension\TestKitchen\Sdk\ExperimentManagerInterface;
+use MediaWiki\Minerva\Skins\SkinMinerva;
 use MediaWiki\Registration\ExtensionRegistry;
+use MediaWiki\Skin\Skin;
 use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\Registration\UserRegistrationLookup;
+use MediaWiki\User\User;
 use MediaWiki\User\UserIdentityValue;
 use MediaWikiUnitTestCase;
 use Psr\Log\LoggerInterface;
@@ -502,6 +505,131 @@ class FeatureManagerTest extends MediaWikiUnitTestCase {
 
 		$this->assertTrue( $featureManager->isEarlyOnboardingExperimentTreatment( $user, true ) );
 		$this->assertFalse( $featureManager->isEarlyOnboardingExperimentControl( $user, true ) );
+	}
+
+	public static function provideHomeNavigationExperimentGroup(): iterable {
+		$eligible = [
+			'isNamed' => true,
+			'isMinerva' => true,
+			'homeEnabled' => true,
+			'homeBetaFeatureEnabled' => false,
+			'hasExperimentManager' => true,
+		];
+		yield 'nav bar button group' => [
+			...$eligible,
+			'assignedGroup' => IExperimentManager::VARIANT_NAV_BAR_BUTTON,
+			'expectedNavBarButton' => true,
+			'expectedTabBar' => false,
+		];
+		yield 'tab bar group' => [
+			...$eligible,
+			'assignedGroup' => IExperimentManager::VARIANT_TAB_BAR,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => true,
+		];
+		yield 'control group' => [
+			...$eligible,
+			'assignedGroup' => IExperimentManager::VARIANT_CONTROL,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => false,
+		];
+		yield 'not enrolled' => [
+			...$eligible,
+			'assignedGroup' => null,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => false,
+		];
+		yield 'anonymous or temporary user' => [
+			...$eligible,
+			'isNamed' => false,
+			'assignedGroup' => IExperimentManager::VARIANT_NAV_BAR_BUTTON,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => false,
+		];
+		yield 'not Minerva' => [
+			...$eligible,
+			'isMinerva' => false,
+			'assignedGroup' => IExperimentManager::VARIANT_TAB_BAR,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => false,
+		];
+		yield 'Home is a Beta Feature only' => [
+			...$eligible,
+			'homeEnabled' => false,
+			'homeBetaFeatureEnabled' => true,
+			'assignedGroup' => IExperimentManager::VARIANT_NAV_BAR_BUTTON,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => false,
+		];
+		yield 'Home unavailable' => [
+			...$eligible,
+			'homeEnabled' => false,
+			'assignedGroup' => IExperimentManager::VARIANT_TAB_BAR,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => false,
+		];
+		yield 'no experiment manager' => [
+			...$eligible,
+			'hasExperimentManager' => false,
+			'assignedGroup' => IExperimentManager::VARIANT_NAV_BAR_BUTTON,
+			'expectedNavBarButton' => false,
+			'expectedTabBar' => false,
+		];
+	}
+
+	/**
+	 * @dataProvider provideHomeNavigationExperimentGroup
+	 */
+	public function testHomeNavigationExperimentGroup(
+		bool $isNamed,
+		bool $isMinerva,
+		bool $homeEnabled,
+		bool $homeBetaFeatureEnabled,
+		bool $hasExperimentManager,
+		?string $assignedGroup,
+		bool $expectedNavBarButton,
+		bool $expectedTabBar,
+	): void {
+		$this->skipIfTestKitchenIsMissing();
+		if ( !class_exists( SkinMinerva::class ) ) {
+			$this->markTestSkipped( 'MinervaNeue skin is not installed.' );
+		}
+
+		$user = $this->createMock( User::class );
+		$user->method( 'isNamed' )->willReturn( $isNamed );
+		$skin = $this->createMock( $isMinerva ? SkinMinerva::class : Skin::class );
+		$skin->method( 'getUser' )->willReturn( $user );
+
+		$experimentManagerMock = null;
+		if ( $hasExperimentManager ) {
+			$experimentMock = $this->createMock( ExperimentInterface::class );
+			$experimentMock->method( 'isAssignedGroup' )
+				->willReturnCallback( static fn ( string $group ) => $group === $assignedGroup );
+			$experimentManagerMock = $this->createMock( ExperimentManagerInterface::class );
+			$experimentManagerMock->method( 'getExperiment' )
+				->with( IExperimentManager::DE_1_3_HOME_NAVIGATION_ABC_TEST )
+				->willReturn( $experimentMock );
+		}
+
+		$featureManager = $this->getFeatureManager( [
+			'registeredExtensions' => [ 'PersonalDashboard', 'BetaFeatures' ],
+			'config' => [
+				'GEHomeEnabled' => $homeEnabled,
+				'GEHomeBetaFeatureEnabled' => $homeBetaFeatureEnabled,
+			],
+			'experimentManager' => $experimentManagerMock,
+		] );
+
+		$this->assertSame(
+			$expectedNavBarButton,
+			$featureManager->isHomeNavigationExperimentNavBarButton( $skin ),
+			'isHomeNavigationExperimentNavBarButton'
+		);
+		$this->assertSame(
+			$expectedTabBar,
+			$featureManager->isHomeNavigationExperimentTabBar( $skin ),
+			'isHomeNavigationExperimentTabBar'
+		);
 	}
 
 	private function skipIfTestKitchenIsMissing(): void {

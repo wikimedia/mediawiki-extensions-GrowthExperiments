@@ -7,6 +7,7 @@ use MediaWiki\Extension\BetaFeatures\BetaFeatures;
 use MediaWiki\Extension\TestKitchen\Sdk\ExperimentCoordinatorInterface;
 use MediaWiki\Extension\TestKitchen\Sdk\ExperimentManagerInterface;
 use MediaWiki\Registration\ExtensionRegistry;
+use MediaWiki\Skin\Skin;
 use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\Registration\UserRegistrationLookup;
 use MediaWiki\User\UserIdentity;
@@ -157,6 +158,40 @@ class FeatureManager {
 		);
 
 		return $experiment->isAssignedGroup( IExperimentManager::VARIANT_TREATMENT );
+	}
+
+	/**
+	 * Does this user get the Home button in the Minerva header? (Group B of the
+	 * Home navigation experiment.)
+	 */
+	public function isHomeNavigationExperimentNavBarButton( Skin $skin ): bool {
+		return $this->isHomeNavigationExperimentGroup( $skin, IExperimentManager::VARIANT_NAV_BAR_BUTTON );
+	}
+
+	/**
+	 * Does this user get the Minerva tab bar? (Group C of the Home navigation experiment.)
+	 */
+	public function isHomeNavigationExperimentTabBar( Skin $skin ): bool {
+		return $this->isHomeNavigationExperimentGroup( $skin, IExperimentManager::VARIANT_TAB_BAR );
+	}
+
+	/**
+	 * The experiment is for named users on Minerva, on wikis where Home is enabled
+	 * for everyone. Beta Feature wikis are left out.
+	 */
+	private function isHomeNavigationExperimentGroup( Skin $skin, string $group ): bool {
+		if (
+			!$this->experimentManager ||
+			!$skin->getUser()->isNamed() ||
+			!Util::isMobile( $skin ) ||
+			$this->getHomeAvailability() !== HomeAvailability::Wikiwide
+		) {
+			return false;
+		}
+
+		return $this->experimentManager
+			->getExperiment( IExperimentManager::DE_1_3_HOME_NAVIGATION_ABC_TEST )
+			->isAssignedGroup( $group );
 	}
 
 	private function isEarlyOnboardingExperimentEligible(
