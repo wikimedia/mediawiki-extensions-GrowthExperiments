@@ -3,6 +3,7 @@
 		"authors": [
 			"Anzx",
 			"Mahadevaiah Siddaiah",
+			"Srf123",
 			"Vishwanatha Badikana",
 			"~aanzx",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
@@ -98,5 +99,6 @@
 	"growthexperiments-addimage-caption-info-dialog-guidelines-language": "ಈ ಲೇಖನದ ಭಾಷೆಯಲ್ಲಿ ಬರೆಯಿರಿ: $1",
 	"growthexperiments-structuredtask-user-error-login-cta": "ಲಾಗ್ ಇನ್",
 	"growthexperiments-addimage-summary-label": "ಸಾರಾಂಶ",
+	"growthexperiments-homepage-mentorship-optout-confirmation-done": "ಮುಗಿಯಿತು",
 	"growthexperiments-homepage-reading-recommendations-related-to": "$1 ಗೆ ಸಂಬಂಧಿಸಿದೆ"
 }

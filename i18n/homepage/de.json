@@ -306,6 +306,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>Aktuell passen keine Änderungsvorschläge zu deiner Auswahl</strong>. Ändere diese oder probiere andere Vorschläge aus.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Interessen auswählen",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Wähle die Art der Bearbeitungen",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Die Tagesgrenze ist erreicht. Morgen gibt es weitere Vorschläge.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Willkommen zurück}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Du kannst deine Startseite nun ganz nach deinen Interessen gestalten.",
 	"growthexperiments-home-welcome-back-select-interests": "Interessen auswählen",

@@ -9,6 +9,7 @@
 	"apihelp-query+growthtasks-param-tasktypes": "Vrste nalog, na katere želite omejiti zadetke. Če želite prejeti vse predloge, pustite prazno.",
 	"apihelp-query+growthtasks-param-topics": "Teme člankov, ki naj imajo prednost pri predlaganih nalogah.",
 	"apihelp-query+growthtasks-param-topicsmode": "Način ujemanja za teme.",
+	"apihelp-query+growthtasks-param-excludeexceededquota": "Izpustite vrste opravil, katerih dnevno omejitev je dosegel uporabnik. Še vedno jih navaja <samp>qualityGateConfig</samp>.",
 	"apihelp-query+growthtasks-param-limit": "Največje število predlogov nalog za vrnitev.",
 	"apihelp-query+growthtasks-param-excludepageids": "ID-ji strani, ki jih želite izključiti iz poizvedbe.",
 	"apihelp-query+growthtasks-param-debug": "Izhodu dodajte podatke za odpravljanje napak.",
