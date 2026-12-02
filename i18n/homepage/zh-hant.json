@@ -26,11 +26,14 @@
 			"列维劳德",
 			"捍粵者",
 			"羊羊32521",
-			"魔琴"
+			"魔琴",
+			"Addonian1123"
 		]
 	},
+	"growthexperiments-home-specialpage-title": "{{GENDER:$1|您好}}，{{bidi:$1}}！",
 	"growthexperiments-homepage-specialpage-title": "您好，{{bidi:$1}}{{GENDER:$1|先生|女士}}！",
 	"growthexperiments-homepage-specialpage-list": "新手首頁",
+	"growthexperiments-home-tab": "首頁",
 	"growthexperiments-homepage-tab": "首頁",
 	"tooltip-pt-homepage": "{{GENDER:|您的}}首頁",
 	"prefs-homepage": "新手編輯者功能",
@@ -183,6 +186,7 @@
 	"growthexperiments-homepage-claimmentee-no-user": "學員不存在",
 	"growthexperiments-homepage-claimmentee-already-mentor": "{{GENDER:$2|您}}已指導{{GENDER:$1|$1}}",
 	"growthexperiments-homepage-claimmentee-opt-out": "{{GENDER:$1|$1}} 選擇退出導師計畫",
+	"growthexperiments-home-enable-preference": "要啟用首頁，請在[[Special:Preferences#mw-prefsection-personal-homepage|偏好設定]]裡的「新手編輯者功能」設定。",
 	"growthexperiments-homepage-enable-preference": "要啟用新手首頁，請在[[Special:Preferences#mw-prefsection-personal-homepage|偏好設定]]裡參訪您的「新手編輯者功能」設定。",
 	"growthexperiments-homepage-contributions-zero-title": "{{GENDER:$1|您}}尚未做出任何貢獻。",
 	"growthexperiments-homepage-contributions-zero-subtitle": "參訪{{GENDER:$1|您的}}首頁來開始編輯！",
@@ -323,6 +327,8 @@
 	"growthexperiments-interest-selector-placeholder": "搜尋條目與主題",
 	"growthexperiments-interest-selector-a11y-label": "請選擇您感興趣的領域",
 	"growthexperiments-interest-selector-related-articles-heading": "相關的條目",
+	"growthexperiments-interest-selector-random-articles-heading": "隨機條目",
+	"growthexperiments-interest-selector-no-related-articles-found": "找到0個相關條目",
 	"growthexperiments-interest-selector-success": "一切就緒！您的「首頁」已根據您的喜好進行客製化，並已準備就緒。",
 	"growthexperiments-interest-selector-dialog-title": "選擇興趣",
 	"growthexperiments-interest-selector-dialog-save-button-label": "完成",

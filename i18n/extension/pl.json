@@ -141,7 +141,7 @@
 	"communityconfiguration-growthsuggestededits-expand-excludedtemplates-label": "Artykuły z podanymi szablonami nie będą pokazywane użytkownikom w tym zadaniu.",
 	"communityconfiguration-growthsuggestededits-expand-excludedcategories-label": "Artykuły z podanych kategorii nie będą pokazywane użytkownikom w tym zadaniu.",
 	"communityconfiguration-growthsuggestededits-expand-learnmore-label": "Strona, na której użytkownik może się dowiedzieć więcej o rozbudowywaniu artykułów.",
-	"communityconfiguration-growthsuggestededits-image_recommendation-label": "Dodaj ilustrację do artykułu bez ilustracji (Zadanie strukturyzowane)",
+	"communityconfiguration-growthsuggestededits-image_recommendation-label": "Dodaj ilustrację do artykułu bez ilustracji (zadanie strukturyzowane)",
 	"communityconfiguration-growthsuggestededits-image_recommendation-disabled-control-label": "Wyłącz to zadanie.",
 	"communityconfiguration-growthsuggestededits-image_recommendation-excludedtemplates-label": "Artykuły z podanymi szablonami nie będą pokazywane użytkownikom w tym zadaniu.",
 	"communityconfiguration-growthsuggestededits-image_recommendation-excludedcategories-label": "Artykuły z podanych kategorii nie będą pokazywane użytkownikom w tym zadaniu.",
@@ -172,6 +172,10 @@
 	"communityconfiguration-growthsuggestededits-link_recommendation-maximumeditstaskisavailable-option-50-label": "Tak, po 50 edycjach",
 	"communityconfiguration-growthsuggestededits-link_recommendation-maximumeditstaskisavailable-option-75-label": "Tak, po 75 edycjach",
 	"communityconfiguration-growthsuggestededits-link_recommendation-maximumeditstaskisavailable-option-150-label": "Tak, po 150 edycjach",
+	"communityconfiguration-growthsuggestededits-revise_tone-label": "Poprawa tonu (zadanie strukturyzowane)",
+	"communityconfiguration-growthsuggestededits-revise_tone-disabled-control-label": "To zadanie jest wyłączone.",
+	"communityconfiguration-growthsuggestededits-revise_tone-excludedtemplates-label": "Artykuły z podanymi szablonami nie będą pokazywane użytkownikom w tym zadaniu.",
+	"communityconfiguration-growthsuggestededits-revise_tone-excludedcategories-label": "Artykuły z podanych kategorii nie będą pokazywane użytkownikom w tym zadaniu.",
 	"growthexperiments-addlink-done-button": "Gotowe",
 	"growthexperiments-maintenance-config-change-summary-purge-timestamps": "Czyszczenie minionych okresów nieobecności"
 }

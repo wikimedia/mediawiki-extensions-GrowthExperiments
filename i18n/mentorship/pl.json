@@ -171,7 +171,7 @@
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-notifications-weekly": "Co tydzień",
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-notifications-monthly": "Co miesiąc",
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-notifications-never": "Nigdy",
-	"growthexperiments-mentor-dashboard-personalized-praise-settings-notifications-pretext": "Będziesz powiadamian{{GENDER:|y|a}} gdy pojawi się podopieczny, który zasłużył na pochwałę:",
+	"growthexperiments-mentor-dashboard-personalized-praise-settings-notifications-pretext": "Będziesz {{GENDER:|otrzymywał|otrzymywała|otrzymywać}} powiadomienia, gdy pojawi się podopieczny, który zasłużył na pochwałę:",
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-save": "Zapisz",
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-cancel": "Anuluj",
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-success": "Twoje spersonalizowane ustawienia pochwał zostały zapisane.",

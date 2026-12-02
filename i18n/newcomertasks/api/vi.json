@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Bluetpp",
-			"Vinhtantran"
+			"Vinhtantran",
+			"Thingofme"
 		]
 	},
 	"apihelp-query+growthtasks-summary": "Nhận gợi ý nhiệm vụ phù hợp với người mới.",
