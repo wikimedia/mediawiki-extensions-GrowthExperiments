@@ -833,21 +833,23 @@ class HomepageHooks implements
 		} );
 
 		if ( SuggestedEdits::isEnabledForAnyone( $this->config ) ) {
-			// Populate the cache of tasks with default task/topic selections
-			// so that when the user lands on Special:Homepage, the request to retrieve tasks
-			// will pull from the cached TaskSet instead of doing time-consuming search queries.
-			// With nuances in how mobile/desktop users are onboarded, this may not be always
-			// necessary but does no harm to run for all newly created users.
-			DeferredUpdates::addCallableUpdate( function () use ( $user ) {
-				$taskSuggester = $this->taskSuggesterFactory->create();
-				$taskSuggester->suggest(
-					$user,
-					$this->taskSetFiltersFactory->newFromUser(
+			if ( $this->featureManager->getHomeAvailability() !== HomeAvailability::Wikiwide ) {
+				// Populate the cache of tasks with default task/topic selections
+				// so that when the user lands on Special:Homepage, the request to retrieve tasks
+				// will pull from the cached TaskSet instead of doing time-consuming search queries.
+				// This is not run for wikis that have Special:Home enabled globally, because those
+				// ask the user to select interests before the first task request.
+				DeferredUpdates::addCallableUpdate( function () use ( $user ) {
+					$taskSuggester = $this->taskSuggesterFactory->create();
+					$taskSuggester->suggest(
 						$user,
-						$this->taskTypeManager->getTaskTypesForUser( $user )
-					)
-				);
-			} );
+						$this->taskSetFiltersFactory->newFromUser(
+							$user,
+							$this->taskTypeManager->getTaskTypesForUser( $user )
+						)
+					);
+				} );
+			}
 
 			$this->levelingUpManager->scheduleKeepGoingNotification( $user );
 			$this->levelingUpManager->scheduleGettingStartedNotification( $user );
