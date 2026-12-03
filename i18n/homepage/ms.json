@@ -278,6 +278,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>Tidak ada suntingan yang dicadangkan berpadanan dengan pilihan anda pada masa ini</strong>. Tukarkannya atau mulakan dengan cadangan lain.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Pilih minat",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Pilih jenis suntingan",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Had harian telah dicapai. Nantikan lebih banyak cadangan esok hari.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Selamat kembali}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Sekarang anda boleh menyesuaikan Laman Pemula anda berdasarkan minat anda.",
 	"growthexperiments-home-welcome-back-select-interests": "Pilih minat",

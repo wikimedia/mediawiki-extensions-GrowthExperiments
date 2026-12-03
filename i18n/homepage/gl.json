@@ -278,6 +278,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>Nestes intres, non hai ningunha edición suxerida que coincida coas túas seleccións.</strong> Cámbiaas ou empeza con outras suxestións.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Seleccionar intereses",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Seleccionar os tipos de edicións",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Alcanzaches o límite diario. Mañá haberá máis suxestións.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Benvido|Benvida}} de novo, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Agora podes personalizar o teu inicio segundo os teus intereses.",
 	"growthexperiments-home-welcome-back-select-interests": "Seleccionar intereses",

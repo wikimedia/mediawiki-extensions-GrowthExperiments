@@ -332,6 +332,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>目前没有与您的选择匹配的编辑建议</strong>。请更改选择，或者从其他建议开始。",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "选择兴趣",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "选择编辑类型",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "已达到每日上限。明天会有更多建议。",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|欢迎回来}}，{{bidi:$1}}！",
 	"growthexperiments-home-welcome-back-text": "现在您可以根据自己的兴趣来定制您的主页。",
 	"growthexperiments-home-welcome-back-select-interests": "选择兴趣",

@@ -279,6 +279,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>Hazırda seçimlərinizə uyğun təklif olunan redaktə yoxdur</strong>. Seçimlərinizi dəyişdirin və ya digər təkliflərlə başlayın.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Maraqlarını seç",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Redaktə tiplərini seç",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Gündəlik həddə çatılıb. Daha çox təkliflər üçün sabah gəlin.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Yenidən xoş gəlmisiniz}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Artıq Ana səhifənizi maraqlarınıza əsasən fərdiləşdirə bilərsiniz.",
 	"growthexperiments-home-welcome-back-select-interests": "Maraqlarını seç",

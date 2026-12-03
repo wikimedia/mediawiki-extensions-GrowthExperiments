@@ -275,6 +275,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>Hadda ma jiraan wax ka beddello la soo jeediyay oo ku habboon xulashooyinkaaga</strong>. Beddel xulashooyinkaaga, ama ku bilow soo jeedinno kale.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Dooro waxyaabaha aad xiisaynayso",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Dooro noocyada wax ka beddellada",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Waxaa la gaaray xadka maalinlaha ah. Talooyin dheeraad ah berri.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Soo dhawoow dib u soo noqo}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Hadda waxaad shakhsiyeyn kartaa Boggaaga Hore adigoo ku salaynaya danahaaga.",
 	"growthexperiments-home-welcome-back-select-interests": "Dooro danaha",

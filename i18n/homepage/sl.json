@@ -282,6 +282,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>Trenutno ni predlaganih urejanj, ki bi ustrezala vašim izbiram</strong>. Spremenite jih ali začnite z drugimi predlogi.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Izberite zanimanja",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Izberite vrste urejanj",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Dosegli ste dnevni limit. Več predlogov bo na voljo jutri.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Pozdravljeni nazaj}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Zdaj si lahko osebno prilagajate domačo stran na podlagi svojih zanimanj.",
 	"growthexperiments-home-welcome-back-select-interests": "Izberite zanimanja",
