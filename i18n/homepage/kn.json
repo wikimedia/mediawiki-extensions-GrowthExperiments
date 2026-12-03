@@ -5,7 +5,8 @@
 			"Mahadevaiah Siddaiah",
 			"~aanzx",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
-			"Vishwanatha Badikana"
+			"Vishwanatha Badikana",
+			"Srf123"
 		]
 	},
 	"growthexperiments-homepage-specialpage-title": "{{GENDER:$1|ನಮಸ್ಕಾರ}}, {{bidi:$1}}!",
@@ -107,5 +108,6 @@
 	"growthexperiments-addimage-skip-dialog-cancel": "ರದ್ದುಮಾಡಿ",
 	"growthexperiments-addimage-caption-info-dialog-guidelines-language": "ಈ ಲೇಖನದ ಭಾಷೆಯಲ್ಲಿ ಬರೆಯಿರಿ: $1",
 	"growthexperiments-structuredtask-user-error-login-cta": "ಲಾಗ್ ಇನ್",
-	"growthexperiments-addimage-summary-label": "ಸಾರಾಂಶ"
+	"growthexperiments-addimage-summary-label": "ಸಾರಾಂಶ",
+	"growthexperiments-homepage-mentorship-optout-confirmation-done": "ಮುಗಿಯಿತು"
 }
