@@ -588,9 +588,7 @@
 		"SkinAddFooterLinks": "variant",
 		"SkinAfterBottomScripts": "accountsetup",
 		"SkinAfterContent": "tabbar",
-		"SkinMinervaOptionsInit": [
-			"GrowthExperiments\\HomepageHooks::onSkinMinervaOptionsInit"
-		],
+		"SkinMinervaOptionsInit": "homepage",
 		"SkinTemplateNavigation::Universal": [
 			"homepage",
 			"mentordashboarddiscovery"

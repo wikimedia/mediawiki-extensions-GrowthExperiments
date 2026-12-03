@@ -459,14 +459,21 @@ class HomepageHooks implements
 	}
 
 	/**
+	 * Show tabs on Home, Homepage and user pages, and turn on Minerva's Home button
+	 * for users in the nav bar button group of the Home navigation experiment (T446355).
+	 *
 	 * @param SkinTemplate $skin
 	 * @param SkinOptions $skinOptions
 	 * @throws ConfigException
 	 */
-	public static function onSkinMinervaOptionsInit(
+	public function onSkinMinervaOptionsInit(
 		SkinTemplate $skin,
 		SkinOptions $skinOptions
 	) {
+		if ( $this->featureManager->isHomeNavigationExperimentNavBarButton( $skin ) ) {
+			$skinOptions->setMultiple( [ SkinOptions::HOME_BUTTON => true ] );
+		}
+
 		$title = $skin->getTitle();
 		if ( $title && (
 			$title->isSpecial( 'Home' ) ||

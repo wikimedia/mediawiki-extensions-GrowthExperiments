@@ -10,6 +10,7 @@ use CirrusSearch\WarningCollector;
 use GrowthExperiments\ErrorException;
 use GrowthExperiments\FeatureManager;
 use GrowthExperiments\GrowthExperimentsServices;
+use GrowthExperiments\HomeAvailability;
 use GrowthExperiments\HomepageHooks;
 use GrowthExperiments\HomepageModules\SuggestedEdits;
 use GrowthExperiments\Mentorship\IMentorManager;
@@ -30,6 +31,7 @@ use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\HookContainer\HookRunner;
+use MediaWiki\Minerva\SkinOptions;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\ResourceLoader as RL;
@@ -263,6 +265,38 @@ class HomepageHooksTest extends MediaWikiIntegrationTestCase {
 		);
 		$this->assertSame( $user->getUserPage()->getLocalURL(), $tabs['user']['href'] );
 		$this->assertSame( $user->getTalkPage()->getLocalURL(), $tabs['user_talk']['href'] );
+	}
+
+	public static function provideHomeNavigationButton(): iterable {
+		yield 'in the nav bar button group' => [ true ];
+		yield 'not in the nav bar button group' => [ false ];
+	}
+
+	/**
+	 * @dataProvider provideHomeNavigationButton
+	 */
+	public function testHomeNavigationButton( bool $isNavBarButtonGroup ): void {
+		if ( !class_exists( SkinOptions::class ) ) {
+			$this->markTestSkipped( 'Minerva is not available.' );
+		}
+		$featureManager = $this->createMock( FeatureManager::class );
+		$featureManager->method( 'isHomeNavigationExperimentNavBarButton' )->willReturn( $isNavBarButtonGroup );
+		$featureManager->method( 'getHomeAvailability' )->willReturn( HomeAvailability::Wikiwide );
+		$this->setService( 'GrowthExperimentsFeatureManager', $featureManager );
+		$services = $this->getServiceContainer();
+		$skinOptions = new SkinOptions(
+			$services->getHookContainer(),
+			$services->getService( 'Minerva.SkinUserPageHelper' )
+		);
+		$context = new DerivativeContext( RequestContext::getMain() );
+		$context->setUser( $this->newUserWithHomepagePreference() );
+		$context->setTitle( Title::newMainPage() );
+		$skin = new SkinTemplate( [ 'name' => 'test' ] );
+		$skin->setContext( $context );
+
+		$this->getHomepageHooks()->onSkinMinervaOptionsInit( $skin, $skinOptions );
+
+		$this->assertSame( $isNavBarButtonGroup, $skinOptions->get( SkinOptions::HOME_BUTTON ) );
 	}
 
 	private function newUserWithHomepagePreference(): User {
