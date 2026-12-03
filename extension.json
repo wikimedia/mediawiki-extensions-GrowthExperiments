@@ -431,6 +431,12 @@
 		"schema": {
 			"class": "GrowthExperiments\\SchemaHooks"
 		},
+		"tabbar": {
+			"class": "GrowthExperiments\\TabBarHooks",
+			"services": [
+				"GrowthExperimentsFeatureManager"
+			]
+		},
 		"tour": {
 			"class": "GrowthExperiments\\TourHooks",
 			"services": [
@@ -494,6 +500,7 @@
 			"homepage",
 			"levelingup",
 			"mentordashboarddiscovery",
+			"tabbar",
 			"tour",
 			"welcomeSurvey",
 			"mentor"
@@ -579,6 +586,7 @@
 		],
 		"SkinAddFooterLinks": "variant",
 		"SkinAfterBottomScripts": "accountsetup",
+		"SkinAfterContent": "tabbar",
 		"SkinMinervaOptionsInit": [
 			"GrowthExperiments\\HomepageHooks::onSkinMinervaOptionsInit"
 		],
@@ -1226,6 +1234,18 @@
 			"codexStyleOnly": true,
 			"codexComponents": [
 				"CdxCard"
+			],
+			"styles": [
+				"index.less"
+			]
+		},
+		"ext.growthExperiments.TabBar.styles": {
+			"localBasePath": "modules/ext.growthExperiments.TabBar.styles",
+			"remoteExtPath": "GrowthExperiments/modules/ext.growthExperiments.TabBar.styles",
+			"class": "MediaWiki\\ResourceLoader\\CodexModule",
+			"codexStyleOnly": true,
+			"codexComponents": [
+				"CdxButton"
 			],
 			"styles": [
 				"index.less"

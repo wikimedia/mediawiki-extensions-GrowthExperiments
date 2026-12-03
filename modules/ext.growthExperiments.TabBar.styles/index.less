@@ -1,0 +1,154 @@
+@import 'mediawiki.skin.variables.less';
+
+// The height of the bar in the design. Codex has no token for this value.
+@height-tab-bar: 56px;
+
+.mw-ge-tab-bar {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	// In Minerva, the bar is in #mw-mf-page-center, which has its own stacking
+	// context. In it, the content has z-index 0, and the main menu and its mask
+	// have z-index 2 and 1. With z-index 0, the bar is above the content,
+	// because it comes after the content. The main menu and its mask are above
+	// the bar. A higher value, for example @z-index-fixed, puts the bar above
+	// the main menu.
+	z-index: @z-index-base;
+	display: flex;
+	justify-content: center;
+	// The tabs fill the height of the bar, so that a tap anywhere in the bar
+	// hits a tab. The Codex button sets only a minimum height, so the tabs can
+	// stretch. The button centers its icon.
+	align-items: stretch;
+	box-sizing: border-box;
+	height: @height-tab-bar;
+	// The side padding prevents taps by mistake near the screen edge.
+	padding: 0 @spacing-300;
+	border-top: @border-width-base @border-style-base @border-color-subtle;
+	background-color: @background-color-base;
+
+	@media print {
+		display: none;
+	}
+
+	// The tabs have equal width. On wide screens, the maximum width keeps the
+	// tabs near the center of the bar. This value replaces the Codex button
+	// maximum width. CodexModule adds the Codex styles after this file, so the
+	// ancestor class is necessary to override `.cdx-button`.
+	& &__tab {
+		flex: 1 1 0;
+		max-width: @height-tab-bar * 2;
+	}
+
+	&__tab--home &__icon {
+		.cdx-mixin-css-icon( @cdx-icon-home, @param-is-button-icon: true );
+	}
+
+	&__tab--saved &__icon {
+		.cdx-mixin-css-icon( @cdx-icon-bookmark-list, @param-is-button-icon: true );
+	}
+
+	&__tab--search &__icon {
+		.cdx-mixin-css-icon( @cdx-icon-search, @param-is-button-icon: true );
+	}
+
+	// The tabs have the notice icon color. For a button icon, the mixin above
+	// does not set the color. The Codex Button styles set it with
+	// `.cdx-button.cdx-button--fake-button--enabled .cdx-button__icon`, in the
+	// same @supports condition. This selector has more specificity.
+	// Outside of this condition, the icon is a background image, and a
+	// background color would fill the icon box.
+	@supports ( ( -webkit-mask-image: none ) or ( mask-image: none ) ) {
+		& &__tab.cdx-button &__icon {
+			background-color: @color-icon-notice;
+		}
+	}
+}
+
+// When the browser scrolls to an element, for example to the element that gets
+// the focus, keep the element above the bar. The page scrolls on the html
+// element, so the server adds this class to the html element.
+.mw-ge-tab-bar-enabled-html {
+	scroll-padding-bottom: @height-tab-bar;
+}
+
+.mw-ge-tab-bar-enabled {
+	// The height that the visible bar covers at the bottom of the screen. A state
+	// that hides the bar sets this value to 0, and the elements that move with
+	// the bar follow it.
+	--mw-ge-tab-bar-inset: @height-tab-bar;
+
+	// Keep space for the bar at the end of the page, so that the bar does not
+	// cover the footer.
+	// #mw-mf-page-center contains all of the page, and it grows with the content.
+	// Minerva gives it min-height: 100%, and MobileFrontend gives it height: 100%
+	// while an overlay is open. With border-box, these heights include the space,
+	// so a short page does not scroll, and the page is not taller than an
+	// overlay. The space stays when the bar hides, so the page does not jump.
+	@media screen {
+		#mw-mf-page-center {
+			box-sizing: border-box;
+			padding-bottom: @height-tab-bar;
+		}
+	}
+
+	// Move the Minerva bottom dock (for example, the help panel button) above
+	// the bar. 8px is the Minerva default offset of the dock.
+	// .client-js gives this rule more specificity than the Minerva rule
+	// `.client-js .mw-portlet-dock-bottom`, because the load order is not known.
+	.client-js & .mw-portlet-dock-bottom {
+		bottom: calc( var( --mw-ge-tab-bar-inset ) + 8px );
+		transition: bottom @transition-duration-medium;
+
+		@media ( prefers-reduced-motion: reduce ) {
+			transition: none;
+		}
+	}
+}
+
+// MobileFrontend adds .overlay-enabled to the html element while an overlay is
+// open, for example the source editor or VisualEditor. An overlay is above the
+// bar, but VisualEditor shows the page while it loads. Thus, hide the bar, and
+// move the dock back to its default position.
+.overlay-enabled {
+	.mw-ge-tab-bar {
+		display: none;
+	}
+
+	.mw-ge-tab-bar-enabled {
+		// calc() needs a unit, so keep "px".
+		--mw-ge-tab-bar-inset: 0px; // stylelint-disable-line length-zero-no-unit
+	}
+}
+
+// DiscussionTools adds .ext-discussiontools-init-replylink-open to the body
+// element while its reply form or new topic form is open. The design counts
+// these forms as edit mode, so hide the bar, and move the dock back to its
+// default position.
+.ext-discussiontools-init-replylink-open {
+	.mw-ge-tab-bar {
+		display: none;
+	}
+
+	// The two classes are on the same body element.
+	&.mw-ge-tab-bar-enabled {
+		--mw-ge-tab-bar-inset: 0px; // stylelint-disable-line length-zero-no-unit
+	}
+}
+
+// On a mobile screen, PersonalDashboard shows a focused module of Home (for
+// example Special:Home/<module>) in a layer that covers the page. The layer is
+// in the content, so the bar is above it. Thus, hide the bar, and move the dock
+// back to its default position. Use the same breakpoint as PersonalDashboard.
+body.personal-dashboard-focused {
+	@media screen and ( max-width: @max-width-breakpoint-mobile ) {
+		.mw-ge-tab-bar {
+			display: none;
+		}
+
+		&.mw-ge-tab-bar-enabled {
+			--mw-ge-tab-bar-inset: 0px; // stylelint-disable-line length-zero-no-unit
+		}
+	}
+}
