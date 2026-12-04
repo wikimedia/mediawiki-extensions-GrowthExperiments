@@ -1239,6 +1239,14 @@
 				"index.less"
 			]
 		},
+		"ext.growthExperiments.TabBar": {
+			"localBasePath": "modules/ext.growthExperiments.TabBar",
+			"remoteExtPath": "GrowthExperiments/modules/ext.growthExperiments.TabBar",
+			"packageFiles": [
+				"init.js",
+				"searchTab.js"
+			]
+		},
 		"ext.growthExperiments.TabBar.styles": {
 			"localBasePath": "modules/ext.growthExperiments.TabBar.styles",
 			"remoteExtPath": "GrowthExperiments/modules/ext.growthExperiments.TabBar.styles",

@@ -47,8 +47,8 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 	}
 
 	/**
-	 * Run the two hooks of the tab bar. Return the module styles, the
-	 * after-content HTML, the body classes and the html classes.
+	 * Run the two hooks of the tab bar. Return the modules (styles and
+	 * scripts), the after-content HTML, the body classes and the html classes.
 	 *
 	 * @return array{0: string[], 1: string, 2: string[], 3: string[]}
 	 */
@@ -61,7 +61,7 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 		// OutputPage has no getter for the body classes and the html classes.
 		$outWrapper = TestingAccessWrapper::newFromObject( $out );
 		return [
-			$out->getModuleStyles(),
+			array_merge( $out->getModuleStyles(), $out->getModules() ),
 			$data,
 			$outWrapper->mAdditionalBodyClasses,
 			$outWrapper->mAdditionalHtmlClasses,
@@ -88,11 +88,12 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 	public function testUserNotInTheTabBarGroupGetsNoTabBar() {
 		$title = $this->getExistingTestPage()->getTitle();
 
-		[ $moduleStyles, $html, $bodyClasses, $htmlClasses ] = $this->runHooks(
+		[ $modules, $html, $bodyClasses, $htmlClasses ] = $this->runHooks(
 			$this->newSkin( $title, [] ), false
 		);
 
-		$this->assertNotContains( 'ext.growthExperiments.TabBar.styles', $moduleStyles );
+		$this->assertNotContains( 'ext.growthExperiments.TabBar.styles', $modules );
+		$this->assertNotContains( 'ext.growthExperiments.TabBar', $modules );
 		$this->assertSame( '', $html );
 		$this->assertNotContains( 'mw-ge-tab-bar-enabled', $bodyClasses );
 		$this->assertNotContains( 'mw-ge-tab-bar-enabled-html', $htmlClasses );
@@ -107,9 +108,10 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 		$this->overrideConfigValue( 'GEHomeEnabled', true );
 		$title = $this->getExistingTestPage()->getTitle();
 
-		[ $moduleStyles, $html, $bodyClasses, $htmlClasses ] = $this->runHooks( $this->newSkin( $title, [] ) );
+		[ $modules, $html, $bodyClasses, $htmlClasses ] = $this->runHooks( $this->newSkin( $title, [] ) );
 
-		$this->assertContains( 'ext.growthExperiments.TabBar.styles', $moduleStyles );
+		$this->assertContains( 'ext.growthExperiments.TabBar.styles', $modules );
+		$this->assertContains( 'ext.growthExperiments.TabBar', $modules );
 		$this->assertContains( 'mw-ge-tab-bar-enabled', $bodyClasses );
 		$this->assertContains( 'mw-ge-tab-bar-enabled-html', $htmlClasses );
 		// The context language is qqx, so a message shows as its key.
@@ -273,9 +275,10 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 			}
 		}
 
-		[ $moduleStyles, $html ] = $this->runHooks( $this->newSkin( $title, $params ) );
+		[ $modules, $html ] = $this->runHooks( $this->newSkin( $title, $params ) );
 
-		$this->assertNotContains( 'ext.growthExperiments.TabBar.styles', $moduleStyles );
+		$this->assertNotContains( 'ext.growthExperiments.TabBar.styles', $modules );
+		$this->assertNotContains( 'ext.growthExperiments.TabBar', $modules );
 		$this->assertSame( '', $html );
 	}
 

@@ -30,6 +30,7 @@ module.exports = {
 	collectCoverageFrom: [
 		'modules/ext.growthExperiments.MentorDashboard/**/*.(js|vue)',
 		'modules/ext.growthExperiments.Home/**/*.js',
+		'modules/ext.growthExperiments.TabBar/**/*.js',
 		'modules/ext.growthExperiments.Homepage.Impact/**/*.(js|vue)',
 		'modules/ext.growthExperiments.StructuredTask.PreEdit/**/*.(js|vue)',
 		'modules/utils/**/*.js',
@@ -56,6 +57,7 @@ module.exports = {
 		'./modules/ext.growthExperiments.Homepage.ReadingRecommendations',
 		'./modules/ext.growthExperiments.Homepage.SuggestedEdits',
 		'./modules/ext.growthExperiments.StructuredTask.PreEdit',
+		'./modules/ext.growthExperiments.TabBar',
 		'./modules/ext.growthExperiments.PersonalDashboard.SuggestedEdits',
 		'./modules/utils',
 		'./modules/vue-components',
