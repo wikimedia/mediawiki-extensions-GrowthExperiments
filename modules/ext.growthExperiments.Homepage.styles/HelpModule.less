@@ -51,5 +51,15 @@
 				flex-direction: row;
 			}
 		}
+
+		// Keep the header text and the navigation arrow on one line, like the
+		// other modules; the wrapping above is for the desktop icon layout.
+		.growthexperiments-homepage-module-section-header.growthexperiments-homepage-module-header {
+			flex-wrap: nowrap;
+
+			.growthexperiments-homepage-module-header-text {
+				flex-basis: auto;
+			}
+		}
 	}
 }

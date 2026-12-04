@@ -40,11 +40,6 @@ class Help extends BaseModule {
 		) . $this->getHeaderTextElement();
 	}
 
-	/** @inheritDoc */
-	protected function getMobileSummaryHeader() {
-		return $this->getHeaderTextElement();
-	}
-
 	/**
 	 * @inheritDoc
 	 */
