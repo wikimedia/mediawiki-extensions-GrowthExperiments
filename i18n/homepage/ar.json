@@ -300,6 +300,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>لا توجد تعديلات مقترحة تتطابق مع اختياراتك حاليًا</strong>. غيرها، أو ابدأ باقتراحات أخرى.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "اختيار اهتماماتك",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "تحديد أنواع التحرير",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "الحد اليومي قد تم. المزيد من الاقتراحات غداً.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|مرحباً بعودتك}}، {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "يمكنك الآن تخصيص استقبالك بناءً على اهتماماتك.",
 	"growthexperiments-home-welcome-back-select-interests": "اختيار اهتماماتك",

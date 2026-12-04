@@ -16,7 +16,7 @@
 	"tooltip-pt-homepage": "{{GENDER:|Vaša}} domača stran",
 	"prefs-homepage": "Možnosti urejanja za novince",
 	"growthexperiments-homepage-enable": "Prikaži domačo stran za novince",
-	"growthexperiments-homepage-pt-link": "Privzeta povezava z uporabniškega imena in osebnih orodij na glavno stran za novince.",
+	"growthexperiments-homepage-pt-link": "Privzeta povezava z uporabniškega imena in osebnih orodij na domačo stran novinca.",
 	"growthexperiments-homepage-email-header-startemail": "E-poštni naslov: $1",
 	"growthexperiments-homepage-email-button-noemail": "Dodajte e-poštni naslov",
 	"growthexperiments-homepage-email-confirmlink": "potrdi",
