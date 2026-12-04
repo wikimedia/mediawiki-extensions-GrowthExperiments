@@ -45,23 +45,67 @@
 		.cdx-mixin-css-icon( @cdx-icon-home, @param-is-button-icon: true );
 	}
 
+	// The selected Home tab shows a filled house. Codex does not have this icon,
+	// so images/home-filled.svg has it in the Codex format: a black shape on a
+	// 20px grid. The rule above sets the size and the other properties of the
+	// icon. This rule changes only the image, in the same two @supports
+	// conditions as the Codex mixin. The image is small, and the selected Home
+	// tab shows on the first paint of Special:Home, so embed it.
+	&__tab--home&__tab--selected &__icon {
+		@supports not ( ( -webkit-mask-image: none ) or ( mask-image: none ) ) {
+			/* @embed */
+			background-image: url( ../../images/home-filled.svg );
+		}
+
+		@supports ( -webkit-mask-image: none ) or ( mask-image: none ) {
+			/* @embed */
+			-webkit-mask-image: url( ../../images/home-filled.svg );
+			/* @embed */
+			mask-image: url( ../../images/home-filled.svg );
+		}
+	}
+
 	&__tab--saved &__icon {
 		.cdx-mixin-css-icon( @cdx-icon-bookmark-list, @param-is-button-icon: true );
+	}
+
+	// The unselected Saved tab shows an outline of the Codex bookmark-list icon.
+	// Codex does not have this icon, so images/bookmark-list-outline.svg has it,
+	// as images/home-filled.svg has the filled house. The rule above sets the
+	// size, the image of the selected tab, and the flip in right-to-left
+	// languages. This rule changes only the image.
+	&__tab--saved:not( .mw-ge-tab-bar__tab--selected ) &__icon {
+		@supports not ( ( -webkit-mask-image: none ) or ( mask-image: none ) ) {
+			/* @embed */
+			background-image: url( ../../images/bookmark-list-outline.svg );
+		}
+
+		@supports ( -webkit-mask-image: none ) or ( mask-image: none ) {
+			/* @embed */
+			-webkit-mask-image: url( ../../images/bookmark-list-outline.svg );
+			/* @embed */
+			mask-image: url( ../../images/bookmark-list-outline.svg );
+		}
 	}
 
 	&__tab--search &__icon {
 		.cdx-mixin-css-icon( @cdx-icon-search, @param-is-button-icon: true );
 	}
 
-	// The tabs have the notice icon color. For a button icon, the mixin above
-	// does not set the color. The Codex Button styles set it with
+	// An unselected tab has the notice icon color, and the selected tab has the
+	// base color. For a button icon, the mixin above does not set the color.
+	// The Codex Button styles set it with
 	// `.cdx-button.cdx-button--fake-button--enabled .cdx-button__icon`, in the
-	// same @supports condition. This selector has more specificity.
+	// same @supports condition. These selectors have more specificity.
 	// Outside of this condition, the icon is a background image, and a
 	// background color would fill the icon box.
 	@supports ( ( -webkit-mask-image: none ) or ( mask-image: none ) ) {
 		& &__tab.cdx-button &__icon {
 			background-color: @color-icon-notice;
+		}
+
+		& &__tab--selected.cdx-button &__icon {
+			background-color: @color-base;
 		}
 	}
 }

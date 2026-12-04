@@ -140,6 +140,70 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 		}
 	}
 
+	/**
+	 * Get the names of the tabs that have aria-current="page".
+	 *
+	 * @return string[]
+	 */
+	private function getSelectedTabs( string $html ): array {
+		$names = [];
+		foreach ( $this->getTabs( $html ) as $name => $attributes ) {
+			$isSelected = ( $attributes['aria-current'] ?? null ) === 'page';
+			// The selected class and aria-current must agree.
+			$this->assertSame(
+				$isSelected,
+				in_array( 'mw-ge-tab-bar__tab--selected', explode( ' ', $attributes['class'] ), true ),
+				"The selected class of the $name tab"
+			);
+			if ( $isSelected ) {
+				$names[] = $name;
+			}
+		}
+		return $names;
+	}
+
+	public static function provideSelectedTab(): iterable {
+		yield 'Special:Home selects Home' => [ 'Home', [ 'home' ] ];
+		yield 'a subpage of Special:Home selects Home' => [ 'Home/Subpage', [ 'home' ] ];
+		yield 'Special:Search selects Search' => [ 'Search', [ 'search' ] ];
+		yield 'another special page selects no tab' => [ 'RecentChanges', [] ];
+	}
+
+	/**
+	 * @dataProvider provideSelectedTab
+	 */
+	public function testSelectedTab( string $specialPage, array $expected ) {
+		$this->markTestSkippedIfExtensionNotLoaded( 'PersonalDashboard' );
+		$this->overrideConfigValue( 'GEHomeEnabled', true );
+		$title = Title::makeTitle( NS_SPECIAL, $specialPage );
+
+		[ , $html ] = $this->runHooks( $this->newSkin( $title, [] ) );
+
+		$this->assertSame( $expected, $this->getSelectedTabs( $html ) );
+	}
+
+	public function testNoTabIsSelectedOnAnArticle() {
+		$this->markTestSkippedIfExtensionNotLoaded( 'PersonalDashboard' );
+		$this->overrideConfigValue( 'GEHomeEnabled', true );
+		$title = $this->getExistingTestPage()->getTitle();
+
+		[ , $html ] = $this->runHooks( $this->newSkin( $title, [] ) );
+
+		$this->assertSame( [], $this->getSelectedTabs( $html ) );
+	}
+
+	public function testSavedTabIsSelectedOnSpecialSaved() {
+		$this->markTestSkippedIfExtensionNotLoaded( 'PersonalDashboard' );
+		// ReadingLists defines Special:Saved. Without it, the bar has no Saved tab.
+		$this->markTestSkippedIfExtensionNotLoaded( 'ReadingLists' );
+		$this->overrideConfigValue( 'GEHomeEnabled', true );
+		$title = Title::makeTitle( NS_SPECIAL, 'Saved' );
+
+		[ , $html ] = $this->runHooks( $this->newSkin( $title, [] ) );
+
+		$this->assertSame( [ 'saved' ], $this->getSelectedTabs( $html ) );
+	}
+
 	public static function provideEditEntryPoints(): iterable {
 		// MobileFrontend takes over the request, and shows a page with the
 		// "edit" action before it opens its editor overlay.

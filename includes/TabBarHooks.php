@@ -113,9 +113,16 @@ class TabBarHooks implements BeforePageDisplayHook, SkinAfterContentHook {
 			$tabs = ArrayUtils::insertAfter( $tabs, [ 'saved' => 'Saved' ], 'home' );
 		}
 
+		$currentTitle = $skin->getTitle();
 		$html = '';
 		foreach ( $tabs as $name => $specialPageName ) {
-			$html .= $this->getTabHtml( $skin, $name, SpecialPage::getTitleFor( $specialPageName ) );
+			// A tab is selected on its page, and on the subpages of its page. The
+			// Search tab is selected on Special:Search. The search overlay of the
+			// Search tab covers the bar, so the overlay does not need a state.
+			$isSelected = $currentTitle->isSpecial( $specialPageName );
+			$html .= $this->getTabHtml(
+				$skin, $name, SpecialPage::getTitleFor( $specialPageName ), $isSelected
+			);
 		}
 
 		return Html::rawElement(
@@ -131,8 +138,11 @@ class TabBarHooks implements BeforePageDisplayHook, SkinAfterContentHook {
 	/**
 	 * A tab is an icon-only quiet Codex button. The message for the accessible
 	 * label and the CSS class for the icon come from the tab name.
+	 *
+	 * The selected tab gets aria-current, so that a screen reader tells the
+	 * user that the tab is the current page.
 	 */
-	private function getTabHtml( Skin $skin, string $name, Title $title ): string {
+	private function getTabHtml( Skin $skin, string $name, Title $title, bool $isSelected ): string {
 		// The following classes are used here:
 		// * mw-ge-tab-bar__tab--home
 		// * mw-ge-tab-bar__tab--saved
@@ -154,8 +164,10 @@ class TabBarHooks implements BeforePageDisplayHook, SkinAfterContentHook {
 					'cdx-button--icon-only',
 					'mw-ge-tab-bar__tab',
 					"mw-ge-tab-bar__tab--$name",
+					'mw-ge-tab-bar__tab--selected' => $isSelected,
 				],
 				'aria-label' => $skin->msg( "growthexperiments-home-tab-bar-$name" )->text(),
+				'aria-current' => $isSelected ? 'page' : false,
 			],
 			Html::element( 'span', [
 				'class' => [ 'cdx-button__icon', 'mw-ge-tab-bar__icon' ],
