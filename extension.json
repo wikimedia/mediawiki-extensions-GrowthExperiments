@@ -1176,7 +1176,7 @@
 		"ext.growthExperiments.PersonalDashboard.Mentorship": {
 			"localBasePath": "modules/ext.growthExperiments.PersonalDashboard.Mentorship",
 			"remoteExtPath": "GrowthExperiments/modules/ext.growthExperiments.PersonalDashboard.Mentorship",
-			"class": "MediaWiki\\ResourceLoader\\CodexModule",
+			"class": "GrowthExperiments\\ResourceLoader\\CodexModuleWithConfirmEdit",
 			"codexComponents": [
 				"CdxButton",
 				"CdxDialog",
