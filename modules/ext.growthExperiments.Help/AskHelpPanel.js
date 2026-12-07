@@ -377,7 +377,8 @@ AskHelpPanel.prototype.getPostData = function () {
 		( !this.captchaRenderedPromise && !this.renderCaptchaEarly )
 	) {
 		// If no CAPTCHA was rendered yet and is necessary to continue, server will ask for one.
-		// TODO: what renders it in that scenario
+		// If that happens, HelpPanelProcessDialog passes the captcha details via renderCaptcha(),
+		// which then passes it to the widget.
 		return Promise.resolve( defaultData );
 	}
 
