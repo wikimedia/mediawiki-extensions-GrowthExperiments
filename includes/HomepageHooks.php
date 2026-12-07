@@ -1010,7 +1010,7 @@ class HomepageHooks implements
 	}
 
 	/**
-	 * ResourceLoader callback used by our custom ResourceLoaderFileModuleWithLessVars class.
+	 * ResourceLoader callback used by our custom ResourceLoader\FileModuleWithLessVars class.
 	 * @param RL\Context $context
 	 * @return array An array of LESS variables
 	 */
