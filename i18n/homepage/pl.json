@@ -297,6 +297,7 @@
 	"growthexperiments-home-suggestededits-nomatch-notice": "<strong>W tej chwili żadna z sugerowanych edycji nie odpowiada Twoim wyborom.</strong> Zmień je lub wybierz inne sugestie.",
 	"growthexperiments-home-suggestededits-nomatch-notice-interests-button": "Wybierz zainteresowania",
 	"growthexperiments-home-suggestededits-nomatch-notice-tasktypes-button": "Wybierz rodzaje edycji",
+	"growthexperiments-home-suggestededits-tasktype-dailylimit-description": "Osiągnięto dzienny limit. Wróć jutro po więcej sugestii.",
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Witaj z powrotem}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Teraz możesz spersonalizować stronę główną do swoich zainteresowań.",
 	"growthexperiments-home-welcome-back-select-interests": "Wybierz zainteresowania",

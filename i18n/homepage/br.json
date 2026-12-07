@@ -2,11 +2,13 @@
 	"@metadata": {
 		"authors": [
 			"Adriendelucca",
+			"Ar choler",
 			"Gwendal",
 			"Huñvreüs",
 			"Y-M D"
 		]
 	},
+	"growthexperiments-home-specialpage-title": "{{GENDER:$1|Demat deoc'h}}, {{bidi:$1}}!",
 	"growthexperiments-homepage-specialpage-title": "{{GENDER:$1|Demat}}, {{bidi:$1}}!",
 	"growthexperiments-homepage-tab": "Pajenn degemer",
 	"tooltip-pt-homepage": "{{GENDER:|Ho}} pajenn degemer",
