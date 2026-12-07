@@ -16,6 +16,7 @@ use MediaWiki\Context\IContextSource;
 use MediaWiki\EditPage\EditPage;
 use MediaWiki\Extension\PersonalDashboard\Modules\BaseModule;
 use MediaWiki\Html\Html;
+use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Title\Title;
 use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\Registration\UserRegistrationLookup;
@@ -158,6 +159,8 @@ class Mentorship extends BaseModule {
 				'optedOut' => $this->getMentorshipState() === IMentorManager::MENTORSHIP_OPTED_OUT,
 				'preintroDismissedPref' => MentorUserOptionsHooks::PREINTRO_DISMISSED_PREF,
 			],
+			'GEQuestionPosterSupportsCaptcha' => ExtensionRegistry::getInstance()->isLoaded( 'ConfirmEdit' )
+				&& $this->getConfig()->get( 'GEQuestionPosterSupportsCaptcha' ),
 		];
 		$mentor = $this->getMentor();
 		if ( !$mentor ) {

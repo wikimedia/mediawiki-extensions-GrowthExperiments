@@ -35,6 +35,7 @@
 			</cdx-field>
 		</template>
 		<template v-if="copyrightWarning && status !== 'done'" #footer-text>
+			<div ref="captchaContainer"></div>
 			<!-- Parsed server-side from an interface message. Design wants it
 			here, though the slot is a <p> and the warning is in a <div>. -->
 			<!-- eslint-disable-next-line vue/no-v-html -->
@@ -75,6 +76,41 @@ module.exports = exports = defineComponent( {
 		const viewUrl = ref( null );
 		const noticeRef = ref( null );
 		const api = new mw.Api();
+
+		const supportsHcaptcha = mw.config.get( 'GEQuestionPosterSupportsCaptcha' ) &&
+			mw.loader.getState( 'ext.confirmEdit.CaptchaWidget' ) !== null;
+		const captchaContainer = ref( null );
+		const captchaData = ref( null );
+		let captchaWidget = null;
+		let renderCaptchaEarly = null;
+		let captchaRenderedPromise = null;
+		let captchaRendered = false;
+		watch( [ captchaContainer, captchaData ], ( [ container, data ] ) => {
+			if ( !container || !supportsHcaptcha ) {
+				captchaWidget = null;
+				return;
+			}
+
+			const neededCaptchaType = mw.libs.confirmEdit.CaptchaWidget.static.captchaNeededForEdit();
+			renderCaptchaEarly = neededCaptchaType === 'hcaptcha';
+			captchaRenderedPromise = $.Deferred().resolve();
+
+			captchaWidget = captchaWidget || new mw.libs.confirmEdit.CaptchaWidget( {
+				container: captchaContainer.value,
+				interfaceName: 'growthExperimentsQuestionDialog',
+				type: neededCaptchaType,
+			} );
+
+			if ( renderCaptchaEarly || data !== null ) {
+				// NOTE: mw.Api is still using jQuery promises and puts data we need there;
+				// convert the native Promise into a jQuery one.
+				captchaRenderedPromise = $.when( captchaWidget.updateForFailure( data ) )
+					.then( () => captchaWidget.renderCaptcha() )
+					.then( () => {
+						captchaRendered = true;
+					} );
+			}
+		}, { flush: 'post' } );
 
 		const openInternal = computed( {
 			get: () => props.open,
@@ -130,27 +166,46 @@ module.exports = exports = defineComponent( {
 			}
 		} );
 
-		function submit() {
-			status.value = 'sending';
-			apiError.value = null;
-			// GrowthExperiments' question poster owns the write: it resolves the
-			// mentor's talk page, signs and sections the post, tags it server-side
-			// (which the manual edit API can't do), and returns the URL to view it.
-			api.postWithToken( 'csrf', {
+		function getPostData() {
+			const defaultData = {
 				action: 'helppanelquestionposter',
 				source: 'mentor-homepage',
 				body: question.value.trim(),
 				formatversion: 2,
 				errorformat: 'plaintext',
-			} ).then( ( response ) => {
-				viewUrl.value = response.helppanelquestionposter.viewquestionurl;
-				status.value = 'done';
-				refreshRecentQuestions();
-			} ).catch( ( code, result ) => {
-				status.value = 'error';
-				// The generic retry message shows when the API gives no reason.
-				apiError.value = apiErrorText( result );
-			} );
+			};
+
+			if ( supportsHcaptcha && captchaRendered ) {
+				return captchaRenderedPromise
+					.then( () => captchaWidget.getCaptchaDataForSubmission() )
+					.then( ( captchaParams ) => Object.assign( defaultData, captchaParams ) );
+			} else {
+				return $.Deferred().resolve( defaultData );
+			}
+		}
+
+		function submit() {
+			status.value = 'sending';
+			apiError.value = null;
+
+			getPostData()
+				.then( ( postData ) => api.postWithEditToken( postData ) )
+				.then( ( response ) => {
+					viewUrl.value = response.helppanelquestionposter.viewquestionurl;
+					status.value = 'done';
+					refreshRecentQuestions();
+				}, ( code, result ) => {
+					const error = result && result.errors[ 0 ];
+					if ( supportsHcaptcha && error && error.code === 'captcha' ) {
+						captchaData.value = error.data.captcha;
+						// NOTE: Intentionally no return, we need the form to return to error state to
+						// actually allow the user to resubmit it.
+					}
+
+					status.value = 'error';
+					// The generic retry message shows when the API gives no reason.
+					apiError.value = apiErrorText( result );
+				} );
 		}
 
 		// Pull the freshly rendered recent-questions section from the same
@@ -196,6 +251,7 @@ module.exports = exports = defineComponent( {
 			fieldStatus,
 			fieldMessages,
 			onPrimary,
+			captchaContainer,
 		};
 	},
 } );
