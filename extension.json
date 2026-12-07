@@ -1781,7 +1781,7 @@
 			]
 		},
 		"ext.growthExperiments.Homepage.styles": {
-			"class": "GrowthExperiments\\ResourceLoaderFileModuleWithLessVars",
+			"class": "GrowthExperiments\\ResourceLoader\\FileModuleWithLessVars",
 			"styles": [
 				"ext.growthExperiments.Homepage.styles/BaseModule.less",
 				"ext.growthExperiments.Homepage.styles/HelpModule.less",
@@ -2224,7 +2224,7 @@
 			]
 		},
 		"ext.growthExperiments.Help": {
-			"class": "GrowthExperiments\\ResourceLoaderFileModuleWithConfirmEdit",
+			"class": "GrowthExperiments\\ResourceLoader\\FileModuleWithConfirmEdit",
 			"styles": [
 				"ext.growthExperiments.Help/HelpPanelProcessDialog.less",
 				"ext.growthExperiments.Help/HelpPanelSearchWidget.less",

@@ -2,7 +2,7 @@
 
 declare( strict_types=1 );
 
-namespace GrowthExperiments;
+namespace GrowthExperiments\ResourceLoader;
 
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\ResourceLoader\Context;
@@ -13,7 +13,7 @@ use MediaWiki\ResourceLoader\FileModule;
  *
  * The module needs to check whether the module is present via mw.loader.getState().
  */
-class ResourceLoaderFileModuleWithConfirmEdit extends FileModule {
+class FileModuleWithConfirmEdit extends FileModule {
 
 	/** @inheritDoc */
 	public function getDependencies( ?Context $context = null ) {

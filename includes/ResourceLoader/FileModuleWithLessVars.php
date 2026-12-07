@@ -1,6 +1,6 @@
 <?php
 
-namespace GrowthExperiments;
+namespace GrowthExperiments\ResourceLoader;
 
 use LogicException;
 use MediaWiki\ResourceLoader as RL;
@@ -12,7 +12,7 @@ use MediaWiki\ResourceLoader as RL;
  *
  * Basically, this reimplements the old ResourceLoaderGetLessVars hook.
  */
-class ResourceLoaderFileModuleWithLessVars extends RL\FileModule {
+class FileModuleWithLessVars extends RL\FileModule {
 
 	/** @var callable|null */
 	protected $lessCallback;
