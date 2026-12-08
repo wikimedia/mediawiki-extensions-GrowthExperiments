@@ -436,7 +436,7 @@
 	"growthexperiments-addlink-summary-title": "Resümmee",
 	"growthexperiments-addlink-summary-column-header-suggestion": "Virschlag",
 	"growthexperiments-addlink-summary-column-header-linked": "Verlinkt?",
-	"growthexperiments-addlink-summary-copyrightwarning": "Mam Verëffentleche vun Ännerungen erkläert {{GENDER:|Dir}} Iech mat de [https://foundation.wikimedia.org/wiki/Terms_of_Use Benotzungs-Bedingungen] averstanen an domat, datt Äre Bäitrag ënnert de Lizenzen [https://creativecommons.org/licenses/by-sa/4.0/ CC BY-SA 4.0] a [https://www.gnu.org/licenses/fdl-1.3.html GFDL 1.3] verëffentlecht ginn.",
+	"growthexperiments-addlink-summary-copyrightwarning": "Mam Verëffentleche vun Ännerungen erkläert {{GENDER:|Dir}} Iech mat de [https://foundation.wikimedia.org/wiki/Terms_of_Use Benotzungsbedingungen] averstanen an domat, datt Äre Bäitrag ënnert de Lizenzen [https://creativecommons.org/licenses/by-sa/4.0/ CC BY-SA 4.0] a [https://www.gnu.org/licenses/fdl-1.3.html GFDL 1.3] verëffentlecht gëtt.",
 	"growthexperiments-addlink-summary-summary": "Linkvirschléi-Funktioun: $1 {{PLURAL:$1|Link|Linken}} derbäigesat.",
 	"growthexperiments-addlink-skip-title": "{{GENDER:|Dir}} hutt all d'Virschléi fir dësen Artikel iwwersprongen.",
 	"growthexperiments-addlink-skip-body": "Sidd {{GENDER:|Dir}} sécher, datt Dir keng Virschléi akzeptéieren oder refuséiere wëllt?",

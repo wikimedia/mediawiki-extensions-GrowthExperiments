@@ -5,7 +5,8 @@
 			"Mahadevaiah Siddaiah",
 			"~aanzx",
 			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
-			"Vishwanatha Badikana"
+			"Vishwanatha Badikana",
+			"Srf123"
 		]
 	},
 	"growthexperiments-homepage-specialpage-title": "{{GENDER:$1|ನಮಸ್ಕಾರ}}, {{bidi:$1}}!",
@@ -65,6 +66,8 @@
 	"growthexperiments-homepage-suggestededits-difficulty-indicator-label-easy": "ಸುಲಭ",
 	"growthexperiments-homepage-suggestededits-difficulty-indicator-label-medium": "ಮಧ್ಯಮ",
 	"growthexperiments-homepage-suggestededits-difficulty-indicator-label-hard": "ಕಷ್ಟ",
+	"growthexperiments-homepage-suggestededits-topic-filters-close": "ಮುಗಿಯಿತು",
+	"growthexperiments-homepage-suggestededits-difficulty-filters-article-count": "<strong>$1</strong> {{PLURAL:$1|ಲೇಖನ ಸಿಕ್ಕಿತು|ಲೇಖನಗಳು ಸಿಕ್ಕವು}}",
 	"growthexperiments-homepage-suggestededits-tasktype-name-references": "ಉಲ್ಲೇಖಗಳನ್ನು ಹುಡುಕಿ",
 	"growthexperiments-homepage-suggestededits-tasktype-name-links": "ಲೇಖನಗಳ ನಡುವೆ ಕೊಂಡಿಗಳನ್ನು ಸೇರಿಸಿ",
 	"growthexperiments-homepage-suggestededits-tasktype-name-link-recommendation": "ಲೇಖನಗಳ ನಡುವೆ ಕೊಂಡಿಗಳನ್ನು ಸೇರಿಸಿ",
@@ -135,5 +138,6 @@
 	"growthexperiments-addimage-skip-dialog-cancel": "ರದ್ದುಮಾಡಿ",
 	"growthexperiments-addimage-caption-info-dialog-guidelines-language": "ಈ ಲೇಖನದ ಭಾಷೆಯಲ್ಲಿ ಬರೆಯಿರಿ: $1",
 	"growthexperiments-structuredtask-user-error-login-cta": "ಲಾಗ್ ಇನ್",
-	"growthexperiments-addimage-summary-label": "ಸಾರಾಂಶ"
+	"growthexperiments-addimage-summary-label": "ಸಾರಾಂಶ",
+	"growthexperiments-homepage-mentorship-optout-confirmation-done": "ಮುಗಿಯಿತು"
 }

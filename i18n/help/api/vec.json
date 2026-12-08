@@ -1,0 +1,17 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-helppanelquestionposter-summary": "Jestise łe domande publegàe tramite el paneło de juto par l'utensa corente.",
+	"apihelp-helppanelquestionposter-param-body": "El testo de ła domanda fornìa da l'utensa.",
+	"apihelp-helppanelquestionposter-param-source": "El metodo co'l cuałe ła domanda ła xe stada publegada.",
+	"apihelp-helppanelquestionposter-paramvalue-source-helpdesk": "El paneło \"Domanda al sporteło de juto\"",
+	"apihelp-helppanelquestionposter-paramvalue-source-mentor-homepage": "El paneło \"Domanda al to tutor\" su ła pàjina prinsipałe de łe nove utense",
+	"apihelp-helppanelquestionposter-paramvalue-source-mentor-helppanel": "Ła schermada \"Domanda al to tutor\" sul paneło de juto",
+	"apihelp-helppanelquestionposter-paramvalue-source-helppanel": "El paneło \"Domanda al sporteło de juto\" (nome presedente)",
+	"apihelp-helppanelquestionposter-paramvalue-source-homepage-mentorship": "El paneło \"Domanda al to tutor\" su ła pàjina prinsipałe de łe nove utense (nome presedente)",
+	"apihelp-helppanelquestionposter-param-relevanttitle": "El tìtoło pertinente, se sełesionà, da includar co ła domanda.",
+	"apierror-mustbeloggedin-helppanelquestionposter": "Ti ga da far l'aceso par far na domanda."
+}

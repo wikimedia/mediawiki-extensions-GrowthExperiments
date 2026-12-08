@@ -544,5 +544,7 @@
 	"growthexperiments-homepage-special-contribute-title": "Прапанаваныя праўкі",
 	"growthexperiments-homepage-special-contribute-description": "Унясіце невялікія і лёгкія змены (напрыклад, дадайце спасылку або невялікую папраўку), каб палепшыць існыя артыкулы.",
 	"growthexperiments-homepage-special-contribute-cta": "Паглядзець прапанаваныя праўкі",
-	"growthexperiments-homepage-impact-contributions-link": "Праглядзець усе {{GENDER:$2|вашыя}} праўкі ($1)"
+	"growthexperiments-homepage-impact-contributions-link": "Праглядзець усе {{GENDER:$2|вашыя}} праўкі ($1)",
+	"echo-category-title-ge-newcomer": "Функцыі «Росту»",
+	"echo-pref-tooltip-ge-newcomer": "Паведамляць мне пра задачы для пачаткоўцаў і іншыя функцыі, прызначаныя для дапамогі новым удзельнікам."
 }
