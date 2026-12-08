@@ -3,6 +3,9 @@
 // FIXME Overrides for the help panel button not overlapping with other
 // interfaces, see T399864
 .mw-portlet-dock-bottom.mw-ge-underlaid-dock-menu {
+	transition-property: margin-bottom;
+	transition-duration: @transition-duration-medium;
+
 	// Add specificity to override .client-js .mw-portlet-dock-bottom z-index:9999
 	.client-js & {
 		// Prevents overlap with the own help panel overlay, VEs edit summary dialog. Lower index
@@ -23,6 +26,7 @@
 	}
 	// Stay in the dock's flow so other dock items, such as the Add Link "show suggestion"
 	// button, stack above the help button instead of covering it (T421306).
+	// Without the dock, the button is fixed and gets the margin itself.
 	transition-property: margin-bottom;
 	transition-duration: @transition-duration-medium;
 	font-size: @font-size-small;

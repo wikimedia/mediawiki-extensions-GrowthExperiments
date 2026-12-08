@@ -157,11 +157,18 @@
 				}
 				target.on( 'surfaceReady', () => {
 					const surface = target.getSurface();
+					// Move the whole dock up. A margin on the button inside the dock makes the
+					// dock taller, and the dock then covers the content below it.
+					const $paddingTarget = helpButtonLocationDock ?
+						$( `#${ dockPortletId }` ) : $buttonWrapper;
 					const onSurfacePadding = function () {
-						$buttonWrapper.css( 'margin-bottom', surface.getPadding().bottom + 'px' );
+						$paddingTarget.css( 'margin-bottom', surface.getPadding().bottom + 'px' );
 					};
 					const onSurfacePaddingDebounced = OO.ui.debounce( onSurfacePadding );
 					surface.on( 'padding', onSurfacePaddingDebounced );
+					target.once( 'teardown', () => {
+						$paddingTarget.css( 'margin-bottom', '' );
+					} );
 				} );
 			} );
 		}
