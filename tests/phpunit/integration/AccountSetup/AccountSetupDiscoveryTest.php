@@ -22,7 +22,8 @@ use MediaWikiIntegrationTestCase;
 
 /**
  * The homepage discovery tour and the mobile discovery notice must not show on
- * Special:AccountSetup, because the account setup dialog covers the page.
+ * Special:AccountSetup, because the account setup dialog covers the page. Users with
+ * Home must not get them on any page, because both point to Special:Homepage (T446094).
  *
  * @group Database
  * @covers \GrowthExperiments\TourHooks::onBeforePageDisplay
@@ -35,6 +36,12 @@ class AccountSetupDiscoveryTest extends MediaWikiIntegrationTestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		// Start with a user without Home: users with Home never get the tour or the
+		// notice. The Home tests below turn it on.
+		$this->overrideConfigValues( [
+			'GEHomeEnabled' => false,
+			'GEHomeBetaFeatureEnabled' => false,
+		] );
 		$this->pushedJobs = [];
 		$jobQueueGroup = $this->createNoOpMock( JobQueueGroup::class, [ 'lazyPush' ] );
 		$jobQueueGroup->method( 'lazyPush' )->willReturnCallback( function ( $job ) {
@@ -71,6 +78,52 @@ class AccountSetupDiscoveryTest extends MediaWikiIntegrationTestCase {
 		// The notice is not marked as seen, so the user gets it on the next page.
 		$this->assertSame( [], $this->pushedJobs );
 
+		$siteNotice = $this->runSiteNoticeAfter( $user, Title::makeTitle( NS_MAIN, 'Some article' ) );
+		$this->assertStringContainsString( 'mw-ge-homepage-discovery-banner-mobile', $siteNotice );
+	}
+
+	public function testNoDiscoveryTourForHomeUser(): void {
+		$this->markTestSkippedIfExtensionNotLoaded( 'PersonalDashboard' );
+		if ( !TourHooks::growthTourDependenciesLoaded() ) {
+			$this->markTestSkipped( 'GuidedTour, Echo and EventLogging are needed for the tour.' );
+		}
+		$this->overrideConfigValue( 'GEHomeEnabled', true );
+		$user = $this->newNewcomer( [ TourHooks::TOUR_COMPLETED_HOMEPAGE_DISCOVERY => 0 ] );
+
+		$this->assertNotContains(
+			'ext.guidedTour.tour.homepage_discovery',
+			$this->runBeforePageDisplay( $user, SpecialPage::getTitleFor( 'Home' ) )->getModules()
+		);
+		$this->assertNotContains(
+			'ext.guidedTour.tour.homepage_discovery',
+			$this->runBeforePageDisplay( $user, Title::makeTitle( NS_MAIN, 'Some article' ) )->getModules()
+		);
+
+		// Make sure that the assertions above do not pass for an unrelated reason.
+		$this->overrideConfigValue( 'GEHomeEnabled', false );
+		$this->assertContains(
+			'ext.guidedTour.tour.homepage_discovery',
+			$this->runBeforePageDisplay( $user, Title::makeTitle( NS_MAIN, 'Some article' ) )->getModules()
+		);
+	}
+
+	public function testNoMobileDiscoveryNoticeForHomeUser(): void {
+		$this->markTestSkippedIfExtensionNotLoaded( 'PersonalDashboard' );
+		if ( !class_exists( SkinMinerva::class ) ) {
+			$this->markTestSkipped( 'Minerva is not available.' );
+		}
+		$this->overrideConfigValue( 'GEHomeEnabled', true );
+		$user = $this->newNewcomer( [ HomepageHooks::HOMEPAGE_MOBILE_DISCOVERY_NOTICE_SEEN => 0 ] );
+
+		$siteNotice = $this->runSiteNoticeAfter( $user, SpecialPage::getTitleFor( 'Home' ) );
+		$this->assertStringNotContainsString( 'mw-ge-homepage-discovery-banner-mobile', $siteNotice );
+		$siteNotice = $this->runSiteNoticeAfter( $user, Title::makeTitle( NS_MAIN, 'Some article' ) );
+		$this->assertStringNotContainsString( 'mw-ge-homepage-discovery-banner-mobile', $siteNotice );
+		// The notice is not marked as seen either.
+		$this->assertSame( [], $this->pushedJobs );
+
+		// Make sure that the assertions above do not pass for an unrelated reason.
+		$this->overrideConfigValue( 'GEHomeEnabled', false );
 		$siteNotice = $this->runSiteNoticeAfter( $user, Title::makeTitle( NS_MAIN, 'Some article' ) );
 		$this->assertStringContainsString( 'mw-ge-homepage-discovery-banner-mobile', $siteNotice );
 	}

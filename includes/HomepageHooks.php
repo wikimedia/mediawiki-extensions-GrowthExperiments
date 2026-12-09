@@ -995,6 +995,11 @@ class HomepageHooks implements
 			if ( $skin->getTitle()->isSpecial( 'AccountSetup' ) ) {
 				return true;
 			}
+			// These notices are about Special:Homepage, which redirects users with Home
+			// to Special:Home (T446094).
+			if ( $this->featureManager->isHomeEnabledForUser( $user ) ) {
+				return true;
+			}
 
 			$siteNoticeGenerator = new SiteNoticeGenerator(
 				$this->userOptionsLookup,

@@ -36,10 +36,12 @@ class TourHooks implements
 	public function onBeforePageDisplay( $out, $skin ): void {
 		// Show the discovery tour if the user isn't on WelcomeSurvey, AccountSetup or Homepage.
 		// If they have already seen the welcome tour, don't show the discovery one.
+		// Users with Home don't get it at all: it points to Special:Homepage (T446094).
 		if ( !$out->getTitle()->isSpecial( 'WelcomeSurvey' ) &&
 			 !$out->getTitle()->isSpecial( 'AccountSetup' ) &&
 			 !$out->getTitle()->isSpecial( 'Homepage' ) &&
 			 HomepageHooks::isHomepageEnabled( $out->getUser() ) &&
+			 !$this->featureManager->isHomeEnabledForUser( $out->getUser() ) &&
 			 !Util::isMobile( $skin ) &&
 			 !$this->userOptionsLookup->getBoolOption( $out->getUser(), self::TOUR_COMPLETED_HOMEPAGE_WELCOME )
 		) {
