@@ -6,7 +6,8 @@
 			"Gomoko",
 			"SleaY",
 			"Verdy p",
-			"Wladek92"
+			"Wladek92",
+			"Escargot bleu"
 		]
 	},
 	"apihelp-growthstarmentee-summary": "Marquer ou supprimer le marquage d’un tutoré tel que signalé d’une étoile par l’utilisateur courant (stocké de façon confidentielle et non journalisé)",
@@ -23,6 +24,7 @@
 	"apihelp-growthsetmenteestatus-param-state-enabled": "Le module de mentorat est activé",
 	"apihelp-growthsetmenteestatus-param-state-disabled": "Le module de tutorat est complètement désactivé. Cela est normalement défini par le logiciel et utilisé pour les tests A / B.",
 	"apihelp-growthsetmenteestatus-param-state-optout": "L'apprenti a quitté le mentorat ; la relation apprenti – mentor sera supprimée, le module de mentorat sera remplacé par la possibilité de se réinscrire.",
+	"apierror-growthexperiments-setmenteestatus-no-change": "Aucun changement n'a été apporté à votre statut de mentor.",
 	"apihelp-query+growthmenteestatus-summary": "Interroge l’état de tutoré de l’utilisateur actuel ; voir la documentation de « action=growthsetmenteestatus » pour des informations détaillées sur les états individuels.",
 	"apihelp-query+growthmentormentee-summary": "Obtenir tous les tutorés affectés à un tuteur donné.",
 	"apihelp-query+growthmentormentee-param-gemmmentor": "Tuteur pour lequel rechercher les tutorés",

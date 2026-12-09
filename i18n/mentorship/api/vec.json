@@ -1,0 +1,36 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-growthstarmentee-summary": "Xonta o cava un ałievo dai preferìi de l’utensa corente (el dato el xe privato e no’l vien rejistrà inte’l rejistro)",
+	"apihelp-growthstarmentee-param-gesaction": "Asion da far (<kbd>star</kbd> o <kbd>unstar</kbd>)",
+	"apihelp-growthstarmentee-param-gesmentee": "Ałievo da xontar ai preferìi o cavar dai preferìi",
+	"apihelp-query+growthstarredmentees-summary": "Recupera ła łista dei ałievi che el tutor che ga fato l’aceso el ga xontà ai preferìi",
+	"apihelp-query+growthmentorstatus-summary": "Interòga el stato de tutor de l’utensa corente",
+	"apihelp-growthmentordashboardupdatedata-summary": "Pianìfega un ajornamento straordenario de’l mòduło de riepiłogo dei ałievi inte’l paneło de’l tutor. Par motivi de prestasion se poł pianificar soło un ajornamento ogni do ore.",
+	"apihelp-growthsetmenteestatus-summary": "Inpòsta el stato de l’ałievo (i ałievi i poł ativar o desativar el mòduło de tutorajo, o rinunsiar al tutorajo del tuto, ełiminando el raporto co’l tutor)",
+	"apihelp-growthsetmenteestatus-param-state": "Stato novo de l’ałievo (avixo: inpostar su optout ełìmina par senpre el raporto fra ałievo e tutor)",
+	"apihelp-growthsetmenteestatus-param-state-enabled": "El mòduło de tutorajo el xe ativà",
+	"apihelp-growthsetmenteestatus-param-state-disabled": "El mòduło de tutorajo el xe desativà del tuto. De sòłito xe el software che inposta sto stato par łe prove A/B.",
+	"apihelp-growthsetmenteestatus-param-state-optout": "L’ałievo el ga rinunsià al tutorajo: el raporto co’l tutor el vegnarà ełiminà. Al posto de’l mòduło ghe sarà ła posibiłità de tornar a iscrìvarse.",
+	"apierror-growthexperiments-setmenteestatus-no-change": "El to stato de tutorajo no’l xe stà canbià.",
+	"apihelp-query+growthmenteestatus-summary": "Interòga el stato de ałievo de l’utensa corente; consulta ła documentasion de action=growthsetmenteestatus par saver de pì so i stati.",
+	"apihelp-query+growthmentormentee-summary": "Recupera tuti i ałievi asenjà a un tutor",
+	"apihelp-query+growthmentormentee-param-gemmmentor": "Tutor par cui interogar i ałievi",
+	"apihelp-growthmanagementorlist-summary": "Xestise łe informasion inte ła łista struturà dei tutor (de sòłito salvà in [[MediaWiki:GrowthMentors.json]]). I tutor de deso e cuełi futuri i poł doparar sto mòduło par xontarse o canbiar i so dati. I aministradori i poł dopararlo par tute łe utense.",
+	"apihelp-growthmanagementorlist-param-geaction": "Asion",
+	"apihelp-growthmanagementorlist-param-message": "Mesajo de prexentasion (dòpara na stringa voda par el mesajo predefinìo de’l tutor)",
+	"apihelp-growthmanagementorlist-param-weight": "Pexo",
+	"apihelp-growthmanagementorlist-param-isaway": "El tutor xeło asente deso? Bisogna inpostar sto vałor (predefinìo false).",
+	"apihelp-growthmanagementorlist-param-awaytimestamp": "Fin a cuando xeło asente el tutor? El màsimo el xe un ano da ancuo. Ignorà se isaway no’l xe true.",
+	"apihelp-growthmanagementorlist-param-summary": "Motivasion de’l canbio",
+	"apihelp-growthmanagementorlist-param-username": "Nome utensa de’l tutor interesà da’l canbio. Se no se ghe dà un nome, se dòpara l’utensa che ga fato l’aceso. Soło łe utense co i permisi justi łe poł dopararlo.",
+	"growthexperiments-api-managementors-error-no-away-timestamp": "Se isaway el xe true, bisogna fornire awaytimestamp.",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-summary": "Invàłida el sujerimento de un ałievo che merita un conprimento inte’l mòduło dei conprimenti personałixà de’l paneło de’l tutor",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-mentee": "Ałievo da invałidar",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-reason": "Motivasion par invałidar el sujerimento",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-skipreason": "Motivasion par saltar e invałidar el sujerimento",
+	"apihelp-query+growthmentorlist-summary": "Ełenca tuti i tutor"
+}

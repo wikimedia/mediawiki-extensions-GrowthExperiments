@@ -31,7 +31,7 @@
 		]
 	},
 	"growthexperiments-home-specialpage-title": "{{GENDER:$1|您好}}，{{bidi:$1}}！",
-	"growthexperiments-homepage-specialpage-title": "您好，{{bidi:$1}}{{GENDER:$1|先生|女士}}！",
+	"growthexperiments-homepage-specialpage-title": "{{GENDER:您好}}，{{bidi:$1}}！",
 	"growthexperiments-homepage-specialpage-list": "新手首頁",
 	"growthexperiments-home-tab": "首頁",
 	"growthexperiments-homepage-tab": "首頁",
