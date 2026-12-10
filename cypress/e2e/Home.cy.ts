@@ -44,7 +44,7 @@ describe( 'Special:Home', () => {
 			home.impactTotalEdits.should( 'have.text', '1' );
 			home.surveyLink.within( () => {
 				cy.get( 'a' ).should( 'have.attr', 'href',
-					'https://wikimediafoundation.limesurvey.net/179424?lang=en' );
+					'https://wikimediafoundation.limesurvey.net/262633?lang=en' );
 			} );
 		} );
 	} );
