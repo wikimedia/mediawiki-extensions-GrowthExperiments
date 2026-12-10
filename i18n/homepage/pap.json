@@ -12,7 +12,10 @@
 	"growthexperiments-homepage-impact-recent-activity-last-edit-text": "Último adaptashon",
 	"growthexperiments-homepage-impact-recent-activity-best-streak-text": "Mihó sekuensia",
 	"growthexperiments-homepage-impact-recent-activity-streak-count-text": "$1 {{PLURAL:$1|dia}}",
+	"growthexperiments-homepage-impact-edited-articles-trend-chart-count-label": "Bista di artíkulo ku {{GENDER:|abo a}} editá",
+	"growthexperiments-homepage-impact-edited-articles-trend-chart-count-label-third-person": "Bista di artíkulo editá",
 	"growthexperiments-homepage-impact-scores-edit-count": "Kontribushon",
 	"growthexperiments-homepage-impact-scores-thanks-count": "Danki risibí",
-	"growthexperiments-homepage-impact-scores-best-streak-info-data-text-single-day": "Aktualmente, bo mihó sekuensia ta un dia. Bo a logra esaki riba $2."
+	"growthexperiments-homepage-impact-scores-best-streak-info-data-text-single-day": "Aktualmente, bo mihó sekuensia ta un dia. Bo a logra esaki riba $2.",
+	"growthexperiments-homepage-impact-subheader-text": "Mas bista (desde {{GENDER:|bo}} adaptashon)"
 }

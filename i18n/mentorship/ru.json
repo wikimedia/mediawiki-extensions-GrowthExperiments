@@ -17,7 +17,8 @@
 			"Stjn",
 			"UniCollab",
 			"Yurina Tatiana",
-			"Vonavy"
+			"Vonavy",
+			"Mitte27"
 		]
 	},
 	"growthexperiments-mentor-dashboard-title": "Панель наставника",
@@ -101,6 +102,7 @@
 	"growthexperiments-quit-mentorship-reassign-mentees-confirm": "Да, назначить моим подопечным другого наставника",
 	"growthexperiments-quit-mentorship-success": "Вскоре вашим подопечным будут назначены другие наставники.",
 	"growthexperiments-quit-mentorship-reassign-mentees-log-message": "$1 {{GENDER:$1|покинул|покинула}} наставничество.",
+	"growthexperiments-quit-mentorship-reassign-mentees-log-message-removed": "{{GENDER:$2|удалил|удалила}} из наставничества $1",
 	"echo-category-title-ge-mentorship": "Наставничество",
 	"echo-pref-tooltip-ge-mentorship": "Уведомления, связанные с функциями наставничества, разрабатываемыми командой Роста. Это уведомление о том, что вас взяли себе за подопечного или что одного из ваших подопечных взял себе кто-то другой.",
 	"growthexperiments-notification-header-mentee-claimed": "{{GENDER:$3|Вашего подопечного|Вашу подопечную}} $3 {{GENDER:$2|взял|взяла}} себе $1.",

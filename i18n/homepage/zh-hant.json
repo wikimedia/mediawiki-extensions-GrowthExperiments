@@ -30,7 +30,7 @@
 			"Addonian1123"
 		]
 	},
-	"growthexperiments-homepage-specialpage-title": "您好，{{bidi:$1}}{{GENDER:$1|先生|女士}}！",
+	"growthexperiments-homepage-specialpage-title": "{{GENDER:您好}}，{{bidi:$1}}！",
 	"growthexperiments-homepage-tab": "首頁",
 	"tooltip-pt-homepage": "{{GENDER:|您的}}首頁",
 	"prefs-homepage": "新手編輯者功能",
