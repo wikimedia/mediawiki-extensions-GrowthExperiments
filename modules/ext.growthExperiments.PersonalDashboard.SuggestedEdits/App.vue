@@ -17,10 +17,6 @@
 			v-model:open="showWelcomeBack"
 			@select-interests="openInterestsFromWelcomeBack"></welcome-back-dialog>
 
-		<quality-gate-dialog
-			v-model:open="showQualityGate"
-			:task-type="qualityGateTaskType"></quality-gate-dialog>
-
 		<feed-panel
 			v-bind="{ ...$attrs, ...feedState }"
 			module-name="ext.growthExperiments.PersonalDashboard.SuggestedEdits"
@@ -35,7 +31,6 @@
 					:task="item"
 					:position="feedState.items.indexOf( item )"
 					@click="() => onTaskCardClick( item.tasktype )"
-					@quality-gate-failed="onQualityGateFailed"
 				></task-card>
 			</template>
 			<!-- The design shows empty cards with the large thumbnail while the tasks load. -->
@@ -105,7 +100,6 @@ const {
 	ModuleHeaderMenu,
 } = require( 'ext.personalDashboard.common' );
 const AboutPanel = require( './AboutPanel.vue' );
-const QualityGateDialog = require( './QualityGateDialog.vue' );
 const TaskCard = require( './TaskCard.vue' );
 const TaskTypesDialog = require( './TaskTypesDialog.vue' );
 const InterestSelectorDialog = require( './InterestSelectorDialog.vue' );
@@ -218,7 +212,6 @@ module.exports = exports = defineComponent( {
 		InterestsNotice,
 		ModuleHeaderMenu,
 		NoMatchNotice,
-		QualityGateDialog,
 		TaskCard,
 		TaskTypesDialog,
 		WelcomeBackDialog,
@@ -308,11 +301,6 @@ module.exports = exports = defineComponent( {
 				[ 'mediawiki_skin', 'mediawiki_site_content_language' ],
 			);
 		}
-
-		// The task type stays set when the dialog closes, so the text does not
-		// disappear while the dialog fades out.
-		const showQualityGate = ref( false );
-		const qualityGateTaskType = ref( null );
 
 		// When the notice goes, it can hold the focus: the user dismissed it, or a
 		// dialog opened from it gave the focus back to it. Without the notice the
@@ -519,23 +507,12 @@ module.exports = exports = defineComponent( {
 			instrumentation.sendClick( 'module_suggested_edits_suggestion', { suggestion_type: cardTaskType } );
 		}
 
-		/**
-		 * @param {string} cardTaskType The type of the task that failed a quality gate
-		 */
-		function onQualityGateFailed( cardTaskType ) {
-			qualityGateTaskType.value = cardTaskType;
-			showQualityGate.value = true;
-		}
-
 		return {
 			defaultPopoverAction,
 			onSelectInterestsButtonClick,
 			onThreeDotMenuOpen,
 			onThreeDotMenuItemSelect,
 			onTaskCardClick,
-			onQualityGateFailed,
-			qualityGateTaskType,
-			showQualityGate,
 			feedState,
 			headerMenu,
 			getSavedCount,

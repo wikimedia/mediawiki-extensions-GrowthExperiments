@@ -25,6 +25,8 @@ use MediaWiki\User\Options\UserOptionsLookup;
  * The mobile swipe pane stays with the Homepage module for now. Cards link
  * through Special:Homepage/newcomertask, so structured tasks do start from
  * here, without the quality gate the Homepage carousel runs before navigating.
+ * The feed does not show the task types over their daily limit, so the cards do
+ * not need that gate.
  */
 class SuggestedEdits extends BaseModule {
 
