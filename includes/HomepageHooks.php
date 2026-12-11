@@ -90,6 +90,7 @@ use OOUI\ButtonWidget;
 use Psr\Log\LoggerInterface;
 use StatusValue;
 use stdClass;
+use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Rdbms\IDBAccessObject;
 use Wikimedia\Stats\StatsFactory;
 
@@ -153,6 +154,7 @@ class HomepageHooks implements
 		private TaskTypeManager $taskTypeManager,
 		private LevelingUpManager $levelingUpManager,
 		private FeatureManager $featureManager,
+		private IConnectionProvider $connectionProvider,
 		private LoggerInterface $logger
 	) {
 		// Ideally RequestContext would be injected but the way hook handlers are defined makes that hard.
@@ -822,6 +824,9 @@ class HomepageHooks implements
 		}
 		// Place an empty user impact object in the database table cache, to avoid
 		// making an extra HTTP request on first visit to Special:Homepage.
+		// The update depends on the primary database: if the account creation
+		// is rolled back, it is cancelled, so it does not store a row for a
+		// user ID that does not exist.
 		DeferredUpdates::addCallableUpdate( function () use ( $user ) {
 			$userImpact = $this->userImpactLookup->getExpensiveUserImpact(
 				$user,
@@ -830,7 +835,7 @@ class HomepageHooks implements
 			if ( $userImpact ) {
 				$this->userImpactStore->setUserImpact( $userImpact );
 			}
-		} );
+		}, DeferredUpdates::POSTSEND, $this->connectionProvider->getPrimaryDatabase() );
 
 		if ( SuggestedEdits::isEnabledForAnyone( $this->config ) ) {
 			if ( $this->featureManager->getHomeAvailability() !== HomeAvailability::Wikiwide ) {
@@ -839,6 +844,9 @@ class HomepageHooks implements
 				// will pull from the cached TaskSet instead of doing time-consuming search queries.
 				// This is not run for wikis that have Special:Home enabled globally, because those
 				// ask the user to select interests before the first task request.
+				// The update depends on the primary database: if the account creation
+				// is rolled back, it is cancelled, so it does not schedule a
+				// NewcomerTasksCacheRefreshJob for a user ID that does not exist (T434544).
 				DeferredUpdates::addCallableUpdate( function () use ( $user ) {
 					$taskSuggester = $this->taskSuggesterFactory->create();
 					$taskSuggester->suggest(
@@ -848,7 +856,7 @@ class HomepageHooks implements
 							$this->taskTypeManager->getTaskTypesForUser( $user )
 						)
 					);
-				} );
+				}, DeferredUpdates::POSTSEND, $this->connectionProvider->getPrimaryDatabase() );
 			}
 
 			$this->levelingUpManager->scheduleKeepGoingNotification( $user );

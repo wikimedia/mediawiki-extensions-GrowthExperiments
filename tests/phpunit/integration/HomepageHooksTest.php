@@ -14,6 +14,8 @@ use GrowthExperiments\HomepageHooks;
 use GrowthExperiments\HomepageModules\SuggestedEdits;
 use GrowthExperiments\Mentorship\IMentorManager;
 use GrowthExperiments\NewcomerTasks\ConfigurationLoader\ConfigurationLoader;
+use GrowthExperiments\NewcomerTasks\TaskSuggester\TaskSuggester;
+use GrowthExperiments\NewcomerTasks\TaskSuggester\TaskSuggesterFactory;
 use GrowthExperiments\NewcomerTasks\TaskSuggester\UnderlinkedFunctionScoreBuilder;
 use GrowthExperiments\NewcomerTasks\TaskType\LinkRecommendationTaskType;
 use GrowthExperiments\NewcomerTasks\TaskType\LinkRecommendationTaskTypeHandler;
@@ -21,8 +23,12 @@ use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
 use GrowthExperiments\NewcomerTasks\TaskType\TemplateBasedTaskType;
 use GrowthExperiments\TemplateCollectionFeature;
 use GrowthExperiments\Tests\Helpers\HomepageHooksHelpers;
+use GrowthExperiments\UserImpact\ExpensiveUserImpact;
+use GrowthExperiments\UserImpact\UserImpactLookup;
+use GrowthExperiments\UserImpact\UserImpactStore;
 use MediaWiki\Context\DerivativeContext;
 use MediaWiki\Context\RequestContext;
+use MediaWiki\Deferred\DeferredUpdates;
 use MediaWiki\HookContainer\HookRunner;
 use MediaWiki\RecentChanges\RecentChange;
 use MediaWiki\Request\FauxRequest;
@@ -131,8 +137,57 @@ class HomepageHooksTest extends MediaWikiIntegrationTestCase {
 			$growthServices->getTaskTypeManager(),
 			$growthServices->getLevelingUpManager(),
 			$growthServices->getFeatureManager(),
+			$services->getConnectionProvider(),
 			$growthServices->getLogger()
 		);
+	}
+
+	public static function provideNewAccountDeferredUpdates(): iterable {
+		yield 'account creation is committed' => [ true, 1 ];
+		yield 'account creation is rolled back' => [ false, 0 ];
+	}
+
+	/**
+	 * The new account's task cache is warmed, and its empty user impact is
+	 * stored, only if the account creation is committed. Otherwise, the cache
+	 * refresh job would get a user ID that does not exist (T434544), and the
+	 * user impact table would keep a row for that user ID.
+	 *
+	 * @dataProvider provideNewAccountDeferredUpdates
+	 */
+	public function testNewAccountDeferredUpdatesFollowTheTransaction(
+		bool $commit, int $expectedCalls
+	) {
+		$this->overrideConfigValues( [
+			'GEHomepageEnabled' => true,
+			'GEHomepageSuggestedEditsEnabled' => true,
+			'GEHomeEnabled' => false,
+		] );
+		$taskSuggesterFactory = $this->createMock( TaskSuggesterFactory::class );
+		$taskSuggesterFactory->expects( $this->exactly( $expectedCalls ) )
+			->method( 'create' )
+			->willReturn( $this->createMock( TaskSuggester::class ) );
+		$this->setService( 'GrowthExperimentsTaskSuggesterFactory', $taskSuggesterFactory );
+		$userImpactLookup = $this->createMock( UserImpactLookup::class );
+		$userImpactLookup->method( 'getExpensiveUserImpact' )
+			->willReturn( $this->createMock( ExpensiveUserImpact::class ) );
+		$this->setService( 'GrowthExperimentsUserImpactLookup', $userImpactLookup );
+		$userImpactStore = $this->createMock( UserImpactStore::class );
+		$userImpactStore->expects( $this->exactly( $expectedCalls ) )
+			->method( 'setUserImpact' );
+		$this->setService( 'GrowthExperimentsUserImpactStore', $userImpactStore );
+		$user = $this->getMutableTestUser()->getUser();
+		$homepageHooks = $this->getHomepageHooks();
+
+		$dbw = $this->getDb();
+		$dbw->begin( __METHOD__ );
+		$homepageHooks->onLocalUserCreated( $user, false );
+		if ( $commit ) {
+			$dbw->commit( __METHOD__ );
+		} else {
+			$dbw->rollback( __METHOD__ );
+		}
+		DeferredUpdates::doUpdates();
 	}
 
 	/**

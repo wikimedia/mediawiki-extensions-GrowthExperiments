@@ -25,6 +25,7 @@ use MediaWiki\User\Options\UserOptionsLookup;
 use MediaWiki\User\Options\UserOptionsManager;
 use MediaWiki\User\UserIdentityUtils;
 use Psr\Log\NullLogger;
+use Wikimedia\Rdbms\IConnectionProvider;
 use Wikimedia\Stats\StatsFactory;
 
 trait HomepageHooksHelpers {
@@ -59,6 +60,7 @@ trait HomepageHooksHelpers {
 			$this->createNoOpMock( TaskTypeManager::class ),
 			$this->createNoOpMock( LevelingUpManager::class ),
 			$this->createNoOpMock( FeatureManager::class ),
+			$this->createNoOpMock( IConnectionProvider::class ),
 			new NullLogger()
 		);
 	}
