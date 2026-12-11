@@ -141,6 +141,8 @@
 	"communityconfiguration-mentorship-gementorshipautomaticeligibility-control-label": "Редакторы, отвечающие указанным критериям, автоматически получают право стать наставниками",
 	"communityconfiguration-mentorship-gementorshipautomaticeligibility-description": "Если этот параметр останется не отмеченным при включённых функциях наставничества, потенциальные наставники не смогут записаться в программу наставничества, если только у них нет права записываться в наставники или их не добавят администраторы как новых наставников через служебную страницу [[Special:ManageMentors]].",
 	"communityconfiguration-mentorship-gementorshipenabled-control-label": "Функции наставничества включены.",
+	"communityconfiguration-mentorship-gementorshipminimumage-label": "Минимальный срок регистрации для назначения наставником (в днях)",
+	"communityconfiguration-mentorship-gementorshipminimumeditcount-label": "Минимальное количество правок (в любом пространстве) для назначения наставником.",
 	"communityconfiguration-mentorship-gementorshipstartoptedoutthresholds-enabled-control-label": "Исключить опытных пользователей из участия в программе наставничества",
 	"communityconfiguration-mentorship-gementorshipstartoptedoutthresholds-enabled-help-text": "При включении этой функции подопечные автоматически исключаются из программы наставничества после достижения обоих пороговых значений. При этом они по-прежнему могут найти наставника через свою домашнюю страницу.",
 	"communityconfiguration-mentorship-gementorshipstartoptedoutthresholds-mineditcount-label": "Количество правок",

@@ -1,0 +1,23 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"apihelp-homepagequestionstore-summary": "Recupera łe domande formatà publicà dai mòdułi de ła pàjina prinsipałe",
+	"apihelp-homepagequestionstore-param-storage": "Dove che łe domande łe xe salvà.",
+	"apihelp-growthsetmentor-summary": "Asenja el tutor de na utensa. El canbio el sarà rejistrà publicamente.",
+	"apihelp-growthsetmentor-param-mentee": "Nome utensa de l’ałievo",
+	"apihelp-growthsetmentor-param-mentor": "Nome utensa de’l tutor",
+	"apihelp-growthsetmentor-param-reason": "Motivasion de’l canbio",
+	"apihelp-query+growthimagesuggestiondata-summary": "Recupera i [https://www.mediawiki.org/wiki/wikitech:Add_Image dati dei sujerimenti de imàjini] asosià, se disponìbiłi",
+	"apihelp-query+growthimagesuggestiondata-param-tasktype": "ID de’l tipo de conpito (par indicar se recuperar i dati dei sujerimenti de imàjini par tuta ła voze o par na sesion)",
+	"growthexperiments-homepage-imagesuggestiondata-not-in-config": "El tipo de conpito co ID «$1» no’l xe sta catà inte ła configurasion de ła wiki.",
+	"apihelp-growthinvalidateimagerecommendation-summary": "Invàłida un sujerimento de imàjine.",
+	"apihelp-growthinvalidateimagerecommendation-extended-description": "Ciàmar sta API fa ste operasion:\n\n* Reinpòsta el [https://www.mediawiki.org/wiki/wikitech:Add_Image tag ponderà «hasrecommendation:image»] de ła voze, cussì ła voze no ła vien pì tornà fora inte i rexułtati de riserca dei sujerimenti de imàjini.\n\n* Xonta ła voze a na cache de breve durada. ImageRecommendationFilter de l’estension [https://www.mediawiki.org/wiki/Extension:GrowthExperiments GrowthExperiments] ła consulta par desìdar se cavar ła voze da ła coa dei canbi sujerìi a l’utensa, sia in [[Special:Homepage]] sia co ła API [[Special:ApiHelp/query+growthtasks|action=query&list=growthtasks]].\n\n* Xenera e invia a EventGate un evento par el [https://schema.wikimedia.org/#!/secondary/jsonschema/mediawiki/page/image-suggestions-feedback fluso image-suggestions-feedback]. Cussì se poł mełjorar el proseso dei sujerimenti de imàjini, parchè el còdaxe del proseso el poł tegnir conto dei pareri de łe utense co’l xenera i sujerimenti.\n\nPar saverghene de pì: [https://www.mediawiki.org/wiki/Special:MyLanguage/Growth/Personalized_first_day/Structured_tasks/Add_an_image mediawiki.org]",
+	"apihelp-growthinvalidateimagerecommendation-param-tasktype": "Tipo de conpito (par tuta ła voze o par na sesion)",
+	"apihelp-growthinvalidateimagerecommendation-param-title": "Tìtoło de ła voze a cui se riferise el conpito de sujerimento de imàjine",
+	"apihelp-growthinvalidateimagerecommendation-param-filename": "El nome de’l file sensa prefiso par el sujerimento de imàjine, par exenpio <kbd>Foo.jpg</kbd>",
+	"apihelp-growthinvalidateimagerecommendation-param-sectiontitle": "El tìtoło de ła sesion a cui se riferise el sujerimento de imàjine, par exenpio <kbd>History</kbd>",
+	"apihelp-growthinvalidateimagerecommendation-param-sectionnumber": "L’ìndize, che parte da 1, de ła sesion a cui se riferise el sujerimento de imàjine, par exenpio <kbd>3</kbd>"
+}
