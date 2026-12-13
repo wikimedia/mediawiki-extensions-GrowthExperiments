@@ -20,6 +20,7 @@ use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Json\JsonCodec;
 use MediaWiki\Page\LinkBatch;
 use MediaWiki\Page\LinkBatchFactory;
+use MediaWiki\Status\Status;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFactory;
 use MediaWiki\Title\TitleValue;
@@ -737,6 +738,30 @@ class CacheDecoratorTest extends MediaWikiUnitTestCase {
 			$titles[] = $task->getTitle()->getDBkey();
 		}
 		return $titles;
+	}
+
+	public function testSuggestSerializesStatusValueWithoutPayload(): void {
+		$unserializableStatus = Status::newGood( new class {
+		} );
+		$unserializableStatus->warning( 'search-warning' );
+		$suggester = new ErrorForwardingTaskSuggester( $unserializableStatus );
+
+		$serializingCache = new class extends HashBagOStuff {
+			protected function doSet( $key, $value, $exptime = 0, $flags = 0 ) {
+				return parent::doSet( $key, unserialize( serialize( $value ) ), $exptime, $flags );
+			}
+		};
+		$this->cache = new WANObjectCache( [ 'cache' => $serializingCache ] );
+
+		$result = $this->newCacheDecorator( $suggester )->suggest(
+			$this->user,
+			new TaskSetFilters( [ 'copyedit' ], [] )
+		);
+
+		$this->assertInstanceOf( StatusValue::class, $result );
+		$this->assertFalse( $result->isGood() );
+		$this->assertTrue( $result->hasMessage( 'search-warning' ) );
+		$this->assertNull( $result->getValue() );
 	}
 
 }
