@@ -314,13 +314,17 @@ class CacheDecorator implements TaskSuggester {
 	}
 
 	/**
-	 * Serialize a value for caching. Serializing StatusValue is left to the default caching logic.
+	 * Serialize a value for caching. StatusValue errors are stripped to a plain StatusValue
+	 * without inner value or subclass state so unserializable search results do not break caching.
 	 */
 	private function serialize( TaskSet|StatusValue $value ): string|StatusValue {
 		if ( $value instanceof TaskSet ) {
 			return $this->jsonCodec->serialize( $value );
 		}
-		return $value;
+		$cleanStatus = StatusValue::newGood();
+		$cleanStatus->merge( $value );
+		$cleanStatus->statusData = null;
+		return $cleanStatus;
 	}
 
 	/**
