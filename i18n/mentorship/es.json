@@ -20,7 +20,7 @@
 		]
 	},
 	"growthexperiments-exception-not-mentored": "El usuario no está mentorizado",
-	"growthexperiments-exception-no-mentored-text": "El usuario no tiene mentor, lo que significa que no puede hacerle una pregunta a su mentor.",
+	"growthexperiments-exception-no-mentored-text": "No tiene persona mentora, lo que significa que {{GENDER:$1|él|ella}} no puede consultar a {{GENDER:$1|su mentor|su mentora|}}",
 	"growthexperiments-mentor-dashboard-title": "Panel de control de mentoría",
 	"growthexperiments-mentor-dashboard-pt-link": "Panel de mentoría",
 	"growthexperiments-mentor-dashboard-must-be-mentor": "Para habilitar el panel de mentoría, necesitas [[$1|inscribirte como mentor o mentora]].",
@@ -38,6 +38,7 @@
 	"growthexperiments-mentor-dashboard-mentee-overview-info-legend-questions": "Preguntas realizadas",
 	"growthexperiments-mentor-dashboard-mentee-overview-info-legend-editcount": "Contribuciones",
 	"growthexperiments-mentor-dashboard-mentee-overview-info-legend-registration": "Fecha de registro",
+	"growthexperiments-mentor-dashboard-mentee-overview-info-updated": "Última actualización hace $1",
 	"growthexperiments-mentor-dashboard-mentee-overview-add-filter": "Filtros",
 	"growthexperiments-mentor-dashboard-mentee-overview-add-filter-submit": "Actualizar",
 	"growthexperiments-mentor-dashboard-mentee-overview-add-filter-total-edits-headline": "Recuento de ediciones",
@@ -155,7 +156,7 @@
 	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-pretext": "Al omitir a una persona sugerida, se la eliminará temporalmente de la lista de personas candidatas a ser reconocidas (durante $1 {{PLURAL:$1|día|días}}). Pueden volver a mostrarse más adelante si su siguiente actividad cumple con {{GENDER:|tus}} parámetros establecidos.",
 	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-reason-already-praised": "Ya he enviado un mensaje de reconocimiento a esta {{GENDER:$1|persona}}",
 	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-reason-not-praiseworthy": "Esta {{GENDER:$1|persona}} no cumple los criterios para ser reconocida",
-	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-reason-not-now": "No quiero enviar el reconocimiento ahora",
+	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-reason-not-now": "No quiero elogiar a este {{GENDER:$1|aprendiz}}",
 	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-reason-other": "Otras razones / Prefiero no decirlo",
 	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-submit": "Enviar",
 	"growthexperiments-mentor-dashboard-personalized-praise-skip-mentee-cancel": "Cancelar",
@@ -183,6 +184,7 @@
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-save": "Guardar",
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-cancel": "Cancelar",
 	"growthexperiments-mentor-dashboard-personalized-praise-settings-success": "Tus preferencias de envío de agradecimiento se han guardado.",
+	"growthexperiments-mentor-list-datatype-mismatch-not-convertible-timestamp": "Se espera que <code>$1</code> sea una marca de tiempo válida y convertible; ID de usuario: <code>$2</code>",
 	"growthexperiments-mentor-writer-error-already-added": "El mentor $1 ya fue agregado a la lista de mentores",
 	"growthexperiments-mentor-writer-error-not-in-the-list": "El mentor $1 no está en la lista de mentores",
 	"growthexperiments-mentor-writer-error-anonymous-user": "Mentor $1 no es un usuario registrado",
@@ -246,5 +248,7 @@
 	"growthexperiments-mentorship-enrollasmentor-error-not-autoeligible": "Solo quienes tengan al menos $1 {{PLURAL:$1|edición|ediciones}} y $2 {{PLURAL:$2|día|días}} de antigüedad pueden convertirse en mentores/as.",
 	"tag-mentor_list_change": "Cambio de la lista de mentores y mentoras",
 	"tag-mentor_list_change-description": "Etiqueta aplicada a las ediciones realizadas en la lista estructurada de mentoría a través de GrowthExperiments",
-	"growthexperiments-mentor-dashboard-mentorship-disabled-with-link": "La mentoría está actualmente desactivada. Los administradores pueden activarla a través de [[$1]]."
+	"growthexperiments-mentor-dashboard-mentorship-disabled-with-link": "La mentoría está actualmente desactivada. Los administradores pueden activarla a través de [[$1]].",
+	"growthexperiments-mentor-list-cleaner-mark-mentor-as-away-action": "Marcar al mentor como «ausente» por $1, «inactivo» durante $2 días",
+	"growthexperiments-mentor-list-cleaner-remove-mentor-action": "Eliminar al mentor por $1, inactivo durante $2 días"
 }
