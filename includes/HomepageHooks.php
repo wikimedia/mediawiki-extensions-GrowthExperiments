@@ -1335,17 +1335,28 @@ class HomepageHooks implements
 		if ( !SuggestedEdits::isEnabledForAnyone( $context->getConfig() ) ) {
 			return;
 		}
-		if ( SuggestedEdits::isActivated( $context->getUser(), $this->userOptionsLookup ) ) {
-			$taskTypeId = $pluginData['taskType'];
-			$wasTaskSurfaced = $pluginData['surfaced'] ?? false;
-			$tags = $this->newcomerTasksChangeTagsManager->getTags(
-				$taskTypeId,
-				$recentChange->getPerformerIdentity(),
-				$wasTaskSurfaced
+		$taskTypeId = $pluginData['taskType'];
+		$wasTaskSurfaced = $pluginData['surfaced'] ?? false;
+		$tags = $this->newcomerTasksChangeTagsManager->getTags(
+			$taskTypeId,
+			$recentChange->getPerformerIdentity(),
+			$wasTaskSurfaced
+		);
+		if ( $tags->isGood() ) {
+			$recentChange->addTags( $tags->getValue() );
+		} else {
+			// Expected, for example when the user has neither activated suggested edits
+			// nor has Home (T447849), so info level rather than a warning.
+			// getTags() returns a single error, so the first message is the reason.
+			$message = $tags->getMessages()[0];
+			$this->logger->info(
+				'Suggested edit saved without task tags for user {user_id} ({task_type} task): {reason}',
+				[
+					'user_id' => $user->getId(),
+					'task_type' => $taskTypeId,
+					'reason' => $message->getKey(),
+				]
 			);
-			if ( $tags->isGood() ) {
-				$recentChange->addTags( $tags->getValue() );
-			}
 		}
 	}
 

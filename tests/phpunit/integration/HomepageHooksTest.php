@@ -41,6 +41,7 @@ use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\User\User;
 use MediaWikiIntegrationTestCase;
+use Psr\Log\LoggerInterface;
 use StatusValue;
 use stdClass;
 use Wikimedia\TestingAccessWrapper;
@@ -369,6 +370,109 @@ class HomepageHooksTest extends MediaWikiIntegrationTestCase {
 		] );
 		$homepageHooks->onRecentChange_save( $recentChange );
 		$this->assertArrayEquals( [ 'foo' ], $recentChange->getAttribute( 'tags' ) );
+	}
+
+	/**
+	 * Save a suggested edit through the hook.
+	 *
+	 * @param User $user
+	 * @param string $taskTypeId
+	 * @param bool $isHomeEnabledForUser
+	 * @param string|null $expectedReason Reason in the one info log expected, or null for no log
+	 * @return RecentChange
+	 */
+	private function saveSuggestedEdit(
+		User $user, string $taskTypeId, bool $isHomeEnabledForUser, ?string $expectedReason
+	): RecentChange {
+		$this->overrideConfigValue( 'GEHomepageSuggestedEditsEnabled', true );
+		$featureManager = $this->createMock( FeatureManager::class );
+		$featureManager->method( 'isHomeEnabledForUser' )->willReturn( $isHomeEnabledForUser );
+		$this->setService( 'GrowthExperimentsFeatureManager', $featureManager );
+		$this->setRequest( new FauxRequest( [
+			'plugins' => 'ge-task-' . $taskTypeId,
+			'data-ge-task-' . $taskTypeId => json_encode( [ 'taskType' => $taskTypeId ] ),
+		], true ) );
+		RequestContext::getMain()->setUser( $user );
+
+		$logger = $this->createMock( LoggerInterface::class );
+		if ( $expectedReason === null ) {
+			$logger->expects( $this->never() )->method( 'info' );
+		} else {
+			$logger->expects( $this->once() )
+				->method( 'info' )
+				->with(
+					'Suggested edit saved without task tags for user {user_id} ({task_type} task): {reason}',
+					$this->callback(
+						static function ( array $context ) use ( $user, $taskTypeId, $expectedReason ) {
+							return $context === [
+								'user_id' => $user->getId(),
+								'task_type' => $taskTypeId,
+								'reason' => $expectedReason,
+							];
+						}
+					)
+				);
+		}
+		$homepageHooks = $this->getHomepageHooks();
+		TestingAccessWrapper::newFromObject( $homepageHooks )->logger = $logger;
+
+		$recentChange = new RecentChange();
+		$recentChange->setAttribs( [
+			'rc_user' => $user->getId(),
+			'rc_user_text' => $user->getName(),
+		] );
+		$homepageHooks->onRecentChange_save( $recentChange );
+		return $recentChange;
+	}
+
+	private function getUserWithActivatedPreference( int $value ): User {
+		$user = $this->getMutableTestUser()->getUser();
+		$userOptionsManager = $this->getServiceContainer()->getUserOptionsManager();
+		$userOptionsManager->setOption( $user, SuggestedEdits::ACTIVATED_PREF, $value );
+		$userOptionsManager->saveOptions( $user );
+		return $user;
+	}
+
+	/**
+	 * A Home user who never had suggested edits activated (for example, one created before
+	 * Home was enabled on the wiki) saves a suggested edit: the task tags are added (T447849).
+	 */
+	public function testOnRecentChange_saveAddsTagsForHomeUserWithoutActivatedPreference(): void {
+		$recentChange = $this->saveSuggestedEdit(
+			$this->getUserWithActivatedPreference( 0 ),
+			'link-recommendation',
+			true,
+			null
+		);
+		$this->assertArrayEquals( [ 'newcomer task', 'newcomer task add link' ], $recentChange->getTags() );
+	}
+
+	/**
+	 * A user who has neither activated suggested edits nor Home saves a suggested edit:
+	 * no task tags, and an info log.
+	 */
+	public function testOnRecentChange_saveLogsWhenUserHasNeitherActivatedPreferenceNorHome(): void {
+		$recentChange = $this->saveSuggestedEdit(
+			$this->getUserWithActivatedPreference( 0 ),
+			'copyedit',
+			false,
+			'Suggested edits are not enabled or activated for your user.'
+		);
+		$this->assertSame( [], $recentChange->getTags() );
+	}
+
+	/**
+	 * Suggested edits are activated, but the task tags cannot be worked out
+	 * (here, an unknown task type): no task tags, and an info log.
+	 */
+	public function testOnRecentChange_saveLogsWhenTagsCannotBeFetched(): void {
+		$recentChange = $this->saveSuggestedEdit(
+			$this->getUserWithActivatedPreference( 1 ),
+			'no-such-task-type',
+			false,
+			'Invalid task type ID: no-such-task-type'
+		);
+		$this->assertSame( [], $recentChange->getTags() );
 	}
 
 	public static function provideTestNewUserProperties(): iterable {

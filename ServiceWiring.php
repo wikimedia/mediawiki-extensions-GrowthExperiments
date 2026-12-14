@@ -819,7 +819,8 @@ return [
 			$services->getUserIdentityUtils(),
 			$services->getChangeTagsStore(),
 			$services->getStatsFactory(),
-			$growthServices->getLogger()
+			$growthServices->getLogger(),
+			$growthServices->getFeatureManager()
 		);
 	},
 

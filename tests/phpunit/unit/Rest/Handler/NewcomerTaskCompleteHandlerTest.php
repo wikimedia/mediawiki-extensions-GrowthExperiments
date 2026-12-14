@@ -2,6 +2,7 @@
 
 namespace GrowthExperiments\Tests\Unit;
 
+use GrowthExperiments\FeatureManager;
 use GrowthExperiments\NewcomerTasks\ConfigurationLoader\ConfigurationLoader;
 use GrowthExperiments\NewcomerTasks\NewcomerTasksChangeTagsManager;
 use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
@@ -204,6 +205,8 @@ class NewcomerTaskCompleteHandlerTest extends \MediaWikiUnitTestCase {
 			$this->createMock( ChangeTagsStore::class ),
 			StatsFactory::newNull(),
 			new NullLogger(),
+			// Home is not enabled for the user, so only the activated preference counts.
+			$this->createMock( FeatureManager::class ),
 			new HashConfig( $config ),
 			$user
 		);

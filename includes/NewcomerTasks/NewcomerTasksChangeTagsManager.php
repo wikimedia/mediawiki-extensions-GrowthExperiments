@@ -2,6 +2,7 @@
 
 namespace GrowthExperiments\NewcomerTasks;
 
+use GrowthExperiments\FeatureManager;
 use GrowthExperiments\HomepageModules\SuggestedEdits;
 use GrowthExperiments\NewcomerTasks\ConfigurationLoader\ConfigurationLoader;
 use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
@@ -43,6 +44,7 @@ class NewcomerTasksChangeTagsManager {
 	private ChangeTagsStore $changeTagsStore;
 	private StatsFactory $statsFactory;
 	private LoggerInterface $logger;
+	private FeatureManager $featureManager;
 
 	/**
 	 * @param UserOptionsLookup $userOptionsLookup
@@ -54,6 +56,7 @@ class NewcomerTasksChangeTagsManager {
 	 * @param ChangeTagsStore $changeTagsStore
 	 * @param StatsFactory $statsFactory
 	 * @param LoggerInterface $logger
+	 * @param FeatureManager $featureManager
 	 * @param Config|null $config
 	 * @param UserIdentity|null $user
 	 * FIXME $config and $user should be mandatory and injected by a factory
@@ -68,6 +71,7 @@ class NewcomerTasksChangeTagsManager {
 		ChangeTagsStore $changeTagsStore,
 		StatsFactory $statsFactory,
 		LoggerInterface $logger,
+		FeatureManager $featureManager,
 		?Config $config = null,
 		?UserIdentity $user = null
 	) {
@@ -82,6 +86,7 @@ class NewcomerTasksChangeTagsManager {
 		$this->user = $user;
 		$this->statsFactory = $statsFactory;
 		$this->logger = $logger;
+		$this->featureManager = $featureManager;
 	}
 
 	/**
@@ -182,9 +187,13 @@ class NewcomerTasksChangeTagsManager {
 			$this->config = $ctx->getConfig();
 			$this->user = $ctx->getUser();
 		}
-		if ( !SuggestedEdits::isEnabledForAnyone( $this->config ) ||
-			!SuggestedEdits::isActivated( $this->user, $this->userOptionsLookup )
-		) {
+		// Special:Home offers tasks to everyone who can use it, but never sets the activated
+		// preference. Without the Home check, accounts that existed before Home was enabled on
+		// their wiki would save their task edits without the newcomer task tags (T447849).
+		if ( !SuggestedEdits::isEnabledForAnyone( $this->config ) || !(
+			SuggestedEdits::isActivated( $this->user, $this->userOptionsLookup ) ||
+			$this->featureManager->isHomeEnabledForUser( $this->user )
+		) ) {
 			return StatusValue::newFatal( 'Suggested edits are not enabled or activated for your user.' );
 		}
 		return StatusValue::newGood();
