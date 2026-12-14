@@ -2,13 +2,12 @@
 	<feed-card
 		class="growthexperiments-suggested-edits__card"
 		:url="url"
-		:aria-label="task.title"
 		:thumbnail="thumbnail"
 		thumbnail-size="large"
 		force-thumbnail
 		@click.capture="showQualityGateFeedback"
 	>
-		<template #header>
+		<template #title>
 			<span class="growthexperiments-suggested-edits__card__title">
 				{{ task.title }}
 			</span>
