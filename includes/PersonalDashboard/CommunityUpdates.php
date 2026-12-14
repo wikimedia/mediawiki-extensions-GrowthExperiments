@@ -110,7 +110,7 @@ class CommunityUpdates extends BaseModule {
 			$link = $this->linkRenderer->makeLink( $pageTitle, $buttonText, [
 				'class' => 'ext-growthExperiments-CommunityUpdates__CallToAction__link',
 				'data-link-id' => 'community-updates-cta',
-				'data-link-data' => $pageTitle->getDBkey(),
+				'data-link-data' => $pageTitle->getPrefixedDBkey(),
 			] );
 		}
 

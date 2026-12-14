@@ -46,3 +46,5 @@ function setupInstrumentation( eventSender ) {
 }
 
 useHomeInstrument( setupInstrumentation );
+
+module.exports = { firstContentfulPaint };

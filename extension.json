@@ -1130,6 +1130,7 @@
 			"packageFiles": [
 				"init.js",
 				"instrumentation.js",
+				"communityUpdatesInstrumentation.js",
 				"HomeInstrumentation.js"
 			]
 		},
