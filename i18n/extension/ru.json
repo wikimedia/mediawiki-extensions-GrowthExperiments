@@ -137,6 +137,8 @@
 	"communityconfiguration-mentorship-gementorshipautomaticeligibility-label": "Критерии участия в наставничестве",
 	"communityconfiguration-mentorship-gementorshipautomaticeligibility-control-label": "Редакторы, отвечающие указанным критериям, автоматически получают право стать наставниками",
 	"communityconfiguration-mentorship-gementorshipenabled-control-label": "Функции наставничества включены.",
+	"communityconfiguration-mentorship-gementorshipminimumage-label": "Минимальный срок регистрации для назначения наставником (в днях)",
+	"communityconfiguration-mentorship-gementorshipminimumeditcount-label": "Минимальное количество правок (в любом пространстве) для назначения наставником.",
 	"communityconfiguration-growthhomepage-title": "Адаптация новичков",
 	"communityconfiguration-growthhomepage-description": "Персонализируйте процесс регистрации для владельцев новых учётных записей с помощью функций помощи после регистрации и уведомлений о повышении уровня.",
 	"communityconfiguration-growthhomepage-info-text": "Домашняя страница новичка ([[Special:Homepage]]) предоставляет рекомендации новым участникам. После регистрации, если пользователь указывает, что хочет создать статью или добавить новое изображение на Википедию, мы рекомендуем сначала сделать небольшое правку, чтобы начать работу, и предоставляем ссылку для дальнейших инструкций.",

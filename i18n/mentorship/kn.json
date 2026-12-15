@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Ashay vb",
-			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ"
+			"ಮಲ್ನಾಡಾಚ್ ಕೊಂಕ್ಣೊ",
+			"Srf123"
 		]
 	},
 	"growthexperiments-mentor-dashboard-mentee-overview-info-legend-userinfo": "ಬಳಕೆದಾರರ ಹೆಸರು",
@@ -24,7 +25,9 @@
 	"growthexperiments-mentor-dashboard-mentor-tools-mentor-status-active": "ಸಕ್ರಿಯ",
 	"growthexperiments-mentor-dashboard-mentor-tools-away-dialog-cancel": "ರದ್ದುಮಾಡಿ",
 	"growthexperiments-mentor-dashboard-mentor-tools-away-dialog-away-for-label": "ದಿನಗಳು",
+	"growthexperiments-quit-mentorship-reason": "ಕಾರಣ",
 	"growthexperiments-notification-body-mentee-claimed": "ಕಾರಣ: $1",
+	"growthexperiments-mentor-dashboard-mentor-tools-message-change-dialog-cancel": "ರದ್ದುಮಾಡಿ",
 	"growthexperiments-manage-mentors-summary-add-admin-no-reason": "$1 ಮಾರ್ಗದರ್ಶಕರಾಗಿ ಸೇರಿಸಲಾಗುತ್ತಿದೆ",
 	"growthexperiments-manage-mentors-summary-add-admin-with-reason": "$1 ಮಾರ್ಗದರ್ಶಿಯಾಗಿ ಸೇರಿಸಲಾಗುತ್ತಿದೆ: $2",
 	"growthexperiments-manage-mentors-summary-add-self-no-reason": "ನನ್ನನ್ನೇ ಮಾರ್ಗದರ್ಶಕನಾಗಿ ಸೇರಿಸುತ್ತಿದ್ದೇನೆ",
