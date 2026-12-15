@@ -1221,7 +1221,6 @@ return [
 					[
 						'class' => CacheDecorator::class,
 						'args' => [
-							$services->getJobQueueGroupFactory()->makeJobQueueGroup(),
 							$services->getMainWANObjectCache(),
 							new TaskSetListener(
 								$services->getMainWANObjectCache(),

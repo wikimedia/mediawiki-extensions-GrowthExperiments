@@ -9,7 +9,6 @@ use GrowthExperiments\NewcomerTasks\TaskSuggester\StaticTaskSuggester;
 use GrowthExperiments\NewcomerTasks\TaskSuggester\StaticTaskSuggesterFactory;
 use MediaWiki\Config\HashConfig;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\JobQueue\JobQueueGroup;
 use MediaWiki\Json\JsonCodec;
 use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Status\StatusFormatter;
@@ -44,7 +43,6 @@ class DecoratingTaskSuggesterFactoryTest extends MediaWikiUnitTestCase {
 			[
 				'class' => CacheDecorator::class,
 				'args' => [
-					$this->createMock( JobQueueGroup::class ),
 					new WANObjectCache( [ 'cache' => new HashBagOStuff() ] ),
 					$this->createMock( TaskSetListener::class ),
 					new JsonCodec(),

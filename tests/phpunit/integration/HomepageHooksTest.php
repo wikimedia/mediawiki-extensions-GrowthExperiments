@@ -151,8 +151,8 @@ class HomepageHooksTest extends MediaWikiIntegrationTestCase {
 
 	/**
 	 * The new account's task cache is warmed, and its empty user impact is
-	 * stored, only if the account creation is committed. Otherwise, the cache
-	 * refresh job would get a user ID that does not exist (T434544), and the
+	 * stored, only if the account creation is committed. Otherwise, the task
+	 * cache would keep an entry for a user ID that does not exist, and the
 	 * user impact table would keep a row for that user ID.
 	 *
 	 * @dataProvider provideNewAccountDeferredUpdates

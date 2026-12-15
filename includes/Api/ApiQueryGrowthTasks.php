@@ -12,7 +12,6 @@ use GrowthExperiments\NewcomerTasks\ProtectionFilter;
 use GrowthExperiments\NewcomerTasks\Task\TaskSet;
 use GrowthExperiments\NewcomerTasks\Task\TaskSetFilters;
 use GrowthExperiments\NewcomerTasks\Task\TaskSetFiltersFactory;
-use GrowthExperiments\NewcomerTasks\TaskSuggester\NewcomerTasksCacheRefreshJob;
 use GrowthExperiments\NewcomerTasks\TaskSuggester\SearchStrategy\SearchStrategy;
 use GrowthExperiments\NewcomerTasks\TaskSuggester\TaskSuggesterFactory;
 use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
@@ -22,11 +21,8 @@ use MediaWiki\Api\ApiBase;
 use MediaWiki\Api\ApiPageSet;
 use MediaWiki\Api\ApiQuery;
 use MediaWiki\Api\ApiQueryGeneratorBase;
-use MediaWiki\JobQueue\JobQueueGroup;
-use MediaWiki\JobQueue\JobSpecification;
 use MediaWiki\Message\Message;
 use MediaWiki\Title\Title;
-use Psr\Log\LoggerInterface;
 use StatusValue;
 use Wikimedia\Message\ListType;
 use Wikimedia\ParamValidator\ParamValidator;
@@ -41,7 +37,6 @@ class ApiQueryGrowthTasks extends ApiQueryGeneratorBase {
 	public function __construct(
 		ApiQuery $queryModule,
 		string $moduleName,
-		private readonly JobQueueGroup $jobQueueGroup,
 		private readonly TaskSuggesterFactory $taskSuggesterFactory,
 		private readonly ConfigurationLoader $configurationLoader,
 		private readonly LinkRecommendationFilter $linkRecommendationFilter,
@@ -51,7 +46,6 @@ class ApiQueryGrowthTasks extends ApiQueryGeneratorBase {
 		private readonly FeatureManager $featureManager,
 		private readonly TaskSetFiltersFactory $taskSetFiltersFactory,
 		private readonly InterestValidator $interestValidator,
-		private readonly LoggerInterface $logger,
 	) {
 		parent::__construct( $queryModule, $moduleName, 'gt' );
 	}
@@ -179,30 +173,6 @@ class ApiQueryGrowthTasks extends ApiQueryGeneratorBase {
 			if ( $debug ) {
 				$result->addValue( $basePath, 'debug', $tasks->getDebugData() );
 			}
-		}
-		if ( $useCache && !$isInterestTaskSet ) {
-			// Refresh the cached suggestions via the job queue when the user hasn't asked to exclude
-			// page IDs. This makes the API endpoint behave in the same way as SuggestedEdits.php on
-			// Special:Homepage. If we don't do this, then repeat queries to this API endpoint with the same user
-			// ID and without `pageids` set will result in returning the same cached task set.
-			// An interest task set does not need this: each request serves a different random
-			// slice of the cached pool, and a rebuild costs one search per interest per task type.
-			if ( !$user->isNamed() ) {
-				$this->logger->error(
-					'Scheduling NewcomerTasksCacheRefreshJob for non-named user',
-					[
-						'userId' => $user->getId(),
-						'exception' => new \RuntimeException( 'T419172' ),
-					]
-				);
-			}
-			$this->jobQueueGroup->lazyPush(
-				new JobSpecification(
-					NewcomerTasksCacheRefreshJob::JOB_NAME,
-					[ 'userId' => $user->getId() ],
-					[ 'removeDuplicates' => true ]
-				)
-			);
 		}
 	}
 

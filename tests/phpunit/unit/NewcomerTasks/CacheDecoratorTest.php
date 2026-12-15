@@ -17,8 +17,6 @@ use GrowthExperiments\NewcomerTasks\Topic\InterestBasedTopic;
 use GrowthExperiments\NewcomerTasks\Topic\Topic;
 use MediaWiki\Config\HashConfig;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\JobQueue\JobQueueGroup;
-use MediaWiki\JobQueue\JobSpecification;
 use MediaWiki\Json\JsonCodec;
 use MediaWiki\Page\LinkBatch;
 use MediaWiki\Page\LinkBatchFactory;
@@ -43,14 +41,11 @@ class CacheDecoratorTest extends MediaWikiUnitTestCase {
 	private const int INTEREST_TASK_POOL_SIZE = 40;
 	private WANObjectCache $cache;
 	private UserIdentityValue $user;
-	/** @var JobSpecification[] Jobs the decorator pushed. */
-	private array $pushedJobs;
 
 	protected function setUp(): void {
 		parent::setUp();
 		$this->cache = new WANObjectCache( [ 'cache' => new HashBagOStuff() ] );
 		$this->user = new UserIdentityValue( 1000, 'Test' );
-		$this->pushedJobs = [];
 	}
 
 	/**
@@ -507,67 +502,6 @@ class CacheDecoratorTest extends MediaWikiUnitTestCase {
 	 */
 
 	/**
-	 * A rebuild of an interest pool costs one search per interest per task type, so the
-	 * decorator schedules no refresh job for it. Other task sets keep the job.
-	 * @dataProvider provideRefreshJob
-	 * @param TaskSetFilters $filters
-	 * @param Task[] $pool
-	 * @param int $expectedJobs
-	 */
-	public function testRefreshJobOnACacheMiss( TaskSetFilters $filters, array $pool, int $expectedJobs ) {
-		$this->newCacheDecorator( new StaticTaskSuggester( $pool ) )
-			->suggest( $this->user, $filters, 5 );
-
-		$this->assertCount( $expectedJobs, $this->pushedJobs );
-	}
-
-	public static function provideRefreshJob(): array {
-		$taskType = new TaskType( 'copyedit', TaskType::DIFFICULTY_EASY );
-		$topicTask = new Task( $taskType, new TitleValue( NS_MAIN, 'Arts-1' ) );
-		$topicTask->setTopics( [ new Topic( 'arts' ) ] );
-		$interestTask = new Task( $taskType, new TitleValue( NS_MAIN, 'Coffee-1' ) );
-		$interestTask->setTopics( [
-			new InterestBasedTopic( 'Coffee', new TitleValue( NS_MAIN, 'Coffee' ) ),
-		] );
-		return [
-			'topics' => [
-				new TaskSetFilters( [ 'copyedit' ], [ 'arts' ] ), [ $topicTask ], 1,
-			],
-			'interests' => [
-				new TaskSetFilters( [ 'copyedit' ], [], null, [ 'Coffee' ] ), [ $interestTask ], 0,
-			],
-		];
-	}
-
-	/**
-	 * Two cache misses for one user must collapse into one refresh job.
-	 *
-	 * The queue reads the deduplication options from the pushed object, and the pushed
-	 * object is a JobSpecification. It never reads NewcomerTasksCacheRefreshJob, so a job
-	 * class that sets $removeDuplicates does not deduplicate anything (T418194).
-	 */
-	public function testRefreshJobDeduplicates() {
-		$taskType = new TaskType( 'copyedit', TaskType::DIFFICULTY_EASY );
-		$topicTask = new Task( $taskType, new TitleValue( NS_MAIN, 'Arts-1' ) );
-		$topicTask->setTopics( [ new Topic( 'arts' ) ] );
-
-		$this->newCacheDecorator( new StaticTaskSuggester( [ $topicTask ] ) )
-			->suggest( $this->user, new TaskSetFilters( [ 'copyedit' ], [ 'arts' ] ), 5 );
-
-		[ $job ] = $this->pushedJobs;
-
-		$this->assertTrue(
-			$job->ignoreDuplicates(),
-			'the job must opt into deduplication, or the queue keeps every copy'
-		);
-		$this->assertSame(
-			[ 'userId' => $this->user->getId() ],
-			$job->getDeduplicationInfo()['params'],
-			'the delay must not make two refreshes for one user look different'
-		);
-	}
-
-	/**
 	 * The hit log reports how deep the cached pool is, which the order and the excluded
 	 * pages must not change.
 	 */
@@ -668,15 +602,8 @@ class CacheDecoratorTest extends MediaWikiUnitTestCase {
 		?callable $shuffleList = null,
 		?LoggerInterface $logger = null,
 	): CacheDecorator {
-		$jobQueueGroup = $this->createNoOpMock( JobQueueGroup::class, [ 'lazyPush' ] );
-		$jobQueueGroup->method( 'lazyPush' )->willReturnCallback(
-			function ( $job ) {
-				$this->pushedJobs[] = $job;
-			}
-		);
 		$args = [
 			$taskSuggester,
-			$jobQueueGroup,
 			$this->cache,
 			$this->createNoOpMock( TaskSetListener::class, [ 'run' ] ),
 			new JsonCodec(),
@@ -690,7 +617,7 @@ class CacheDecoratorTest extends MediaWikiUnitTestCase {
 				] ),
 			),
 		];
-		$args[5]->method( 'newLinkBatch' )->willReturn(
+		$args[4]->method( 'newLinkBatch' )->willReturn(
 			$this->createNoOpMock( LinkBatch::class, [ 'setCaller', 'execute' ] )
 		);
 		if ( !$shuffleList ) {

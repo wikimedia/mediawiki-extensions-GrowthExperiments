@@ -69,15 +69,7 @@
 		"GrowthExperiments": "MediaWiki\\Config\\GlobalVarConfig::newInstance"
 	},
 	"JobClasses": {
-		"newcomerTasksCacheRefreshJob": {
-			"needsPage": false,
-			"class": "GrowthExperiments\\NewcomerTasks\\TaskSuggester\\NewcomerTasksCacheRefreshJob",
-			"services": [
-				"UserIdentityLookup",
-				"GrowthExperimentsTaskSetFiltersFactory",
-				"GrowthExperimentsTaskSuggesterFactory"
-			]
-		},
+		"newcomerTasksCacheRefreshJob": "MediaWiki\\JobQueue\\Jobs\\NullJob",
 		"setUserMentorDatabaseJob": {
 			"needsPage": false,
 			"class": "GrowthExperiments\\Mentorship\\Store\\SetUserMentorDatabaseJob",
@@ -236,7 +228,6 @@
 		"growthtasks": {
 			"class": "GrowthExperiments\\Api\\ApiQueryGrowthTasks",
 			"services": [
-				"JobQueueGroup",
 				"GrowthExperimentsTaskSuggesterFactory",
 				"GrowthExperimentsNewcomerTasksConfigurationLoader",
 				"GrowthExperimentsLinkRecommendationFilter",
@@ -245,8 +236,7 @@
 				"GrowthExperimentsTopicRegistry",
 				"GrowthExperimentsFeatureManager",
 				"GrowthExperimentsTaskSetFiltersFactory",
-				"GrowthExperimentsInterestValidator",
-				"GrowthExperimentsLogger"
+				"GrowthExperimentsInterestValidator"
 			]
 		},
 		"growthstarredmentees": {

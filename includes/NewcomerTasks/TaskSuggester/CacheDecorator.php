@@ -8,9 +8,6 @@ use GrowthExperiments\NewcomerTasks\Task\TaskSet;
 use GrowthExperiments\NewcomerTasks\Task\TaskSetFilters;
 use GrowthExperiments\NewcomerTasks\TaskSetListener;
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\JobQueue\Exceptions\JobQueueError;
-use MediaWiki\JobQueue\JobQueueGroup;
-use MediaWiki\JobQueue\JobSpecification;
 use MediaWiki\Json\JsonCodec;
 use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Title\TitleFactory;
@@ -36,7 +33,6 @@ class CacheDecorator implements TaskSuggester {
 
 	public function __construct(
 		private readonly TaskSuggester $taskSuggester,
-		private readonly JobQueueGroup $jobQueueGroup,
 		private readonly WANObjectCache $cache,
 		private readonly TaskSetListener $taskSetListener,
 		private readonly JsonCodec $jsonCodec,
@@ -82,7 +78,7 @@ class CacheDecorator implements TaskSuggester {
 			),
 			( $useCache || $resetCache ) ? $this->cache::TTL_WEEK : $this->cache::TTL_UNCACHEABLE,
 			function () use (
-				$user, $taskSetFilters, $useCache, $resetCache, $excludePageIds, &$isHit
+				$user, $taskSetFilters, $excludePageIds, &$isHit
 			) {
 				$isHit = false;
 
@@ -104,35 +100,6 @@ class CacheDecorator implements TaskSuggester {
 						// An interest pool gets a fresh random slice on every read, so the
 						// stored order does not matter.
 						$result->randomSort();
-					}
-					if ( ( $useCache || $resetCache ) && !$taskSetFilters->isInterestBased() ) {
-						// Schedule a job to refresh the taskset before the cache
-						// expires. An interest pool gets no refresh job.
-						try {
-							if ( !$user->isRegistered() ) {
-								$this->logger->error(
-									'Scheduling NewcomerTasksCacheRefreshJob for non-registered user',
-									[
-										'userId' => $user->getId(),
-										'exception' => new \RuntimeException( 'T419172' ),
-									]
-								);
-							}
-							$this->jobQueueGroup->lazyPush(
-								new JobSpecification(
-									NewcomerTasksCacheRefreshJob::JOB_NAME,
-									[
-										'userId' => $user->getId(),
-										'jobReleaseTimestamp' => (int)wfTimestamp() +
-											// Process the job the day before the cache expires.
-											( $this->cache::TTL_WEEK - $this->cache::TTL_DAY ),
-									],
-									[ 'removeDuplicates' => true ]
-								)
-							);
-						} catch ( JobQueueError ) {
-							// Ignore jobqueue errors.
-						}
 					}
 				}
 				return $this->serialize( $result );

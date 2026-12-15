@@ -852,8 +852,8 @@ class HomepageHooks implements
 				// This is not run for wikis that have Special:Home enabled globally, because those
 				// ask the user to select interests before the first task request.
 				// The update depends on the primary database: if the account creation
-				// is rolled back, it is cancelled, so it does not schedule a
-				// NewcomerTasksCacheRefreshJob for a user ID that does not exist (T434544).
+				// is rolled back, it is cancelled, so it does not search for tasks
+				// for a user ID that does not exist.
 				DeferredUpdates::addCallableUpdate( function () use ( $user ) {
 					$taskSuggester = $this->taskSuggesterFactory->create();
 					$taskSuggester->suggest(
