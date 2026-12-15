@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Hüseynzadə",
 			"NMW03",
 			"Nemoralis",
 			"Serkanland",
@@ -283,6 +284,10 @@
 	"growthexperiments-home-welcome-back-title": "{{GENDER:$1|Yenidən xoş gəlmisiniz}}, {{bidi:$1}}!",
 	"growthexperiments-home-welcome-back-text": "Artıq Ana səhifənizi maraqlarınıza əsasən fərdiləşdirə bilərsiniz.",
 	"growthexperiments-home-welcome-back-select-interests": "Maraqlarını seç",
+	"growthexperiments-home-tab-bar-label": "Vərəqələr",
+	"growthexperiments-home-tab-bar-home": "Ana səhifə",
+	"growthexperiments-home-tab-bar-saved": "Yadda saxlandı",
+	"growthexperiments-home-tab-bar-search": "Axtar",
 	"growthexperiments-homepage-suggestededits-topic-filters-close": "Oldu",
 	"growthexperiments-homepage-suggestededits-interest-filters-close": "Oldu",
 	"growthexperiments-homepage-suggestededits-interest-filters-cancel": "İmtina",
