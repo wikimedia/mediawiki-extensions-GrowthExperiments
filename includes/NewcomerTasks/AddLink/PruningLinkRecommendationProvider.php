@@ -93,7 +93,7 @@ class PruningLinkRecommendationProvider implements LinkRecommendationProvider {
 				},
 				$linkRecommendation->getLinks()
 			)
-		)->execute();
+		)->setCaller( __METHOD__ )->execute();
 		$prunedRedLinksCounter = 0;
 		$prunedExcludedLinksCounter = 0;
 		$goodLinks = array_filter(

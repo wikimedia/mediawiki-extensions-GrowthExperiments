@@ -191,6 +191,7 @@ class AddLinkSubmissionHandler extends AbstractSubmissionHandler implements Subm
 	 */
 	private function normalizeTargets( array $targets ): array {
 		$linkBatch = $this->linkBatchFactory->newLinkBatch();
+		$linkBatch->setCaller( __METHOD__ );
 		$normalized = [];
 		$linkTargets = [];
 		foreach ( $targets as $target ) {

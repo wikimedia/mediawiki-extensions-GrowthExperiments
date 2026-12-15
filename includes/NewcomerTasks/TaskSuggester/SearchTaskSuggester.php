@@ -98,6 +98,7 @@ abstract class SearchTaskSuggester implements TaskSuggester {
 			return $task->getTitle();
 		}, iterator_to_array( $taskSet ) );
 		$linkBatch = $this->linkBatchFactory->newLinkBatch( $pageTitles );
+		$linkBatch->setCaller( __METHOD__ );
 		$pageIds = array_values( $linkBatch->execute() );
 
 		// Topic filtering is slow and topic changes don't really invalidate tasks, so just copy

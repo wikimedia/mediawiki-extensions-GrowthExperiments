@@ -279,6 +279,7 @@ class FixLinkRecommendationData extends Maintenance {
 	 */
 	private function titlesToPageIds( array $titles ): array {
 		$linkBatch = $this->linkBatchFactory->newLinkBatch( $titles );
+		$linkBatch->setCaller( __METHOD__ );
 		return array_values( $linkBatch->execute() );
 	}
 

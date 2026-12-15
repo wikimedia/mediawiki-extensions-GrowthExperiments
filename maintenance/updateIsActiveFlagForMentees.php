@@ -99,6 +99,7 @@ class UpdateIsActiveFlagForMentees extends Maintenance {
 			// not work otherwise.
 			$menteeUsers = iterator_to_array( $this->userIdentityLookup->newSelectQueryBuilder()
 				->whereUserIds( $menteeBatch )
+				->caller( __METHOD__ )
 				->fetchUserIdentities() );
 			$latestEdits = $this->getLastEditsBatched( $menteeBatch );
 			$registrations = $this->userRegistrationLookup->getRegistrationBatch( $menteeUsers );

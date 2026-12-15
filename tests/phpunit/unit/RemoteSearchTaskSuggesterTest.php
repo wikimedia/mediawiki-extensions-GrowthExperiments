@@ -1008,7 +1008,7 @@ class RemoteSearchTaskSuggesterTest extends MediaWikiUnitTestCase {
 	 * @return LinkBatchFactory|MockObject
 	 */
 	private function getMockLinkBatchFactory( array $pageIds = [] ) {
-		$linkBatch = $this->createNoOpMock( LinkBatch::class, [ 'execute' ] );
+		$linkBatch = $this->createNoOpMock( LinkBatch::class, [ 'setCaller', 'execute' ] );
 		$linkBatch->method( 'execute' )->willReturn( array_combine( $pageIds, $pageIds ) );
 
 		$factory = $this->createNoOpMock( LinkBatchFactory::class, [ 'newLinkBatch' ] );

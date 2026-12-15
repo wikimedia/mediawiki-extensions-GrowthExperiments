@@ -358,6 +358,7 @@ class LinkRecommendationStore {
 
 		// correlate LinkRecommendation link data with the target IDs
 		$linkBatch = $this->linkBatchFactory->newLinkBatch();
+		$linkBatch->setCaller( __METHOD__ );
 		$linkIndexToTitleText = [];
 		foreach ( $links as $i => $link ) {
 			$title = $this->titleFactory->newFromTextThrow( $link->getLinkTarget() );

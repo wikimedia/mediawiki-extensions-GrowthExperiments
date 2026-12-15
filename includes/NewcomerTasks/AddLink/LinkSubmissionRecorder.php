@@ -130,6 +130,7 @@ class LinkSubmissionRecorder {
 	 */
 	private function titlesToPageIds( array $titles ): array {
 		$linkBatch = $this->linkBatchFactory->newLinkBatch();
+		$linkBatch->setCaller( __METHOD__ );
 		foreach ( $titles as $title ) {
 			// ensuring that the title is valid is left to the caller
 			$linkBatch->addObj( $this->titleParser->parseTitle( $title ) );

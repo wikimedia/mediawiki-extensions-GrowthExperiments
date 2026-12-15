@@ -115,6 +115,7 @@ class DeleteOldSurveys extends Maintenance {
 			if ( $ids !== [] ) {
 				$users = $this->userIdentityLookup->newSelectQueryBuilder()
 					->whereUserIds( $ids )
+					->caller( __METHOD__ )
 					->fetchUserIdentities();
 				foreach ( $users as $user ) {
 					if ( !$dryRun ) {
