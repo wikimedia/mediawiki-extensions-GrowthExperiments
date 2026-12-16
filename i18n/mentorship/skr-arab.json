@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"growthexperiments-mentor-dashboard-mentee-overview-info-legend-headline": "مہاندرا",
@@ -27,6 +28,7 @@
 	"growthexperiments-mentor-dashboard-mentor-tools-away-dialog-submit": "اجھکو",
 	"growthexperiments-mentor-dashboard-mentor-tools-away-dialog-away-for-label": "ݙیہاڑے",
 	"growthexperiments-quit-mentorship-reason": "سبب",
+	"echo-category-title-ge-mentorship": "رہنمائی",
 	"growthexperiments-notification-body-mentee-claimed": "وجہ: $1",
 	"growthexperiments-mentor-dashboard-mentor-tools-message-change-dialog-save": "بچاؤ",
 	"growthexperiments-mentor-dashboard-mentor-tools-message-change-dialog-cancel": "منسوخ",
