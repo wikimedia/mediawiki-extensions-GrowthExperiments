@@ -2,8 +2,9 @@
 
 // ext.personalDashboard.common comes from a sibling extension, so it does not exist here on
 // disk. The stand-in for useFeedState gives the loader to the test as load().
+const mockUseFeedState = jest.fn( ( loader ) => ( { feedState: {}, load: loader } ) );
 jest.mock( 'ext.personalDashboard.common', () => ( {
-	useFeedState: ( loader ) => ( { feedState: {}, load: loader } ),
+	useFeedState: mockUseFeedState,
 } ), { virtual: true } );
 
 const mockFetchTasks = jest.fn();
@@ -63,6 +64,12 @@ describe( 'useSuggestedEditsFeed', () => {
 		jest.isolateModules( () => {
 			( { useSuggestedEditsFeed } = require( './useSuggestedEditsFeed.js' ) );
 		} );
+	} );
+
+	it( 'records the fetch time under the name of the module', () => {
+		expect( mockUseFeedState ).toHaveBeenCalledWith(
+			expect.any( Function ), 'ext.growthExperiments.PersonalDashboard.SuggestedEdits',
+		);
 	} );
 
 	it( 'asks for the tasks immediately when there is nothing to wait for', async () => {

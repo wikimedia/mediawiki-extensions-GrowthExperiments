@@ -202,7 +202,10 @@ async function fetchSuggestedEdits( limit, ready ) {
 
 // One state for the whole module: the card and the full view share a single
 // teleported component instance, and neither should issue its own request.
-const { feedState, load } = useFeedState( fetchSuggestedEdits );
+const { feedState, load } = useFeedState(
+	fetchSuggestedEdits,
+	'ext.growthExperiments.PersonalDashboard.SuggestedEdits',
+);
 
 /**
  * Get the count of the stored selection, from the last load.
