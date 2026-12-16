@@ -86,7 +86,8 @@ class TabBarHooks implements BeforePageDisplayHook, SkinAfterContentHook {
 			return;
 		}
 		$out->addModuleStyles( 'ext.growthExperiments.TabBar.styles' );
-		// The Search tab opens the Minerva search.
+		// The Search tab opens the Minerva search. The bar hides while the user
+		// scrolls down.
 		$out->addModules( 'ext.growthExperiments.TabBar' );
 		$out->addBodyClasses( 'mw-ge-tab-bar-enabled' );
 		// The page scrolls on the html element. The styles need a class on it to

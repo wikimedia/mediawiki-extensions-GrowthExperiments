@@ -2,6 +2,9 @@
 
 // The height of the bar in the design. Codex has no token for this value.
 @height-tab-bar: 56px;
+// The bar moves with a strong ease-out curve in the design. The Codex easing
+// tokens are too soft for this movement, and Codex has no token for this curve.
+@transition-timing-function-tab-bar: cubic-bezier( 0.23, 1, 0.32, 1 );
 
 .mw-ge-tab-bar {
 	position: fixed;
@@ -27,6 +30,17 @@
 	padding: 0 @spacing-300;
 	border-top: @border-width-base @border-style-base @border-color-subtle;
 	background-color: @background-color-base;
+	// The bar slides down out of the screen while the user scrolls down (see
+	// .mw-ge-tab-bar-hidden). This is a transition, so a scroll up during the
+	// slide reverses it from the current position. The visibility changes
+	// immediately when the bar shows, and at the end of the slide when the bar
+	// hides.
+	transition: transform @transition-duration-medium @transition-timing-function-tab-bar, visibility 0s linear 0s;
+
+	// With reduced motion, the bar does not move. It fades out and in.
+	@media ( prefers-reduced-motion: reduce ) {
+		transition: opacity @transition-duration-medium @transition-timing-function-user, visibility 0s linear 0s;
+	}
 
 	@media print {
 		display: none;
@@ -143,11 +157,34 @@
 	// `.client-js .mw-portlet-dock-bottom`, because the load order is not known.
 	.client-js & .mw-portlet-dock-bottom {
 		bottom: calc( var( --mw-ge-tab-bar-inset ) + 8px );
-		transition: bottom @transition-duration-medium;
+		// Move with the bar.
+		transition: bottom @transition-duration-medium @transition-timing-function-tab-bar;
 
 		@media ( prefers-reduced-motion: reduce ) {
 			transition: none;
 		}
+	}
+}
+
+// hideOnScroll.js adds .mw-ge-tab-bar-hidden to the body element while the user
+// scrolls down. Move the bar down by its full height, top border included. While
+// it is hidden, the bar is not in the tab order, and it does not get taps. Move
+// the dock back to its default position.
+.mw-ge-tab-bar-hidden {
+	.mw-ge-tab-bar {
+		visibility: hidden;
+		transform: translateY( 100% );
+		transition-delay: 0s, @transition-duration-medium;
+
+		@media ( prefers-reduced-motion: reduce ) {
+			opacity: @opacity-transparent;
+			transform: none;
+		}
+	}
+
+	// The two classes are on the same body element.
+	&.mw-ge-tab-bar-enabled {
+		--mw-ge-tab-bar-inset: 0px; // stylelint-disable-line length-zero-no-unit
 	}
 }
 
