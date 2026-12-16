@@ -374,4 +374,126 @@ describe( 'useSuggestedEditsFeed', () => {
 			await expect( load( 10 ) ).rejects.toThrow( 'http' );
 		} );
 	} );
+
+	describe( 'the feed result counter', () => {
+		/**
+		 * @param {Object} labels The expected labels of the only count that differ from
+		 *   the labels of a first load on mobile
+		 */
+		function expectOneCount( labels ) {
+			expect( mw.track ).toHaveBeenCalledTimes( 1 );
+			expect( mw.track ).toHaveBeenCalledWith(
+				'stats.mediawiki_GrowthExperiments_suggested_edits_feed_total',
+				1,
+				Object.assign( { wiki: 'testwiki', platform: 'mobile', trigger: 'initial' }, labels ),
+			);
+		}
+
+		beforeEach( () => {
+			mw.config.get.mockImplementation( ( key ) => key === 'wgDBname' ? 'testwiki' : null );
+			OO.ui.isMobile.mockReturnValue( true );
+		} );
+
+		afterEach( () => {
+			mw.config.get.mockReset();
+			OO.ui.isMobile.mockReset();
+		} );
+
+		it( 'counts tasks when tasks match the stored selection', async () => {
+			await useSuggestedEditsFeed().load( 10 );
+
+			expectOneCount( { outcome: 'tasks' } );
+		} );
+
+		it( 'counts the fallback for the selected task types', async () => {
+			mockFetchTasks.mockReset()
+				.mockImplementationOnce( () => tasksResponse( 0, [] ) )
+				.mockImplementation( () => tasksResponse( 30, [ 'Tulip' ] ) );
+
+			await useSuggestedEditsFeed().load( 10 );
+
+			expectOneCount( { outcome: 'fallback_selected_task_types' } );
+		} );
+
+		it( 'counts the fallback for all available task types', async () => {
+			mockFetchTasks.mockReset()
+				.mockImplementationOnce( () => tasksResponse( 0, [] ) )
+				.mockImplementationOnce( () => tasksResponse( 0, [] ) )
+				.mockImplementation( () => tasksResponse( 30, [ 'Tulip' ] ) );
+
+			await useSuggestedEditsFeed().load( 10 );
+
+			expectOneCount( { outcome: 'fallback_all_task_types' } );
+		} );
+
+		it( 'counts an empty feed when no tasks match any task type', async () => {
+			mockFetchTasks.mockReset().mockImplementation( () => tasksResponse( 0, [] ) );
+
+			await useSuggestedEditsFeed().load( 10 );
+
+			expectOneCount( { outcome: 'empty' } );
+		} );
+
+		it( 'counts an error when the request fails', async () => {
+			mockFetchTasks.mockReset().mockImplementation(
+				() => $.Deferred().reject( 'http' ).promise( { abort: jest.fn() } ),
+			);
+
+			await expect( useSuggestedEditsFeed().load( 10 ) ).rejects.toThrow( 'http' );
+
+			expectOneCount( { outcome: 'error' } );
+		} );
+
+		it( 'counts nothing when the request is aborted', async () => {
+			mockFetchTasks.mockReset().mockImplementation(
+				() => $.Deferred().reject( 'abort' ).promise( { abort: jest.fn() } ),
+			);
+
+			await useSuggestedEditsFeed().load( 10 );
+
+			expect( mw.track ).not.toHaveBeenCalled();
+		} );
+
+		it( 'counts nothing when the module group override is active', async () => {
+			mw.config.get.mockImplementation( ( key ) => key === 'wgPersonalDashboardPdoActive' );
+
+			await useSuggestedEditsFeed().load( 10 );
+
+			expect( mw.track ).not.toHaveBeenCalled();
+		} );
+
+		it( 'labels a load on desktop', async () => {
+			OO.ui.isMobile.mockReturnValue( false );
+
+			await useSuggestedEditsFeed().load( 10 );
+
+			expectOneCount( { outcome: 'tasks', platform: 'desktop' } );
+		} );
+
+		it( 'counts a later load as a filter change', async () => {
+			const { load } = useSuggestedEditsFeed();
+			await load( 10 );
+
+			await load( 10 );
+
+			expect( mw.track ).toHaveBeenCalledTimes( 2 );
+			expect( mw.track ).toHaveBeenLastCalledWith(
+				'stats.mediawiki_GrowthExperiments_suggested_edits_feed_total',
+				1,
+				{ wiki: 'testwiki', platform: 'mobile', outcome: 'tasks', trigger: 'filter_change' },
+			);
+		} );
+
+		it( 'counts the load after an aborted first load as a filter change', async () => {
+			mockFetchTasks.mockImplementationOnce(
+				() => $.Deferred().reject( 'abort' ).promise( { abort: jest.fn() } ),
+			);
+			const { load } = useSuggestedEditsFeed();
+			await load( 10 );
+
+			await load( 10 );
+
+			expectOneCount( { outcome: 'tasks', trigger: 'filter_change' } );
+		} );
+	} );
 } );

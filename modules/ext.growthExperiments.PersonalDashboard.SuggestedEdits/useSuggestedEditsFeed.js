@@ -40,12 +40,36 @@ let savedCount = null;
 // not show their tasks. The response has them also when the user did not select them.
 const exceededTaskTypes = ref( [] );
 
+// The first load shows the feed when the page opens. The feed loads again only when the
+// user saves other filters.
+let hasStartedLoad = false;
+
 /**
  * @return {string} Identifies the stored selection. It changes when the user saves
  *   other task types or interests.
  */
 function getStoredSelectionKey() {
 	return JSON.stringify( [ filters.getTaskTypesQuery(), filters.getSelectedInterests() ] );
+}
+
+/**
+ * Count one load of the feed by its result. Send nothing when the PersonalDashboard
+ * module group override is active (test traffic).
+ *
+ * @param {string} outcome 'tasks', 'empty', 'error', or 'fallback_' and the fallbackTier of
+ *   the items (see fetchFallbackItems()), for example 'fallback_all_task_types'
+ * @param {string} trigger 'initial' for the first load of the page, else 'filter_change'
+ */
+function recordFeedOutcome( outcome, trigger ) {
+	if ( mw.config.get( 'wgPersonalDashboardPdoActive', false ) ) {
+		return;
+	}
+	mw.track( 'stats.mediawiki_GrowthExperiments_suggested_edits_feed_total', 1, {
+		wiki: mw.config.get( 'wgDBname' ),
+		platform: OO.ui.isMobile() ? 'mobile' : 'desktop',
+		outcome,
+		trigger,
+	} );
 }
 
 /**
@@ -142,6 +166,8 @@ async function fetchFallbackItems( limit ) {
  * @throws {Error} If the task query fails
  */
 async function fetchSuggestedEdits( limit, ready ) {
+	const trigger = hasStartedLoad ? 'filter_change' : 'initial';
+	hasStartedLoad = true;
 	let result;
 
 	await ready;
@@ -192,11 +218,19 @@ async function fetchSuggestedEdits( limit, ready ) {
 		if ( reason === 'abort' ) {
 			return lastItems;
 		}
+		recordFeedOutcome( 'error', trigger );
 		// Everything else rejects with a bare string, and the feed contract renders
 		// error.message, so an unwrapped rejection surfaces as "undefined".
 		throw new Error( reason );
 	}
 
+	if ( !lastItems.length ) {
+		recordFeedOutcome( 'empty', trigger );
+	} else if ( lastItems[ 0 ].isFallback ) {
+		recordFeedOutcome( 'fallback_' + lastItems[ 0 ].fallbackTier, trigger );
+	} else {
+		recordFeedOutcome( 'tasks', trigger );
+	}
 	return lastItems;
 }
 
