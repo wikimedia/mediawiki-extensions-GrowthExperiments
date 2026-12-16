@@ -5,6 +5,7 @@
 			"Joseagush"
 		]
 	},
+	"growthexperiments-home-specialpage-title": "{{GENDER:$1|Swasti}}, {{bidi:$1}}!",
 	"growthexperiments-homepage-specialpage-title": "{{GENDER:$1|Swasti}}, {{bidi:$1}}!",
 	"growthexperiments-homepage-tab": "Beranda",
 	"tooltip-pt-homepage": "Beranda {{GENDER:|ragané}}",
