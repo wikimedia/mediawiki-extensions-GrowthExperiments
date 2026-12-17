@@ -48,6 +48,7 @@
 	"growthexperiments-help-panel-questionreview-include-article-title": "Ku dar cinwaanka bogga su’aashaada",
 	"growthexperiments-help-panel-question-subject-template": "Su’aasha guddiga caawinta",
 	"growthexperiments-help-panel-question-subject-template-with-title": "Su’aasha guddiga caawinta ee ku saabsan [[:$1|$1]]",
+	"growthexperiments-help-panel-question-subject-template-with-title-unlinked": "Su'aasha guddiga caawinta ee ku saabsan $1",
 	"growthexperiments-help-panel-question-post-error": "Khalad ayaa dhacay markii la isku dayay in la soo dhejiyo su’aashaada. Waxaad isku dayi kartaa mar kale ama waxaad booqan kartaa $1 biraawsarkaaga adigoo su’aashaada gacanta ku gelinaya.",
 	"growthexperiments-help-panel-suggestededits-title": "Wax ka beddello la soo jeediyey",
 	"growthexperiments-help-panel-suggestededits-quick-start-tips": "Talooyin degdeg ah oo bilow ah",
