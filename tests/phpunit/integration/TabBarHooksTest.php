@@ -129,8 +129,10 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 		$tabs = $this->getTabs( $html );
 		$this->assertSame( array_keys( $expectedTabs ), array_keys( $tabs ), 'The tabs and their order' );
 		foreach ( $expectedTabs as $name => $specialPageName ) {
+			// The Home tab tells the Home instrumentation that the user came from the bar.
+			$query = $name === 'home' ? [ 'source' => 'tab-bar' ] : [];
 			$this->assertSame(
-				SpecialPage::getTitleFor( $specialPageName )->getLocalURL(),
+				SpecialPage::getTitleFor( $specialPageName )->getLocalURL( $query ),
 				$tabs[$name]['href'],
 				"The link of the $name tab"
 			);
@@ -182,6 +184,22 @@ class TabBarHooksTest extends MediaWikiIntegrationTestCase {
 		[ , $html ] = $this->runHooks( $this->newSkin( $title, [] ) );
 
 		$this->assertSame( $expected, $this->getSelectedTabs( $html ) );
+	}
+
+	/**
+	 * A tap on the selected Home tab must not count as a visit from the tab bar.
+	 */
+	public function testSelectedHomeTabHasNoSource() {
+		$this->markTestSkippedIfExtensionNotLoaded( 'PersonalDashboard' );
+		$this->overrideConfigValue( 'GEHomeEnabled', true );
+		$title = Title::makeTitle( NS_SPECIAL, 'Home' );
+
+		[ , $html ] = $this->runHooks( $this->newSkin( $title, [] ) );
+
+		$this->assertSame(
+			SpecialPage::getTitleFor( 'Home' )->getLocalURL(),
+			$this->getTabs( $html )['home']['href']
+		);
 	}
 
 	public function testNoTabIsSelectedOnAnArticle() {

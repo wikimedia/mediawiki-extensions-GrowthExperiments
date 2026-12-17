@@ -122,8 +122,13 @@ class TabBarHooks implements BeforePageDisplayHook, SkinAfterContentHook {
 			// Search tab is selected on Special:Search. The search overlay of the
 			// Search tab covers the bar, so the overlay does not need a state.
 			$isSelected = $currentTitle->isSpecial( $specialPageName );
+			// The source parameter tells the Home instrumentation that the user came
+			// from the tab bar. The analysis of the Home navigation experiment uses it
+			// (T446358). On Home, the selected Home tab does not add the parameter, so a
+			// tap on it does not count as a visit from the tab bar.
+			$query = $name === 'home' && !$isSelected ? [ 'source' => 'tab-bar' ] : [];
 			$html .= $this->getTabHtml(
-				$skin, $name, SpecialPage::getTitleFor( $specialPageName ), $isSelected
+				$skin, $name, SpecialPage::getTitleFor( $specialPageName ), $query, $isSelected
 			);
 		}
 
@@ -144,7 +149,9 @@ class TabBarHooks implements BeforePageDisplayHook, SkinAfterContentHook {
 	 * The selected tab gets aria-current, so that a screen reader tells the
 	 * user that the tab is the current page.
 	 */
-	private function getTabHtml( Skin $skin, string $name, Title $title, bool $isSelected ): string {
+	private function getTabHtml(
+		Skin $skin, string $name, Title $title, array $query, bool $isSelected
+	): string {
 		// The following classes are used here:
 		// * mw-ge-tab-bar__tab--home
 		// * mw-ge-tab-bar__tab--saved
@@ -157,7 +164,7 @@ class TabBarHooks implements BeforePageDisplayHook, SkinAfterContentHook {
 		return Html::rawElement(
 			'a',
 			[
-				'href' => $title->getLocalURL(),
+				'href' => $title->getLocalURL( $query ),
 				'class' => [
 					'cdx-button',
 					'cdx-button--fake-button',
