@@ -4,7 +4,8 @@
 			"Lois131",
 			"Samat",
 			"Tacsipacsi",
-			"Tgr"
+			"Tgr",
+			"Dj"
 		]
 	},
 	"apihelp-homepagequestionstore-summary": "A kezdőlapi modulon keresztül közzétett formázott kérdések elérése.",
@@ -13,9 +14,17 @@
 	"apihelp-homepagequestionstore-param-userid": "A lekérendő kérésekhez tartozó felhasználó azonosítója.",
 	"growthexperiments-homepage-questionstore-noquestionsfound": "Nem található kérdés.",
 	"apihelp-growthsetmentor-summary": "Egy felhasználó mentorának megváltoztatása. A változtatás nyilvánosan naplózva lesz.",
-	"apihelp-growthsetmentor-param-mentee": "Mentorált felhasználóneve",
+	"apihelp-growthsetmentor-param-mentee": "A mentorált felhasználóneve",
 	"apihelp-growthsetmentor-param-mentor": "Mentor felhasználóneve",
 	"apihelp-growthsetmentor-param-reason": "Változtatás oka",
+	"apihelp-query+growthimagesuggestiondata-summary": "A kapcsolódó [https://www.mediawiki.org/wiki/wikitech:Add_Image képjavaslati adatok] lekérése, ha elérhetők",
+	"apihelp-query+growthimagesuggestiondata-param-tasktype": "A feladattípus azonosítója (meghatározza, hogy a teljes szócikkhez vagy egy szakaszához javasolt képek adatait kell-e lekérni)",
+	"growthexperiments-homepage-imagesuggestiondata-not-in-config": "A wiki beállításaiban nem található „$1” azonosítójú feladattípus.",
 	"apihelp-growthinvalidateimagerecommendation-summary": "Egy képajánlás érvénytelenítése.",
-	"apihelp-growthinvalidateimagerecommendation-param-title": "A szócikk címe a képajánló feladat"
+	"apihelp-growthinvalidateimagerecommendation-extended-description": "Az API meghívásakor a következők történnek:\n\n* A rendszer alaphelyzetbe állítja a szócikk [https://www.mediawiki.org/wiki/wikitech:Add_Image „hasrecommendation:image” súlyozott címkéjét], így a szócikk többé nem jelenik meg a képjavaslatok keresési találatai között.\n\n* A szócikk rövid időre bekerül egy gyorsítótárba. A [https://www.mediawiki.org/wiki/Extension:GrowthExperiments GrowthExperiments] kiterjesztés ImageRecommendationFilter szűrője ennek alapján dönti el, hogy kihagyja-e a szócikket a felhasználónak javasolt szerkesztések közül, amikor a felhasználó a [[Special:Homepage]] lapon vagy az [[Special:ApiHelp/query+growthtasks|action=query&list=growthtasks]] API-n keresztül kéri le őket.\n\n* A rendszer létrehoz egy eseményt, és az EventGate-en keresztül elküldi az [https://schema.wikimedia.org/#!/secondary/jsonschema/mediawiki/page/image-suggestions-feedback image-suggestion-feedback eseményfolyamba]. Így javítható a képjavaslatok előállítása, mivel a program a javaslatok készítésekor figyelembe veheti a felhasználói visszajelzéseket.\n\nTovábbi olvasnivaló: [https://www.mediawiki.org/wiki/Special:MyLanguage/Growth/Personalized_first_day/Structured_tasks/Add_an_image mediawiki.org]",
+	"apihelp-growthinvalidateimagerecommendation-param-tasktype": "A feladat típusa (a teljes szócikkre vagy egy szakaszra vonatkozik)",
+	"apihelp-growthinvalidateimagerecommendation-param-title": "A szócikk címe a képajánló feladat",
+	"apihelp-growthinvalidateimagerecommendation-param-filename": "A javasolt kép fájlneve névtérelőtag nélkül, például <kbd>Foo.jpg</kbd>",
+	"apihelp-growthinvalidateimagerecommendation-param-sectiontitle": "Annak a szakasznak a címe, amelyre a képjavaslat vonatkozik, például <kbd>Történet</kbd>",
+	"apihelp-growthinvalidateimagerecommendation-param-sectionnumber": "Annak a szakasznak az 1-től kezdődő sorszáma, amelyre a képjavaslat vonatkozik, például <kbd>3</kbd>"
 }

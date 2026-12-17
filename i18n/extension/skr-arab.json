@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"growthexperiments-info-tooltip-close-label": "بند کرو",
@@ -12,6 +13,7 @@
 	"communityconfiguration-helppanel-gehelppanelhelpdeskpostontop-option-top-label": "ورقے دی چوٹی",
 	"communityconfiguration-helppanel-gehelppanelhelpdeskpostontop-option-bottom-label": "ورقے دا تل",
 	"communityconfiguration-growthsuggestededits-link_recommendation-label": "لنک شامل کرو",
+	"communityconfiguration-growthsuggestededits-link_recommendation-maximumlinkstoshowpertask-label": "فی کم ݙکھاوݨ واسطے ڳانڈھیاں دی ودھ توں ودھ تعداد",
 	"communityconfiguration-growthsuggestededits-link_recommendation-maximumeditstaskisavailable-option-no-label": "کو",
 	"growthexperiments-addlink-done-button": "تھی ڳیا"
 }

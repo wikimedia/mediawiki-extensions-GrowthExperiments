@@ -7,7 +7,8 @@
 			"Samat",
 			"Tacsipacsi",
 			"Tgr",
-			"Zizzerus"
+			"Zizzerus",
+			"Dj"
 		]
 	},
 	"welcomesurvey": "Üdvözlünk, $1!",
@@ -18,6 +19,7 @@
 	"welcomesurvey-skip-btn": "Kérdőív {{GENDER:$1|kihagyása}}",
 	"welcomesurvey-close-btn": "Bezárás és visszatérés ide: $1",
 	"welcomesurvey-privacy-policy-link-text": "Tudj meg többet az új szerkesztőkről gyűjtött adatokról",
+	"welcomesurvey-privacy-footer-text": "A Wikimédia Alapítvány a {{GENDER:$1|válaszaid}} alapján segít neked elkezdeni a {{SITENAME}} szerkesztését. [$2 További információ az adatvédelmi nyilatkozatunkban].",
 	"welcomesurvey-sidebar-editing-title": "Szerkesztés elkezdése",
 	"welcomesurvey-sidebar-editing-text": "Bárki szerkeszthet szinte minden oldalt, és minden egyes órában több száz változtatás történik: új tartalom, hibák javítása, olvashatóság növelése… A következő lapok segíthetnek, ha {{GENDER:$1|érdekel}} a közreműködés.",
 	"welcomesurvey-sidebar-editing-link1-text": "Az első lépések",
@@ -48,5 +50,12 @@
 	"welcomesurvey-question-email-help": "Feltűnt, hogy regisztráció során nem adtál meg e-mail címet, ami <strong>fontos</strong> volna, ugyanis ha elfelejtenéd a jelszavad, szükséged lesz egy e-mail címre, fiókod helyreállításához. Megjegyzés: más felhasználók nem látják, mikor kapcsolatba lépnek veled.",
 	"welcomesurvey-question-languages-label": "A(z) {{SITENAME}} közel 300 nyelven elérhető. Tudsz más nyelven is írni-olvasni?",
 	"welcomesurvey-question-languages-placeholder": "Adj meg legfeljebb $1 nyelvet…",
-	"welcomesurvey-question-languages-maximum": "Elérted a maximálisan hozzáadható nyelvek számát."
+	"welcomesurvey-question-languages-maximum": "Elérted a maximálisan hozzáadható nyelvek számát.",
+	"welcomesurvey-reminder": "Segíts, hogy jobbá tehessük {{GENDER:|számodra}} a Wikipédia használatát! Válaszolj az üdvözlő kérdőívünk néhány nem kötelező kérdésére. $1",
+	"welcomesurvey-reminder-link": "A kérdőív kitöltése",
+	"welcomesurvey-reminder-dismiss": "Elvetés",
+	"welcomesurvey-mideditsignup-title": "Üdvözlünk, $1!",
+	"welcomesurvey-mideditsignup-body": "Köszönjük a szerkesztést! A kezdőlapodon mostantól {{GENDER:|megnézheted}} a közreműködéseid hatását, és további javasolt szerkesztéseket találhatsz.",
+	"welcomesurvey-mideditsignup-button-homepage": "Ugrás a kezdőlapomra",
+	"welcomesurvey-mideditsignup-button-close": "Bezárás"
 }

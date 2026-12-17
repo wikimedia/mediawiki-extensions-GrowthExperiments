@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"growthexperiments-help-panel-question-button-text": "جاری رکھو",
@@ -18,12 +19,15 @@
 	"growthexperiments-help-panel-postedit-trynewtask-dontshowagain-checkbox": "ولدا نہ ݙکھاؤ",
 	"growthexperiments-help-panel-postedit-nonsuggested-nothanks-button-text": "کو، شکریہ",
 	"growthexperiments-help-panel-questionreview-label": "تہاݙا سوال",
+	"growthexperiments-help-panel-suggestededits-tips-vector-visualeditor-references-text-value": "ایں جملے دے آخر وچ ہک حوالہ ہے جیہڑا اپݨے حوالے ݙو ڳانڈھا کریندے۔",
 	"growthexperiments-help-panel-suggestededits-tips-vector-visualeditor-link-recommendation-header-rules1": "ہدایات",
 	"growthexperiments-help-panel-questioncomplete-title": "سوال پُچھو",
 	"growthexperiments-help-panel-questioncomplete-notifications-email-change": "تبدیل کرو",
 	"growthexperiments-help-panel-questioncomplete-notifications-email-unconfirmed-confirm": "آپݨے ای میل دی تصدیق کرو",
 	"growthexperiments-help-panel-questioncomplete-notifications-email-missing-add": "ای میل شامل کرو",
+	"growthexperiments-help-panel-settings-cog-preferences-link": "مدد پینل غیر فعال کرو",
 	"growthexperiments-help-panel-questionposter-invalid-title": "غلط عنوان۔",
 	"growthexperiments-help-panel-search-label": "مدد کیتے ڳول",
+	"growthexperiments-help-panel-search-no-results": "کوئی نتیجہ کائنی ملیا۔",
 	"growthexperiments-help-panel-button-preheader-suggested-edits": "مجوزہ تبدیلیاں"
 }

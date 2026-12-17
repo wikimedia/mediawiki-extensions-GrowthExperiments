@@ -1,7 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"growthexperiments-homepage-tab": "مرکزی ورقہ",
@@ -24,6 +25,7 @@
 	"growthexperiments-homepage-startediting-dialog-difficulty-level-easy-label": "سوکھا",
 	"growthexperiments-homepage-startediting-dialog-difficulty-level-medium-label": "درمیانہ",
 	"growthexperiments-homepage-startediting-dialog-difficulty-level-hard-label": "کُراڑا",
+	"growthexperiments-homepage-startediting-dialog-difficulty-level-easy-description-body": "نقل تدوین تے ٻئے مضامین ݙو ڳانڈھے شامل کرݨ۔",
 	"growthexperiments-homepage-suggested-edits-header": "مجوزہ تبدیلیاں",
 	"growthexperiments-homepage-impact-header": "{{GENDER:$1|تہاݙا}} اثر",
 	"growthexperiments-homepage-impact-recent-activity-last-edit-text": "چھیکڑی تبدیلی",
@@ -126,5 +128,6 @@
 	"growthexperiments-homepage-mentorship-about-done": "تھی ڳیا",
 	"growthexperiments-homepage-special-contribute-title": "مجوزہ تبدیلیاں",
 	"growthexperiments-homepage-special-contribute-cta": "مجوزہ تبدیلیاں ݙیکھو",
+	"echo-category-title-ge-newcomer": "Growth خاصیتاں",
 	"growthexperiments-homepage-communityupdates-calltoaction-button": "ٻیا سِکھو"
 }
