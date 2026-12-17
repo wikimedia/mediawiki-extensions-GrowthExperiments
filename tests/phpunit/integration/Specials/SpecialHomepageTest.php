@@ -10,7 +10,6 @@ use GrowthExperiments\HomepageHooks;
 use GrowthExperiments\HomepageModules\ReadingRecommendations;
 use GrowthExperiments\Mentorship\StaticMentorManager;
 use GrowthExperiments\Specials\SpecialHomepage;
-use HamcrestPHPUnitIntegration;
 use InvalidArgumentException;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Exception\ErrorPageError;
@@ -32,8 +31,6 @@ use PHPUnit\Framework\MockObject\Rule\InvocationOrder;
  * @covers \GrowthExperiments\Specials\SpecialHomepage
  */
 class SpecialHomepageTest extends SpecialPageTestBase {
-	use HamcrestPHPUnitIntegration;
-
 	use \MockHttpTrait;
 
 	private ?ExperimentManager $experimentManager = null;
@@ -196,9 +193,11 @@ class SpecialHomepageTest extends SpecialPageTestBase {
 		$response = $this->executeSpecialPage( '', null, null, $user );
 
 		$pageOutput = $response[0];
-		$this->assertThatHamcrest( 'Reading recommendations appears after editing module',
+		$this->assertMatchesRegularExpression(
+			self::buildRegexStringContainsInOrder( 'data-module-name="suggested-edits"',
+				'data-module-name="reading-recommendations"' ),
 			$pageOutput,
-			stringContainsInOrder( 'data-module-name="suggested-edits"', 'data-module-name="reading-recommendations"' )
+			'Reading recommendations appears after editing module'
 		);
 	}
 
@@ -224,9 +223,11 @@ class SpecialHomepageTest extends SpecialPageTestBase {
 		$response = $this->executeSpecialPage( '', null, null, $user );
 
 		$pageOutput = $response[0];
-		$this->assertThatHamcrest( 'Reading recommendations appears after editing module',
+		$this->assertMatchesRegularExpression(
+			self::buildRegexStringContainsInOrder( 'data-module-name="suggested-edits"',
+				'data-module-name="reading-recommendations"' ),
 			$pageOutput,
-			stringContainsInOrder( 'data-module-name="suggested-edits"', 'data-module-name="reading-recommendations"' )
+			'Reading recommendations appears after editing module'
 		);
 	}
 
@@ -247,10 +248,11 @@ class SpecialHomepageTest extends SpecialPageTestBase {
 		$response = $this->executeSpecialPage( '', null, null, $user, false, $context );
 
 		$pageOutput = $response[0];
-		$this->assertThatHamcrest( 'Reading recommendations appears before other modules',
+		$this->assertMatchesRegularExpression(
+			self::buildRegexStringContainsInOrder( 'data-module-name="reading-recommendations"',
+				'data-module-name="suggested-edits"', 'data-module-name="impact"', 'data-module-name="help"' ),
 			$pageOutput,
-			stringContainsInOrder( 'data-module-name="reading-recommendations"',
-				'data-module-name="suggested-edits"', 'data-module-name="impact"', 'data-module-name="help"' )
+			'Reading recommendations appears before other modules'
 		);
 	}
 
@@ -264,10 +266,11 @@ class SpecialHomepageTest extends SpecialPageTestBase {
 		$response = $this->executeSpecialPage( '', null, null, $user );
 
 		$pageOutput = $response[0];
-		$this->assertThatHamcrest( 'Reading recommendations appears before other modules',
+		$this->assertMatchesRegularExpression(
+			self::buildRegexStringContainsInOrder( 'data-module-name="reading-recommendations"',
+				'data-module-name="suggested-edits"', 'data-module-name="impact"', 'data-module-name="help"' ),
 			$pageOutput,
-			stringContainsInOrder( 'data-module-name="reading-recommendations"',
-			'data-module-name="suggested-edits"', 'data-module-name="impact"', 'data-module-name="help"' )
+			'Reading recommendations appears before other modules'
 		);
 	}
 
@@ -288,10 +291,11 @@ class SpecialHomepageTest extends SpecialPageTestBase {
 		$response = $this->executeSpecialPage( '', null, null, $user, false, $context );
 
 		$pageOutput = $response[0];
-		$this->assertThatHamcrest( 'Reading recommendations appears before other modules',
+		$this->assertMatchesRegularExpression(
+			self::buildRegexStringContainsInOrder( 'data-module-name="reading-recommendations"',
+				'data-module-name="suggested-edits"', 'data-module-name="impact"', 'data-module-name="help"' ),
 			$pageOutput,
-			stringContainsInOrder( 'data-module-name="reading-recommendations"',
-			'data-module-name="suggested-edits"', 'data-module-name="impact"', 'data-module-name="help"' )
+			'Reading recommendations appears before other modules'
 		);
 	}
 
@@ -502,4 +506,7 @@ class SpecialHomepageTest extends SpecialPageTestBase {
 		];
 	}
 
+	private static function buildRegexStringContainsInOrder( string ...$strings ): string {
+		return '/\b' . implode( '.*\b', $strings ) . '/s';
+	}
 }
