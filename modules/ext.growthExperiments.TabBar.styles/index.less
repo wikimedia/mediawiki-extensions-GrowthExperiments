@@ -151,6 +151,16 @@
 		}
 	}
 
+	// On a small screen, the Search tab replaces the search button in the
+	// header. searchTab.js sends the tap of the Search tab to this button,
+	// because the button opens the search dialog. Thus, only hide the button.
+	// At the tablet breakpoint and wider, Minerva hides the button.
+	@media screen and ( max-width: @max-width-breakpoint-mobile ) {
+		#searchIcon {
+			display: none;
+		}
+	}
+
 	// Move the Minerva bottom dock (for example, the help panel button) above
 	// the bar. 8px is the Minerva default offset of the dock.
 	// .client-js gives this rule more specificity than the Minerva rule

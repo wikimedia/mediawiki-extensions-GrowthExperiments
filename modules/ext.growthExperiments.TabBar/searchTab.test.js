@@ -1,5 +1,8 @@
 'use strict';
 
+const mockRouter = { on: jest.fn() };
+jest.mock( 'mediawiki.router', () => mockRouter, { virtual: true } );
+
 const setupSearchTab = require( './searchTab.js' );
 
 describe( 'setupSearchTab', () => {
@@ -10,8 +13,9 @@ describe( 'setupSearchTab', () => {
 	 *
 	 * @param {Object} options
 	 * @param {boolean} [options.searchButton] Add the header search button
-	 * @param {boolean} [options.searchButtonHidden] Hide the header search button,
-	 *  as Minerva does on a screen of 640px or wider
+	 * @param {boolean} [options.searchButtonHidden] Hide the header search button.
+	 *  The styles of the tab bar hide it on a small screen, and Minerva hides it
+	 *  on a screen of 640px or wider.
 	 * @param {boolean} [options.searchField] Add the header search field
 	 */
 	function render( { searchButton = false, searchButtonHidden = false, searchField = false } ) {
@@ -51,8 +55,47 @@ describe( 'setupSearchTab', () => {
 		return event;
 	}
 
+	/**
+	 * Replace matchMedia, which jsdom does not have. Without it, the script
+	 * uses the small screen.
+	 *
+	 * @param {boolean} isTabletWidth
+	 * @return {function(boolean): void} Changes the screen width, and tells the script
+	 */
+	function mockScreenWidth( isTabletWidth ) {
+		let onChange;
+		const mediaQueryList = {
+			matches: isTabletWidth,
+			addEventListener: ( _type, listener ) => {
+				onChange = listener;
+			},
+		};
+		window.matchMedia = jest.fn( () => mediaQueryList );
+		return ( isNewTabletWidth ) => {
+			mediaQueryList.matches = isNewTabletWidth;
+			onChange();
+		};
+	}
+
+	/**
+	 * Send a route event of mediawiki.router to the script.
+	 *
+	 * @param {string} oldPath
+	 * @param {string} path
+	 */
+	function changeRoute( oldPath, path ) {
+		for ( const [ eventName, listener ] of mockRouter.on.mock.calls ) {
+			if ( eventName === 'route' ) {
+				listener( { oldPath, path } );
+			}
+		}
+	}
+
 	afterEach( () => {
 		root.remove();
+		delete window.matchMedia;
+		mockRouter.on.mockClear();
+		jest.useRealTimers();
 	} );
 
 	it( 'sends a click on the Search tab to the header search button', () => {
@@ -74,7 +117,26 @@ describe( 'setupSearchTab', () => {
 		expect( event.defaultPrevented ).toBe( true );
 	} );
 
-	it( 'focuses the header search field when the header search button is hidden', () => {
+	it( 'sends a click on the Search tab to the hidden header search button on a small screen', () => {
+		render( { searchButton: true, searchButtonHidden: true, searchField: true } );
+
+		const event = click( '.mw-ge-tab-bar__tab--search' );
+
+		expect( searchButtonClick ).toHaveBeenCalledTimes( 1 );
+		expect( event.defaultPrevented ).toBe( true );
+	} );
+
+	it( 'keeps the link on a small screen without the header search button', () => {
+		render( { searchField: true } );
+
+		const event = click( '.mw-ge-tab-bar__tab--search' );
+
+		expect( event.defaultPrevented ).toBe( false );
+		expect( document.activeElement ).not.toBe( root.querySelector( '#searchInput' ) );
+	} );
+
+	it( 'focuses the header search field on a wide screen', () => {
+		mockScreenWidth( true );
 		render( { searchButton: true, searchButtonHidden: true, searchField: true } );
 
 		const event = click( '.mw-ge-tab-bar__tab--search' );
@@ -85,6 +147,7 @@ describe( 'setupSearchTab', () => {
 	} );
 
 	it( 'focuses the typeahead search input, which has no ID', () => {
+		mockScreenWidth( true );
 		render( { searchButton: true, searchButtonHidden: true } );
 		// The typeahead search replaces #searchInput with an input without the ID.
 		const typeaheadInput = document.createElement( 'input' );
@@ -129,6 +192,7 @@ describe( 'setupSearchTab', () => {
 	} );
 
 	it( 'gives the Search tab the button role without a popup on a wide screen', () => {
+		mockScreenWidth( true );
 		render( { searchButton: true, searchButtonHidden: true, searchField: true } );
 
 		const searchTab = root.querySelector( '.mw-ge-tab-bar__tab--search' );
@@ -163,28 +227,54 @@ describe( 'setupSearchTab', () => {
 	} );
 
 	it( 'updates the popup when the screen width goes past the tablet breakpoint', () => {
-		// jsdom does not have matchMedia.
-		let onChange;
-		window.matchMedia = jest.fn( () => ( {
-			addEventListener: ( _type, listener ) => {
-				onChange = listener;
-			},
-		} ) );
-		try {
-			render( { searchButton: true, searchField: true } );
-			const searchTab = root.querySelector( '.mw-ge-tab-bar__tab--search' );
-			expect( window.matchMedia ).toHaveBeenCalledWith( '(min-width: 640px)' );
+		const changeScreenWidth = mockScreenWidth( false );
+		render( { searchButton: true, searchButtonHidden: true, searchField: true } );
+		const searchTab = root.querySelector( '.mw-ge-tab-bar__tab--search' );
+		expect( window.matchMedia ).toHaveBeenCalledWith( '(min-width: 640px)' );
+		expect( searchTab.getAttribute( 'aria-haspopup' ) ).toBe( 'dialog' );
 
-			root.querySelector( '#searchIcon' ).style.display = 'none';
-			onChange();
-			expect( searchTab.hasAttribute( 'aria-haspopup' ) ).toBe( false );
+		changeScreenWidth( true );
+		expect( searchTab.hasAttribute( 'aria-haspopup' ) ).toBe( false );
 
-			root.querySelector( '#searchIcon' ).style.display = '';
-			onChange();
-			expect( searchTab.getAttribute( 'aria-haspopup' ) ).toBe( 'dialog' );
-		} finally {
-			delete window.matchMedia;
-		}
+		changeScreenWidth( false );
+		expect( searchTab.getAttribute( 'aria-haspopup' ) ).toBe( 'dialog' );
+	} );
+
+	it( 'moves the focus to the Search tab when the search dialog closes', () => {
+		jest.useFakeTimers();
+		render( { searchButton: true, searchButtonHidden: true } );
+		const searchTab = root.querySelector( '.mw-ge-tab-bar__tab--search' );
+
+		click( '.mw-ge-tab-bar__tab--search' );
+		changeRoute( '', '/search' );
+		jest.runOnlyPendingTimers();
+		expect( document.activeElement ).not.toBe( searchTab );
+
+		changeRoute( '/search', '' );
+		jest.runOnlyPendingTimers();
+		expect( document.activeElement ).toBe( searchTab );
+	} );
+
+	it( 'does not move the focus when the Search tab did not open the search dialog', () => {
+		jest.useFakeTimers();
+		render( { searchButton: true, searchButtonHidden: true } );
+
+		changeRoute( '', '/search' );
+		changeRoute( '/search', '' );
+		jest.runOnlyPendingTimers();
+
+		expect( document.activeElement ).not.toBe( root.querySelector( '.mw-ge-tab-bar__tab--search' ) );
+	} );
+
+	it( 'does not move the focus when a different route changes', () => {
+		jest.useFakeTimers();
+		render( { searchButton: true, searchButtonHidden: true } );
+
+		click( '.mw-ge-tab-bar__tab--search' );
+		changeRoute( '', '/languages' );
+		jest.runOnlyPendingTimers();
+
+		expect( document.activeElement ).not.toBe( root.querySelector( '.mw-ge-tab-bar__tab--search' ) );
 	} );
 
 	it( 'does not change a click on another tab', () => {

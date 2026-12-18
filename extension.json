@@ -1222,6 +1222,9 @@
 				"init.js",
 				"searchTab.js",
 				"hideOnScroll.js"
+			],
+			"dependencies": [
+				"mediawiki.router"
 			]
 		},
 		"ext.growthExperiments.TabBar.styles": {
