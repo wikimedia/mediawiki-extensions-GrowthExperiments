@@ -54,6 +54,7 @@
 	"growthexperiments-help-panel-questionreview-include-article-title": "Liitä sivun nimi kysymykseni otsikkoon",
 	"growthexperiments-help-panel-question-subject-template": "Kysymys ohjepaneelin kautta",
 	"growthexperiments-help-panel-question-subject-template-with-title": "Ohjepaneelin kautta lähetetty kysymys sivulta [[:$1|$1]]",
+	"growthexperiments-help-panel-question-subject-template-with-title-unlinked": "Ohjepaneelin kautta lähetetty kysymys sivulta $1",
 	"growthexperiments-help-panel-question-post-error": "Kysymyksesi lähettämisessä tapahtui virhe. Voit yrittää uudelleen tai mennä sivulle $1 selaimellasi ja lisätä kysymyksesi käsin.",
 	"growthexperiments-help-panel-suggestededits-title": "Ehdotetut muokkaukset",
 	"growthexperiments-help-panel-suggestededits-quick-start-tips": "Pikavinkkejä aloittamiseen",

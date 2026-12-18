@@ -50,6 +50,7 @@
 	"growthexperiments-help-panel-questionreview-include-article-title": "Enklozañ titl ar bajenn em goulenn",
 	"growthexperiments-help-panel-question-subject-template": "Goulenn e panell ar skoazell",
 	"growthexperiments-help-panel-question-subject-template-with-title": "Goulenn e panell ar skoazell a-zivout [[:$1|$1]]",
+	"growthexperiments-help-panel-question-subject-template-with-title-unlinked": "Goulenn a-zivout $1 e panell ar skoazell",
 	"growthexperiments-help-panel-question-post-error": "Ur fazi zo bet en ur glask kas ho koulenn. Klaskit en-dro pe kit da welet $1 en ho merdeer hag ouzhpennit ho koulenn dre zorn",
 	"growthexperiments-help-panel-suggestededits-title": "Kemmoù erbedet",
 	"growthexperiments-help-panel-suggestededits-quick-start-tips": "Kuzulioù evit loc'hañ prim",
