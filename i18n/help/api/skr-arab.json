@@ -1,0 +1,18 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-helppanelquestionposter-summary": "موجودہ صارف کیتے مدد پینل راہیں بھیڄے ڳئے سوالات سنبھالو۔",
+	"apihelp-helppanelquestionposter-param-body": "صارف ولوں ݙتے ڳئے سوال دا متن۔",
+	"apihelp-helppanelquestionposter-param-source": "او طریقہ جیندے نال سوال بھیڄا ڳیا۔",
+	"apihelp-helppanelquestionposter-paramvalue-source-helpdesk": "\"Ask the help desk\" پینل",
+	"apihelp-helppanelquestionposter-paramvalue-source-mentor-homepage": "نویں صارف ہوم پیج تے \"Ask your mentor\" پینل",
+	"apihelp-helppanelquestionposter-paramvalue-source-mentor-helppanel": "مدد پینل تے \"Ask your mentor\" سکرین",
+	"apihelp-helppanelquestionposter-paramvalue-source-helppanel": "\"Ask the help desk\" پینل (پراݨا ناں)",
+	"apihelp-helppanelquestionposter-paramvalue-source-homepage-mentorship": "نویں صارف ہوم پیج تے \"Ask your mentor\" پینل (پراݨا ناں)",
+	"apihelp-helppanelquestionposter-param-relevanttitle": "متعلقہ عنوان، اگر چݨیا ڳیا ہووے، سوال دے نال شامل کرݨ کیتے۔",
+	"apierror-mustbeloggedin-helppanelquestionposter": "سوال پچھݨ کیتے تہاکوں لاگ ان تھیوݨا پوسی۔",
+	"apierror-mustbementored-mentorshipmodulequestionposter": "تساں اپݨے رہنما کوں سوال کائنی پچھ سڳدے اگر تہاݙا کوئی رہنما کائنی۔"
+}
