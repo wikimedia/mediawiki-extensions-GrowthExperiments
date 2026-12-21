@@ -18,6 +18,12 @@ const negativeModelPrediction = {
 };
 /* eslint-enable camelcase */
 
+// The VE toolbar is always in the viewport, because it floats when the page scrolls.
+// Thus, do not let cy.click() scroll to the save button. When the page is only a little
+// taller than the viewport, the scroll makes the toolbar float and stop floating again
+// and again. Then cy.click() sees a moving button and times out. See T449922.
+const saveButtonClickOptions = { scrollBehavior: false as const };
+
 describe( 'Revise Tone', () => {
 
 	beforeEach( () => {
@@ -83,7 +89,7 @@ describe( 'Revise Tone', () => {
 			const deleteParagraph = '{backspace}'.repeat( peacockParagraphLength );
 			cy.contains( '.ve-ce-surface h2', 'Tourism and Recreation' ).next( 'p' ).type( deleteParagraph + 'Kristallsee attracts approximately 25,000 visitors annually, primarily during the summer months from June to September.' );
 
-			cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click();
+			cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click( saveButtonClickOptions );
 			cy.get( '.ve-ui-mwSaveDialog .oo-ui-processDialog-actions-primary' ).should( 'be.visible' ).click();
 
 			keepGoingModule.postEditDrawer.should( 'be.visible' );
@@ -94,7 +100,7 @@ describe( 'Revise Tone', () => {
 				cy.scrollTo( 'top' );
 				cy.get( '#ca-ve-edit' ).should( 'be.visible' ).click();
 				cy.contains( '.ve-ce-surface h2', 'Ecology' ).next( 'p' ).type( ' Follow-up edit.' );
-				cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click();
+				cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click( saveButtonClickOptions );
 				cy.get( '.ve-ui-mwSaveDialog .oo-ui-processDialog-actions-primary' ).should( 'be.visible' ).click();
 				cy.window().its( 'mw.config' ).invoke( 'get', 'wgCurRevisionId' ).should( 'not.equal', taskRevisionId );
 			} );
@@ -179,7 +185,7 @@ describe( 'Revise Tone', () => {
 			const deleteParagraph = '{backspace}'.repeat( peacockParagraphLength );
 			cy.contains( '.ve-ce-surface h2', 'Tourism and Hiking' ).next( 'p' ).type( deleteParagraph + 'Eldfjall attracts approximately 25,000 visitors annually, primarily during the summer months from June to September.' );
 
-			cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click();
+			cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click( saveButtonClickOptions );
 			cy.get( '.ve-ui-mwSaveDialog .oo-ui-processDialog-actions-primary' ).should( 'be.visible' ).click();
 
 			keepGoingModule.postEditDrawer.should( 'be.visible' );
