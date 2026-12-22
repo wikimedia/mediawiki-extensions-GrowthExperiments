@@ -54,7 +54,7 @@
 	"growthexperiments-help-panel-questionreview-label": "A túa pregunta",
 	"growthexperiments-help-panel-questionreview-include-article-title": "Inclúe o título da páxina coa miña pregunta",
 	"growthexperiments-help-panel-question-subject-template": "Pregunta do panel de axuda",
-	"growthexperiments-help-panel-question-subject-template-with-title": "Pregunta do panel de axuda en [[:$1|$1]]",
+	"growthexperiments-help-panel-question-subject-template-with-title": "Pregunta do panel de axuda en \"[[:$1|$1]]\"",
 	"growthexperiments-help-panel-question-subject-template-from-homepage": "Pregunta do módulo de axuda dende a páxina de inicio do usuario",
 	"growthexperiments-help-panel-question-post-error": "Produciuse un erro ao tentar publicar a túa pregunta. Podes intentalo de novo ou podes visitar $1 no teu navegador e engadir a túa pregunta manualmente.",
 	"growthexperiments-help-panel-suggestededits-title": "Edicións suxeridas",

@@ -79,7 +79,7 @@
 	"growthexperiments-help-panel-questionreview-label": "您的问题",
 	"growthexperiments-help-panel-questionreview-include-article-title": "提问时请提供本页面的标题",
 	"growthexperiments-help-panel-question-subject-template": "来自帮助面板的问题",
-	"growthexperiments-help-panel-question-subject-template-with-title": "来自[[:$1|$1]]之帮助面板的问题",
+	"growthexperiments-help-panel-question-subject-template-with-title": "来自[[:$1|$1]]帮助面板的问题",
 	"growthexperiments-help-panel-question-subject-template-from-homepage": "用户首页的帮助模块问题",
 	"growthexperiments-help-panel-question-post-error": "错误：发布失败。您可以重试，或在浏览器中访问$1并手动发布问题。",
 	"growthexperiments-help-panel-suggestededits-title": "编辑建议",

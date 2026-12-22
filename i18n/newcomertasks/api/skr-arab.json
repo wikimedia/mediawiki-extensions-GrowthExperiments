@@ -1,7 +1,47 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
-	}
+	},
+	"apihelp-query+growthtasks-summary": "نویں آوݨ آلیاں کیتے موزوں ٹاسک سفارشات گھنو۔",
+	"apihelp-query+growthtasks-extended-description": "مضموناں دا ہک سیٹ تجویز کریندی ہے جیڑھے وچ کجھ باقی مسائل ہن جیڑھے نویں مدیر کیتے حل کرݨ کیتے کافی آسان ہن۔",
+	"apihelp-query+growthtasks-param-tasktypes": "نتائج محدود کرݨ کیتے ٹاسک قسماں۔ ساریاں تجاویز گھݨ کیتے خالی چھوڑو۔",
+	"apihelp-query+growthtasks-param-topics": "ٹاسک تجاویز وچ ترجیح ݙیوݨ آلے مضمون موضوعات۔",
+	"apihelp-query+growthtasks-param-topicsmode": "موضوعات کیتے ملاپ موڈ۔",
+	"apihelp-query+growthtasks-param-limit": "واپس کرݨ آلیاں ٹاسک تجاویز دی ودھ توں ودھ تعداد۔",
+	"apihelp-query+growthtasks-param-excludepageids": "کوئری توں خارج کرݨ آلے صفحہ IDs۔",
+	"apihelp-query+growthtasks-param-debug": "آؤٹ پٹ وچ ڈیبگ ڈیٹا شامل کرو۔",
+	"apihelp-query+growthtasks-example-1": "موجودہ صارف کیتے کاپی ترمیم قسم دے ٹاسک کیتے ٹاسک سفارشات گھنو۔",
+	"apihelp-query+growthtasks-example-2": "موجودہ صارف کیتے ٹاسک سفارشات گھنو، صفحیاں بارے ودھائی ڳئی معلومات سمیت۔",
+	"apihelp-query+growthnextsuggestedtasktype-summary": "کہیں صارف کیتے اڳلا آزماوݨ آلا تجویز کردہ ٹاسک قسم گھنو۔",
+	"apihelp-query+growthnextsuggestedtasktype-param-activetasktype": "او ٹاسک قسم جیندے تے صارف ہݨ کم کریندے۔",
+	"apihelp-growthexperiments-structured-task-submit-data-format-link-recommendation": "ہک آبجیکٹ دی JSON سٹرنگ ایہناں کنجیاں نال:\n* <var>acceptedTargets</var>: (اختیاری) اوہناں لنک ہدفاں آلی صف جیڑھے صارف نے قبول کیتے ہن\n* <var>rejectedTargets</var>: (اختیاری) اوہناں لنک ہدفاں آلی صف جیڑھے صارف نے رد کیتے ہن\n* <var>skippedTargets</var>: (اختیاری) اوہناں لنک ہدفاں آلی صف جیڑھے صارف نے چھوڑ ݙتے ہن",
+	"apihelp-growthexperiments-structured-task-submit-data-format-image-recommendation": "ہک آبجیکٹ دی JSON سٹرنگ ایہناں کنجیاں نال:\n* <var>accepted</var>: ہک بولین جیڑھا ݙکھیندا ہے جو ورتُو تجویز کیتی گئی تصویر قبول کیتی یا کائنی۔\n* <var>reasons</var>: سٹرنگاں دی صف جیڑھی ݙکھیندی ہے جو ورتُو تجویز کیتی گئی تصویر کیوں رد کیتی۔ جائز قدراں: $1\n* <var>caption</var>: ورتُو ولوں ݙتا گیا تصویر دا کیپشن۔ (گھٹ توں گھٹ $2 {{PLURAL:$2|حرف}} ہووݨا چاہیدا ہے۔)",
+	"apihelp-growthexperiments-structured-task-submit-data-format-section-image-recommendation": "ہک آبجیکٹ دی JSON سٹرنگ ایہناں کنجیاں نال:\n* <var>accepted</var>: ہک بولین جیڑھا ݙکھیندا ہے جو ورتُو تجویز کیتی گئی تصویر قبول کیتی یا کائنی۔\n* <var>reasons</var>: سٹرنگاں دی صف جیڑھی ݙکھیندی ہے جو ورتُو تجویز کیتی گئی تصویر کیوں رد کیتی۔ جائز قدراں: $1\n* <var>caption</var>: ورتُو ولوں ݙتا گیا تصویر دا کیپشن۔ (گھٹ توں گھٹ $2 {{PLURAL:$2|حرف}} ہووݨا چاہیدا ہے۔)\n* <var>sectionTitle</var>: او حصے دا عنوان جیندے کیتے تجویز ہئی۔\n* <var>sectionNumber</var>: او مضمون حصے دا ترتیبی نمبر جیندے کیتے تجویز ہئی۔",
+	"apihelp-visualeditoredit-paramvalue-plugins-ge-task-link-recommendation": "GrowthExperiments \"[https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks#Add_a_link لنک شامل کرو]\" کم محفوظ کریندے ویلے ورتو۔",
+	"apihelp-visualeditoredit-paramvalue-plugins-ge-task-image-recommendation": "GrowthExperiments \"[https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks#Add_an_image تصویر شامل کرو]\" کم محفوظ کریندے ویلے ورتو۔",
+	"apihelp-visualeditoredit-paramvalue-plugins-ge-task-section-image-recommendation": "GrowthExperiments \"[https://www.mediawiki.org/wiki/Growth/Personalized_first_day/Structured_tasks#Add_an_image_to_a_section سیکشن وچ تصویر شامل کرو]\" کم محفوظ کریندے ویلے ورتو۔",
+	"apihelp-visualeditoredit-append-data-plugin-ge-task-link-recommendation": "<dl><dt><var>ge-task-link-recommendation</var> پلگ ان کیتے</dt><dd> $1 </dd></dl>",
+	"apihelp-visualeditoredit-append-data-plugin-ge-task-image-recommendation": "<dl><dt><var>ge-task-image-recommendation</var> پلگ ان کیتے</dt><dd> $1 </dd></dl>",
+	"apihelp-visualeditoredit-append-data-plugin-ge-task-section-image-recommendation": "<dl><dt><var>ge-task-section-image-recommendation</var> پلگ ان کیتے</dt><dd> $1 </dd></dl>",
+	"apierror-growthexperiments-addimage-handler-accepted-missing": "Add Image پلگ ان ڈیٹا وچ 'accepted' پیرامیٹر گم ہے",
+	"apierror-growthexperiments-addimage-handler-accepted-wrongtype": "Add Image پلگ ان ڈیٹا وچ 'accepted' پیرامیٹر بولین ہووݨا چاہیدے، $1 ہے",
+	"apierror-growthexperiments-addimage-handler-reason-missing": "Add Image پلگ ان ڈیٹا وچ 'reasons' پیرامیٹر گم ہے",
+	"apierror-growthexperiments-addimage-handler-reason-wrongtype": "Add Image پلگ ان ڈیٹا وچ 'reasons' پیرامیٹر ہک صف ہووݨا چاہیدے، $1 ہے",
+	"apierror-growthexperiments-addimage-handler-reason-invaliditem": "'reasons' پیرامیٹر کیتے غلط آئٹم '$1'، انہاں وچوں ہک ہووݨا چاہیدے: $2",
+	"apierror-growthexperiments-addimage-handler-section-title-missing": "Add Image پلگ ان ڈیٹا وچ 'sectionTitle' پیرامیٹر گم ہے",
+	"apierror-growthexperiments-addimage-handler-section-title-wrongtype": "Add Image پلگ ان ڈیٹا وچ 'sectionTitle' پیرامیٹر null ہووݨا چاہیدے، $1 ہے",
+	"apierror-growthexperiments-addimage-handler-section-number-missing": "Add Image پلگ ان ڈیٹا وچ 'sectionNumber' پیرامیٹر گم ہے",
+	"apierror-growthexperiments-addimage-handler-section-number-wrongtype": "Add Image پلگ ان ڈیٹا وچ 'sectionNumber' پیرامیٹر null ہووݨا چاہیدے، $1 ہے",
+	"apierror-growthexperiments-addsectionimage-handler-section-title-wrongtype": "Add Section Image پلگ ان ڈیٹا وچ 'sectionTitle' پیرامیٹر سٹرنگ ہووݨا چاہیدے، $1 ہے",
+	"apierror-growthexperiments-addsectionimage-handler-section-number-wrongtype": "Add Section Image پلگ ان ڈیٹا وچ 'sectionNumber' پیرامیٹر عدد صحیح ہووݨا چاہیدے، $1 ہے",
+	"apierror-growthexperiments-addlink-handler-notfound": "لنک سفارش ریکارڈ کائنی ملیا",
+	"apierror-growthexperiments-addlink-handler-wrongtargets": "غیر متوقع لنک سفارش اہداف: $1",
+	"growthexperiments-addimage-feedback-accepted-editrevid": "<var>editRevId</var> پیرامیٹر ضروری ہے جݙاں <var>accepted</var> پیرامیٹر <kbd>true</kbd> تے مقرر ہووے",
+	"growthexperiments-addimage-feedback-rejected-editrevid": "<var>editRevId</var> پیرامیٹر ورتیا کائنی ونڄ سڳدا جݙاں <var>accepted</var> پیرامیٹر <kbd>false</kbd> تے مقرر ہووے",
+	"growthexperiments-addimage-feedback-accepted-caption": "<var>caption</var> پیرامیٹر ضروری ہے جݙاں <var>accepted</var> پیرامیٹر <kbd>true</kbd> تے مقرر ہووے",
+	"growthexperiments-addimage-feedback-revid-nonexistent": "<var>editRevId</var> وچ بیان کیتی ڳئی ترامیم کائنی ملی۔",
+	"growthexperiments-addimage-feedback-invalid-revid-wrong-page": "<var>editRevId</var> وچ بیان کیتی ڳئی ترامیم کہیں ٻئے صفحے نال تعلق رکھیندی ہے۔"
 }
