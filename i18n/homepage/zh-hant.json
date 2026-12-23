@@ -27,11 +27,12 @@
 			"捍粵者",
 			"羊羊32521",
 			"魔琴",
-			"Addonian1123"
+			"Addonian1123",
+			"臺灣象象"
 		]
 	},
 	"growthexperiments-home-specialpage-title": "{{GENDER:$1|您好}}，{{bidi:$1}}！",
-	"growthexperiments-homepage-specialpage-title": "{{GENDER:您好}}，{{bidi:$1}}！",
+	"growthexperiments-homepage-specialpage-title": "{{GENDER:$1|您好}}，{{bidi:$1}}！",
 	"growthexperiments-homepage-specialpage-list": "新手首頁",
 	"growthexperiments-home-tab": "首頁",
 	"growthexperiments-homepage-tab": "首頁",

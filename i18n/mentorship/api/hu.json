@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Lois131",
-			"Luckylukee81"
+			"Luckylukee81",
+			"Dj"
 		]
 	},
 	"apihelp-growthstarmentee-summary": "Mentorált megjelölése vagy jelölésének törlése az aktuális felhasználó által csillagozottként (privát tárolás és nem naplózott)",
@@ -13,12 +14,13 @@
 	"apihelp-growthsetmentorstatus-param-gesstatus": "Új állapot",
 	"apihelp-growthsetmentorstatus-param-gesbackindays": "Ha a mentor távol lévőnek van beállítva, akkor a távol lévő státusz hosszának (napokban) kell lennie",
 	"apihelp-query+growthmentorstatus-summary": "Az aktuális felhasználó mentorállapotának lekérdezése",
-	"apihelp-growthmentordashboardupdatedata-summary": "A mentor irányítópultján található, a mentoráltak áttekintő moduljának rendkívüli frissítését ütemezd be. Teljesítőképességi okokból két óránként csak egy frissítést lehet ütemezni.",
+	"apihelp-growthmentordashboardupdatedata-summary": "A mentorvezérlőpulton a mentoráltak áttekintésére szolgáló modul rendkívüli frissítésének ütemezése. Teljesítménybeli okokból kétóránként csak egy frissítés ütemezhető.",
 	"apihelp-growthsetmenteestatus-summary": "Mentorált állapotának beállítása (lehetővé teszi a mentorált számára a mentori modul engedélyezését/letiltását, vagy a teljes leiratkozást, ami törli a mentorált/mentor kapcsolatot)",
 	"apihelp-growthsetmenteestatus-param-state": "A mentorált új státusza (figyelmeztetés: ha ez a beállítás kilépésre van állítva, akkor a mentorált/mentor kapcsolat véglegesen törlődik)",
 	"apihelp-growthsetmenteestatus-param-state-enabled": "A mentori modul engedélyezve van",
 	"apihelp-growthsetmenteestatus-param-state-disabled": "A mentori modul teljesen le van tiltva. Ezt általában a szoftver állítja be, és az A/B teszteléshez van használva.",
 	"apihelp-growthsetmenteestatus-param-state-optout": "A mentorált kilépett a mentorálásból; A mentorált/mentor kapcsolat törlésre kerül, a mentori modul helyébe visszairatkozási lehetőség kerül",
+	"apierror-growthexperiments-setmenteestatus-no-change": "A mentori státuszod nem változott.",
 	"apihelp-query+growthmenteestatus-summary": "Az aktuális felhasználó mentorált állapotának lekérdezése; lásd az action=growthsetmenteestatus dokumentációját az egyes állapotokkal kapcsolatos részletes információkért.",
 	"apihelp-query+growthmentormentee-summary": "Minden mentorált hozzárendelve egy adott mentorhoz",
 	"apihelp-query+growthmentormentee-param-gemmmentor": "Mentor a mentoráltak lekérdezéséhez",
@@ -26,6 +28,14 @@
 	"apihelp-growthmanagementorlist-param-geaction": "Művelet",
 	"apihelp-growthmanagementorlist-param-message": "Bevezető üzenet (használj üres sztringet az alapértelmezett mentorüzenethez)",
 	"apihelp-growthmanagementorlist-param-weight": "Súly",
+	"apihelp-growthmanagementorlist-param-isaway": "Távol van jelenleg a mentor? Kötelező megadni (alapértelmezett értéke false).",
+	"apihelp-growthmanagementorlist-param-awaytimestamp": "Meddig van távol a mentor? Legfeljebb a mai naptól számított egy év adható meg. A rendszer csak akkor veszi figyelembe, ha az isaway értéke true.",
 	"apihelp-growthmanagementorlist-param-summary": "Változtatás oka",
-	"apihelp-growthmanagementorlist-param-username": "A módosítással érintett mentor felhasználóneve. Ha nincs megadva, a jelenleg bejelentkezett felhasználó lesz használva. Csak kiváltságos felhasználók használhatják."
+	"apihelp-growthmanagementorlist-param-username": "A módosítással érintett mentor felhasználóneve. Ha nincs megadva, a jelenleg bejelentkezett felhasználó lesz használva. Csak kiváltságos felhasználók használhatják.",
+	"growthexperiments-api-managementors-error-no-away-timestamp": "Ha az isaway értéke true, meg kell adni az awaytimestamp paramétert.",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-summary": "Érvényteleníti a mentorvezérlőpult Személyre szabott dicséret moduljában az egyik mentorált megdicsérésére tett javaslatot",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-mentee": "A mentorált, akire vonatkozóan érvényteleníteni kell a javaslatot",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-reason": "A javaslat érvénytelenítésének oka",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-skipreason": "A kihagyás indoka a javaslat érvénytelenítésekor",
+	"apihelp-query+growthmentorlist-summary": "Az összes mentor listázása"
 }
