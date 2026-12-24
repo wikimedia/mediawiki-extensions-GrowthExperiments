@@ -1,0 +1,23 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-homepagequestionstore-summary": "ہوم پیج ماڈیولز راہیں بھیڄے ڳئے شکل ݙتے ڳئے سوالات گھنو",
+	"apihelp-homepagequestionstore-param-storage": "سوالات دی ذخیرہ جاہ۔",
+	"apihelp-growthsetmentor-summary": "صارف دا رہنما مقرر کرو۔ تبدیلی عوامی طور تے لاگ کیتی ویسی۔",
+	"apihelp-growthsetmentor-param-mentee": "شاگرد دا صارف ناں",
+	"apihelp-growthsetmentor-param-mentor": "رہنما دا صارف ناں",
+	"apihelp-growthsetmentor-param-reason": "تبدیلی دی وجہ",
+	"apihelp-query+growthimagesuggestiondata-summary": "جُڑیا ہویا [https://www.mediawiki.org/wiki/wikitech:Add_Image تصویر تجویز ڈیٹا] گھنو، جے دستیاب ہووے",
+	"apihelp-query+growthimagesuggestiondata-param-tasktype": "ٹاسک قسم ID (اے بیان کرݨ کیتے کہ اعلیٰ سطح یا سیکشن سطح تصویر سفارشات کیتے ڈیٹا گھݨا ہے)",
+	"growthexperiments-homepage-imagesuggestiondata-not-in-config": "ٹاسک قسم ID '$1' وکی دی ترتیب وچ کائنی ملی۔",
+	"apihelp-growthinvalidateimagerecommendation-summary": "ہک تصویر سفارش غلط قرار ݙیوو۔",
+	"apihelp-growthinvalidateimagerecommendation-extended-description": "ایں API کوں کال کرݨ نال:\n\nمضمون کیتے [https://www.mediawiki.org/wiki/wikitech:Add_Image \"hasrecommendation:image\" weighted tag] ری سیٹ تھی ویسی، تاں جو او مضمون تصویر دیاں تجاویز دے تلاش دے نتیجیاں وچ ولدا نظر نہ آوے۔\n\nمضمون کوں ہک مختصر مدتی کیشے (cache) وچ شامل کر ݙتا ویسی، جیندے توں [https://www.mediawiki.org/wiki/Extension:GrowthExperiments GrowthExperiments] ایکسٹینشن دا ImageRecommendationFilter ایہ فیصلہ کرݨ کیتے پچھدا ہے جو [[Special:Homepage]] تے یا [[Special:ApiHelp/query+growthtasks|action=query&list=growthtasks]] API دے ذریعے رسائی کرݨ ویلے مضمون کوں صارف دی تجویز کردہ ترامیم دی قطار توں کڈھݨا چاہیدا ہے یا نئیں۔\n\nEventGate توں [https://schema.wikimedia.org/#!/secondary/jsonschema/mediawiki/page/image-suggestions-feedback image-suggestion-feedback stream] کوں ہک ایونٹ تیار کر کے بھیڄیا ویسی۔ ایندے نال تصویر دیاں تجاویز دی پائپ لائن وچ بہتری آ سڳدی ہے، کیوں جو پائپ لائن دا کوڈ تجاویز تیار کرݨ ویلے صارف دے تاثرات (feedback) کوں مدِنظر رکھ سڳدے۔\n\nودھیک پڑھݨ کیتے: [https://www.mediawiki.org/wiki/Special:MyLanguage/Growth/Personalized_first_day/Structured_tasks/Add_an_image mediawiki.org]",
+	"apihelp-growthinvalidateimagerecommendation-param-tasktype": "ٹاسک قسم (اعلیٰ سطح یا سیکشن سطح)",
+	"apihelp-growthinvalidateimagerecommendation-param-title": "اوں مضمون دا عنوان جیندے کیتے تصویر سفارش ٹاسک ہے",
+	"apihelp-growthinvalidateimagerecommendation-param-filename": "تصویر سفارش کیتے اڳاڑی دے بغیر فائل ناں، مثال دے طور تے <kbd>Foo.jpg</kbd>",
+	"apihelp-growthinvalidateimagerecommendation-param-sectiontitle": "اوں سیکشن دا عنوان جیندے کیتے تصویر سفارش ہے، مثال دے طور تے <kbd>History</kbd>",
+	"apihelp-growthinvalidateimagerecommendation-param-sectionnumber": "اوں سیکشن دا 1 توں شروع تھیوݨ آلا انڈیکس جیندے کیتے تصویر سفارش ہے، مثال دے طور تے <kbd>3</kbd>"
+}

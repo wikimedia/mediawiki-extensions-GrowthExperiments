@@ -1,0 +1,35 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"apihelp-growthstarmentee-summary": "موجودہ صارف ولوں ہک شاگرد کوں ستارہ نشان زد کرو یا نشان ہٹاؤ (نجی طور تے محفوظ تے لاگ کائنی تھیندا)",
+	"apihelp-growthstarmentee-param-gesaction": "کرݨ آلا عمل (<kbd>star</kbd> یا <kbd>unstar</kbd>)",
+	"apihelp-growthstarmentee-param-gesmentee": "ستارہ نشان لاوݨ/ہٹاوݨ آلا شاگرد",
+	"apihelp-query+growthstarredmentees-summary": "ہݨ لاگ ان رہنما ولوں ستارہ نشان زد شاگرداں دی فہرست گھنو",
+	"apihelp-query+growthmentorstatus-summary": "موجودہ صارف دی رہنما حیثیت پچھو",
+	"apihelp-growthmentordashboardupdatedata-summary": "رہنما ڈیش بورڈ وچ شاگرد جائزہ ماڈیول دی غیر معمولی اپڈیٹ مقرر کرو۔ کارکردگی دیاں وجوہات کیتے تساں ہر ݙو گھنٹے وچ صرف ہک اپڈیٹ مقرر کر سڳدے ہو۔",
+	"apihelp-growthsetmenteestatus-summary": "شاگرد دی حیثیت مقرر کرو (شاگرداں کوں رہنمائی ماڈیول فعال/غیر فعال کرݨ، یا مکمل طور تے ٻاہر نکلݨ دی اجازت ݙیندے، جیڑھا شاگرد/رہنما تعلق مٹا ݙیندے)",
+	"apihelp-growthsetmenteestatus-param-state": "مینٹی دی نویں حالت (انتباہ: ایہنُوں optout تے مقرر کرݨ نال مینٹی/مینٹر تعلق مستقل طور تے مٹ ویسی)",
+	"apihelp-growthsetmenteestatus-param-state-enabled": "رہنمائی ماڈیول فعال ہے",
+	"apihelp-growthsetmenteestatus-param-state-disabled": "رہنمائی ماڈیول مکمل طور تے غیر فعال ہے۔ اے عام طور تے سافٹ ویئر ولوں مقرر کیتا ویندے تے A/B جانچ کیتے ورتیا ویندے۔",
+	"apihelp-growthsetmenteestatus-param-state-optout": "مینٹی رہنمائی توں ٻاہر نکل گیا؛ مینٹی/مینٹر تعلق مٹا ݙتا ویسی، رہنمائی ماڈیول دی جاہ تے دوبارہ شامل تھیوݨ دا امکان آ ویسی",
+	"apihelp-query+growthmenteestatus-summary": "موجودہ صارف دی مینٹی حالت پُچھو؛ انفرادی حالتاں بارے تفصیلی معلومات کیتے action=growthsetmenteestatus دی دستاویزات ݙیکھو۔",
+	"apihelp-query+growthmentormentee-summary": "ݙتے ڳئے رہنما کوں سونپے ڳئے سارے شاگرد گھنو",
+	"apihelp-query+growthmentormentee-param-gemmmentor": "او رہنما جیندے کیتے شاگرد پچھݨے ہن",
+	"apihelp-growthmanagementorlist-summary": "ساختہ مینٹر فہرست وچ معلومات منظم کرو (عام طور تے [[MediaWiki:GrowthMentors.json]] وچ محفوظ ہوندی ہے)۔ ایہ ماڈیول موجودہ اتے آئندہ مینٹر (اپݨے آپ کُوں شامل کرݨ یا اپݨی تفصیل بدلݨ کیتے) اتے منتظم (سارے صارفاں کیتے) ݙوہیں ورت سڳدن۔",
+	"apihelp-growthmanagementorlist-param-geaction": "عمل",
+	"apihelp-growthmanagementorlist-param-message": "تعارفی پیغام (مقررہ رہنما پیغام کیتے خالی سٹرنگ ورتو)",
+	"apihelp-growthmanagementorlist-param-weight": "وزن",
+	"apihelp-growthmanagementorlist-param-isaway": "کیا رہنما ہݨ ٻاہر ہے؟ مقرر کرݨا پوسی (مقررہ طور تے کوڑ)۔",
+	"apihelp-growthmanagementorlist-param-awaytimestamp": "رہنما کݙاں تک ٻاہر ہے؟ ودھ توں ودھ اڄ توں 1 سال۔ نظر انداز کیتا ویندے جے تائیں isaway سچ کائنی۔",
+	"apihelp-growthmanagementorlist-param-summary": "تبدیلی دی وجہ",
+	"apihelp-growthmanagementorlist-param-username": "اوں مینٹر دا صارف ناں جیندے تے تبدیلی دا اثر پوندا ہے۔ جے نہ ݙتا ونڄے، تاں ہݨ لاگ ان صارف ورتیا ویسی۔ صرف مراعات یافتہ صارف ورت سڳدن۔",
+	"growthexperiments-api-managementors-error-no-away-timestamp": "اگر isaway سچ ہے، تاں awaytimestamp ݙیوݨا پوسی۔",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-summary": "مینٹر ڈیش بورڈ تے ذاتی تعریف ماڈیول وچ قابل تعریف مینٹی دی تجویز کُوں غیر مؤثر بݨیندی ہے",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-mentee": "غلط قرار ݙیوݨ آلا شاگرد",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-reason": "تجویز غلط قرار ݙیوݨ دی وجہ",
+	"apihelp-growthinvalidatepersonalizedpraisesuggestion-param-skipreason": "تجویز غلط قرار ݙیوݨ دی وجہ چھوڑو",
+	"apihelp-query+growthmentorlist-summary": "سارے رہنماواں دی فہرست"
+}
