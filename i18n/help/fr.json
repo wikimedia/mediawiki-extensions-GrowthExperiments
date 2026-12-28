@@ -68,6 +68,7 @@
 	"growthexperiments-help-panel-questionreview-include-article-title": "Inclure le titre de la page avec ma question",
 	"growthexperiments-help-panel-question-subject-template": "Question du panneau d’aide",
 	"growthexperiments-help-panel-question-subject-template-with-title": "Question du panneau d’aide sur [[:$1|$1]]",
+	"growthexperiments-help-panel-question-subject-template-with-title-unlinked": "Question du panneau d'aide à propos de $1",
 	"growthexperiments-help-panel-question-post-error": "Une erreur est survenue pendant l’envoi de votre question. Vous pouvez recommencer ou visiter $1 dans votre navigateur et y ajouter votre question manuellement.",
 	"growthexperiments-help-panel-suggestededits-title": "Modifications suggérées",
 	"growthexperiments-help-panel-suggestededits-quick-start-tips": "Conseils de démarrage rapide",
