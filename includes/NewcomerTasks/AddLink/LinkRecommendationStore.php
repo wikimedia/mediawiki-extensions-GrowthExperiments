@@ -7,7 +7,7 @@ namespace GrowthExperiments\NewcomerTasks\AddLink;
 use GrowthExperiments\GrowthConnectionProvider;
 use GrowthExperiments\Util;
 use JsonException;
-use MediaWiki\Deferred\LinksUpdate\TemplateLinksTable;
+use MediaWiki\DB\VirtualDomains;
 use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\LinkBatchFactory;
 use MediaWiki\Page\PageIdentity;
@@ -546,7 +546,7 @@ class LinkRecommendationStore {
 		if ( $excludedTemplates === [] ) {
 			return 0;
 		}
-		$dbr = $this->connectionProvider->getReplicaDatabase( TemplateLinksTable::VIRTUAL_DOMAIN );
+		$dbr = $this->connectionProvider->getReplicaDatabase( VirtualDomains::LINKS );
 		return $dbr->newSelectQueryBuilder()
 			->select( 'lt_id' )
 			->from( 'templatelinks' )
