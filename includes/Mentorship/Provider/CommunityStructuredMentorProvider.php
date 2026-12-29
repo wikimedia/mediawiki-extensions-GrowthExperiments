@@ -177,21 +177,23 @@ class CommunityStructuredMentorProvider extends MentorProvider {
 
 		$cacheKey = $this->getMentorsCacheKey();
 		$method = __METHOD__;
-		$this->mentorUsers = $this->cache->getWithSetCallback(
-			$cacheKey,
-			self::CACHE_TTL,
-			function () use ( $method ) {
-				$mentorIds = array_keys( $this->getCachedMentorData() );
-				if ( $mentorIds === [] ) {
-					return [];
-				}
-				return iterator_to_array( $this->userIdentityLookup->newSelectQueryBuilder()
-					->whereUserIds( $mentorIds )
-					->registered()
-					->caller( $method )
-					->fetchUserIdentities() );
+		$callback = function () use ( $method ) {
+			$mentorIds = array_keys( $this->getCachedMentorData() );
+			if ( $mentorIds === [] ) {
+				return [];
 			}
-		);
+			return iterator_to_array( $this->userIdentityLookup->newSelectQueryBuilder()
+				->whereUserIds( $mentorIds )
+				->registered()
+				->caller( $method )
+				->fetchUserIdentities() );
+		};
+
+		$this->mentorUsers = $this->cache->buildGetWithSetCallback()
+			->rawKey( $cacheKey )
+			->lifetime( self::CACHE_TTL )
+			->callback( $callback )
+			->fetch();
 
 		return $this->mentorUsers;
 	}

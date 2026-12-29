@@ -29,21 +29,23 @@ class CachedSuggestionsInfo implements NewcomerTasksInfo {
 
 	/** @inheritDoc */
 	public function getInfo( array $options = [] ) {
-		// Force the value to be regenerated if the cached value should not be used
-		$resetCache = $options[ 'resetCache' ] ?? false;
-		$cacheOption = $resetCache ? [ 'touchedCallback' => static fn () => INF ] : [];
-		return $this->cache->getWithSetCallback(
-			$this->cache->makeKey( 'growthexperiments-SuggestionsInfo' ),
-			$this->cache::TTL_HOUR,
-			function ( $oldValue, &$ttl, &$setOpts ) {
-				$data = $this->suggestionsInfo->getInfo();
-				if ( !$data || isset( $data['error'] ) ) {
-					$ttl = $this->cache::TTL_UNCACHEABLE;
-				}
-				return $data;
-			},
-			$cacheOption
-		);
+		$callback = function ( $oldValue, &$ttl ) {
+			$data = $this->suggestionsInfo->getInfo();
+			if ( !$data || isset( $data['error'] ) ) {
+				$ttl = $this->cache::TTL_UNCACHEABLE;
+			}
+			return $data;
+		};
+
+		$builder = $this->cache->buildGetWithSetCallback()
+			->key( 'growthexperiments-SuggestionsInfo' )
+			->keepForAnHour()
+			->callback( $callback );
+		if ( $options[ 'resetCache' ] ?? false ) {
+			// Force the value to be regenerated if the cached value should not be used
+			$builder->lastModifiedCallback( static fn () => INF );
+		}
+		return $builder->fetch();
 	}
 
 }

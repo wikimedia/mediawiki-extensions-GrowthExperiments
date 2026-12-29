@@ -71,61 +71,62 @@ class CacheDecorator implements TaskSuggester {
 		}
 
 		$isHit = true;
-		$json = $this->cache->getWithSetCallback(
-			$this->cache->makeKey(
+		$callback = function () use (
+			$user, $taskSetFilters, $excludePageIds, &$isHit
+		) {
+			$isHit = false;
+
+			// We don't have a task set, or the taskset filters in the request don't match
+			// what is stored in the cache, or using the cached value was explicitly diallowed
+			// by the caller. Call the search backend and return the results.
+			// N.B. we cache whatever the taskSuggester returns, which could be a StatusValue,
+			// so when retrieving items from the cache we need to check the type before assuming
+			// we are working with a TaskSet.
+			$result = $this->taskSuggester->suggest(
+				$user,
+				$taskSetFilters,
+				$this->getPoolSize( $taskSetFilters ),
+				null,
+				[ 'excludePageIds' => $excludePageIds ]
+			);
+			if ( $result instanceof TaskSet && $result->count() ) {
+				if ( !$taskSetFilters->isInterestBased() ) {
+					// An interest pool gets a fresh random slice on every read, so the
+					// stored order does not matter.
+					$result->randomSort();
+				}
+			}
+			return $this->serialize( $result );
+		};
+		$lastModifiedCallback = function ( $oldValue ) use (
+			$useCache, $resetCache, $taskSetFilters
+		) {
+			// Examine the contents of the cache (if any) before
+			// deciding whether to return those contents or if they need to be regenerated.
+			$oldValue = $this->deserialize( $oldValue );
+			if ( $useCache
+				 && !$resetCache
+				 && $oldValue instanceof TaskSet
+				 && $oldValue->filtersEqual( $taskSetFilters )
+				 && $oldValue->count()
+			) {
+				return null;
+			} else {
+				// Force regeneration
+				return INF;
+			}
+		};
+
+		$json = $this->cache->buildGetWithSetCallback()
+			->key(
 				'GrowthExperiments-NewcomerTasks-TaskSet',
 				$user->getId()
-			),
-			( $useCache || $resetCache ) ? $this->cache::TTL_WEEK : $this->cache::TTL_UNCACHEABLE,
-			function () use (
-				$user, $taskSetFilters, $excludePageIds, &$isHit
-			) {
-				$isHit = false;
-
-				// We don't have a task set, or the taskset filters in the request don't match
-				// what is stored in the cache, or using the cached value was explicitly diallowed
-				// by the caller. Call the search backend and return the results.
-				// N.B. we cache whatever the taskSuggester returns, which could be a StatusValue,
-				// so when retrieving items from the cache we need to check the type before assuming
-				// we are working with a TaskSet.
-				$result = $this->taskSuggester->suggest(
-					$user,
-					$taskSetFilters,
-					$this->getPoolSize( $taskSetFilters ),
-					null,
-					[ 'excludePageIds' => $excludePageIds ]
-				);
-				if ( $result instanceof TaskSet && $result->count() ) {
-					if ( !$taskSetFilters->isInterestBased() ) {
-						// An interest pool gets a fresh random slice on every read, so the
-						// stored order does not matter.
-						$result->randomSort();
-					}
-				}
-				return $this->serialize( $result );
-			},
-			[
-				'version' => self::CACHE_VERSION,
-				'touchedCallback' => function ( $oldValue ) use (
-					$useCache, $resetCache, $taskSetFilters
-				) {
-					// Examine the contents of the cache (if any) before
-					// deciding whether to return those contents or if they need to be regenerated.
-					$oldValue = $this->deserialize( $oldValue );
-					if ( $useCache
-						 && !$resetCache
-						 && $oldValue instanceof TaskSet
-						 && $oldValue->filtersEqual( $taskSetFilters )
-						 && $oldValue->count()
-					) {
-						return null;
-					} else {
-						// Force regeneration
-						return INF;
-					}
-				},
-			]
-		);
+			)
+			->lifetime( ( $useCache || $resetCache ) ? $this->cache::TTL_WEEK : $this->cache::TTL_UNCACHEABLE )
+			->valueVersion( self::CACHE_VERSION )
+			->lastModifiedCallback( $lastModifiedCallback )
+			->callback( $callback )
+			->fetch();
 
 		$result = $this->deserialize( $json );
 

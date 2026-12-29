@@ -59,30 +59,32 @@ class DatabaseMenteeOverviewDataProvider implements MenteeOverviewDataProvider {
 	 */
 	public function getFormattedDataForMentor( UserIdentity $mentor ): array {
 		$method = __METHOD__;
-		return $this->wanCache->getWithSetCallback(
-			$this->makeCacheKey( $mentor ),
-			WANObjectCache::TTL_DAY,
-			function ( $oldValue, &$ttl, &$setOpts ) use ( $mentor, $method ) {
-				$mentees = $this->mentorStore->getMenteesByMentor( $mentor, MentorStore::ROLE_PRIMARY );
-				if ( $mentees === [] ) {
-					$ttl = WANObjectCache::TTL_HOUR;
-					return [];
-				}
-
-				$menteeIds = array_map( static fn ( UserIdentity $user ) => $user->getId(), $mentees );
-
-				$res = $this->growthConnectionProvider->getReplicaDatabase()->newSelectQueryBuilder()
-					->select( [ 'mentee_id', 'mentee_data' ] )
-					->from( 'growthexperiments_mentee_data' )
-					->where( [ 'mentee_id' => $menteeIds ] )
-					->caller( $method )
-					->fetchResultSet();
-				$data = [];
-				foreach ( $res as $row ) {
-					$data[] = $this->formatDataForMentee( $row );
-				}
-				return $data;
+		$callback = function ( $oldValue, &$ttl ) use ( $mentor, $method ) {
+			$mentees = $this->mentorStore->getMenteesByMentor( $mentor, MentorStore::ROLE_PRIMARY );
+			if ( $mentees === [] ) {
+				$ttl = WANObjectCache::TTL_HOUR;
+				return [];
 			}
-		);
+
+			$menteeIds = array_map( static fn ( UserIdentity $user ) => $user->getId(), $mentees );
+
+			$res = $this->growthConnectionProvider->getReplicaDatabase()->newSelectQueryBuilder()
+				->select( [ 'mentee_id', 'mentee_data' ] )
+				->from( 'growthexperiments_mentee_data' )
+				->where( [ 'mentee_id' => $menteeIds ] )
+				->caller( $method )
+				->fetchResultSet();
+			$data = [];
+			foreach ( $res as $row ) {
+				$data[] = $this->formatDataForMentee( $row );
+			}
+			return $data;
+		};
+
+		return $this->wanCache->buildGetWithSetCallback()
+			->rawKey( $this->makeCacheKey( $mentor ) )
+			->keepForADay()
+			->callback( $callback )
+			->fetch();
 	}
 }

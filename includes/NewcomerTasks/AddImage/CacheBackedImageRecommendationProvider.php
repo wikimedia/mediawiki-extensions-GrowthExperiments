@@ -67,23 +67,25 @@ class CacheBackedImageRecommendationProvider implements ImageRecommendationProvi
 		StatsFactory $statsFactory,
 	) {
 		$wasCacheHit = true;
-		$dataToBeReturned = $cache->getWithSetCallback(
-			self::makeKey( $cache, $taskType->getId(), $title->getDBkey() ),
+		$callback = static function ( $oldValue, &$ttl ) use (
+			$title, $taskType, $imageRecommendationProvider, $cache, &$wasCacheHit
+		) {
+			$wasCacheHit = false;
+
+			$response = $imageRecommendationProvider->get( $title, $taskType );
+			if ( $response instanceof StatusValue ) {
+				$ttl = $cache::TTL_UNCACHEABLE;
+			}
+			return $response;
+		};
+
+		$dataToBeReturned = $cache->buildGetWithSetCallback()
+			->rawKey( self::makeKey( $cache, $taskType->getId(), $title->getDBkey() ) )
 			// The recommendation won’t change, but other metadata might and caching
 			// for longer might be problematic if e.g. the image got vandalized.
-			$cache::TTL_MINUTE * 5,
-			static function ( $oldValue, &$ttl ) use (
-				$title, $taskType, $imageRecommendationProvider, $cache, &$wasCacheHit
-			) {
-				$wasCacheHit = false;
-
-				$response = $imageRecommendationProvider->get( $title, $taskType );
-				if ( $response instanceof StatusValue ) {
-					$ttl = $cache::TTL_UNCACHEABLE;
-				}
-				return $response;
-			}
-		);
+			->lifetime( $cache::TTL_MINUTE * 5 )
+			->callback( $callback )
+			->fetch();
 
 		// When TaskSetListener->run calls the method, we’re warming the cache and do not want to track hit/miss rates.
 		// We want to instrument cache misses when we get here from the ::get method,

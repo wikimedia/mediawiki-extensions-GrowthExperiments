@@ -57,45 +57,46 @@ class FeaturedArticlePool {
 			return ReadingRecommendationsSearchResult::newSuccess( [] );
 		}
 
+		$callback = function ( $oldValue, &$ttl ) use ( $category, $day ) {
+			$searchResult = $this->searcher->findFeatured(
+				$category,
+				self::POOL_SIZE,
+				crc32( $day->getDate() )
+			);
+			if ( $searchResult->isError() ) {
+				$ttl = 5 * WANObjectCache::TTL_MINUTE;
+			}
+			return [
+				'titles' => array_map( static fn ( LinkTarget $title ) => [
+					'ns' => $title->getNamespace(),
+					'dbkey' => $title->getDBkey(),
+				], $searchResult->getTitles() ),
+				'error' => $searchResult->isError(),
+			];
+		};
+		$lastModifiedCallback = function () {
+			if ( !$this->cachePolicy->shouldUseCache() ) {
+				return INF;
+			}
+		};
+
 		/** @var array{titles: array<int, array{ns: int, dbkey: string}>, error: bool} $result */
-		$result = $this->wanCache->getWithSetCallback(
+		$result = $this->wanCache->buildGetWithSetCallback()
 			// The category and the pool size are part of the key so that reconfiguring
 			// either takes effect on the next request instead of at the next local
 			// midnight.
-			$this->wanCache->makeKey(
+			->key(
 				'growthexperiments-reading-recommendations-featured',
 				$day->getDate(),
 				$category->getNamespace(),
 				$category->getDBkey(),
 				self::POOL_SIZE
-			),
-			WANObjectCache::TTL_DAY,
-			function ( $oldValue, &$ttl ) use ( $category, $day ) {
-				$searchResult = $this->searcher->findFeatured(
-					$category,
-					self::POOL_SIZE,
-					crc32( $day->getDate() )
-				);
-				if ( $searchResult->isError() ) {
-					$ttl = 5 * WANObjectCache::TTL_MINUTE;
-				}
-				return [
-					'titles' => array_map( static fn ( LinkTarget $title ) => [
-						'ns' => $title->getNamespace(),
-						'dbkey' => $title->getDBkey(),
-					], $searchResult->getTitles() ),
-					'error' => $searchResult->isError(),
-				];
-			},
-			[
-				'version' => self::CACHE_VERSION,
-				'touchedCallback' => function () {
-					if ( !$this->cachePolicy->shouldUseCache() ) {
-						return INF;
-					}
-				},
-			]
-		);
+			)
+			->keepForADay()
+			->valueVersion( self::CACHE_VERSION )
+			->lastModifiedCallback( $lastModifiedCallback )
+			->callback( $callback )
+			->fetch();
 
 		if ( $result['error'] ) {
 			return ReadingRecommendationsSearchResult::newError();

@@ -92,13 +92,15 @@ abstract class MentorStore {
 			return $this->inProcessCache[$cacheKey];
 		}
 
-		$res = $this->wanCache->getWithSetCallback(
-			$cacheKey,
-			WANObjectCache::TTL_DAY,
-			function () use ( $mentee, $mentorRole, $flags ) {
-				return $this->loadMentorUserUncached( $mentee, $mentorRole, $flags );
-			}
-		);
+		$callback = function () use ( $mentee, $mentorRole, $flags ) {
+			return $this->loadMentorUserUncached( $mentee, $mentorRole, $flags );
+		};
+
+		$res = $this->wanCache->buildGetWithSetCallback()
+			->rawKey( $cacheKey )
+			->keepForADay()
+			->callback( $callback )
+			->fetch();
 		$this->inProcessCache[$cacheKey] = $res;
 		return $res;
 	}
@@ -255,13 +257,15 @@ abstract class MentorStore {
 	 * @return bool|null
 	 */
 	public function isMenteeActive( UserIdentity $mentee ): ?bool {
-		return $this->wanCache->getWithSetCallback(
-			$this->makeIsMenteeActiveCacheKey( $mentee ),
-			WANObjectCache::TTL_DAY,
-			function () use ( $mentee ) {
-				return $this->isMenteeActiveUncached( $mentee );
-			}
-		);
+		$callback = function () use ( $mentee ) {
+			return $this->isMenteeActiveUncached( $mentee );
+		};
+
+		return $this->wanCache->buildGetWithSetCallback()
+			->rawKey( $this->makeIsMenteeActiveCacheKey( $mentee ) )
+			->keepForADay()
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**

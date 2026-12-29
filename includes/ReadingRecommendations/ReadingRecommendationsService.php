@@ -81,32 +81,33 @@ class ReadingRecommendationsService {
 			$interests
 		) ) );
 
-		$rows = $this->wanCache->getWithSetCallback(
-			$this->wanCache->makeKey(
+		$callback = function ( $oldValue, &$ttl ) use ( $day, $interests ) {
+			$selection = $this->selectRecommendations( $day, $interests );
+			if ( $selection['hadSearchError'] ) {
+				$ttl = 5 * WANObjectCache::TTL_MINUTE;
+			}
+			return array_map(
+				static fn ( ReadingRecommendation $recommendation ) => $recommendation->toArray(),
+				$selection['recommendations']
+			);
+		};
+		$lastModifiedCallback = function () {
+			if ( !$this->cachePolicy->shouldUseCache() ) {
+				return INF;
+			}
+		};
+
+		$rows = $this->wanCache->buildGetWithSetCallback()
+			->key(
 				'growthexperiments-reading-recommendations',
 				$day->getDate(),
 				$interestsHash
-			),
-			WANObjectCache::TTL_DAY,
-			function ( $oldValue, &$ttl ) use ( $day, $interests ) {
-				$selection = $this->selectRecommendations( $day, $interests );
-				if ( $selection['hadSearchError'] ) {
-					$ttl = 5 * WANObjectCache::TTL_MINUTE;
-				}
-				return array_map(
-					static fn ( ReadingRecommendation $recommendation ) => $recommendation->toArray(),
-					$selection['recommendations']
-				);
-			},
-			[
-				'version' => self::CACHE_VERSION,
-				'touchedCallback' => function () {
-					if ( !$this->cachePolicy->shouldUseCache() ) {
-						return INF;
-					}
-				},
-			]
-		);
+			)
+			->keepForADay()
+			->valueVersion( self::CACHE_VERSION )
+			->lastModifiedCallback( $lastModifiedCallback )
+			->callback( $callback )
+			->fetch();
 		return array_map( ReadingRecommendation::fromArray( ... ), $rows );
 	}
 
@@ -194,35 +195,36 @@ class ReadingRecommendationsService {
 	 * @return LinkTarget[]
 	 */
 	private function getRelatedCandidates( LinkTarget $interest, bool &$hadSearchError ): array {
-		$rows = $this->wanCache->getWithSetCallback(
-			$this->wanCache->makeKey(
+		$callback = function ( $oldValue, &$ttl ) use ( $interest, &$hadSearchError ) {
+			$searchResult = $this->searcher->findRelated( $interest, self::CANDIDATES_PER_INTEREST );
+			if ( $searchResult->isError() ) {
+				$hadSearchError = true;
+				$ttl = WANObjectCache::TTL_UNCACHEABLE;
+			}
+			return array_map(
+				static fn ( LinkTarget $title ) => [
+					'ns' => $title->getNamespace(),
+					'dbkey' => $title->getDBkey(),
+				],
+				$searchResult->getTitles()
+			);
+		};
+		$lastModifiedCallback = function () {
+			if ( !$this->cachePolicy->shouldUseCache() ) {
+				return INF;
+			}
+		};
+
+		$rows = $this->wanCache->buildGetWithSetCallback()
+			->key(
 				'growthexperiments-reading-recommendations-related',
 				$interest->getDBkey()
-			),
-			WANObjectCache::TTL_WEEK,
-			function ( $oldValue, &$ttl ) use ( $interest, &$hadSearchError ) {
-				$searchResult = $this->searcher->findRelated( $interest, self::CANDIDATES_PER_INTEREST );
-				if ( $searchResult->isError() ) {
-					$hadSearchError = true;
-					$ttl = WANObjectCache::TTL_UNCACHEABLE;
-				}
-				return array_map(
-					static fn ( LinkTarget $title ) => [
-						'ns' => $title->getNamespace(),
-						'dbkey' => $title->getDBkey(),
-					],
-					$searchResult->getTitles()
-				);
-			},
-			[
-				'version' => self::CACHE_VERSION,
-				'touchedCallback' => function () {
-					if ( !$this->cachePolicy->shouldUseCache() ) {
-						return INF;
-					}
-				},
-			]
-		);
+			)
+			->keepForAWeek()
+			->valueVersion( self::CACHE_VERSION )
+			->lastModifiedCallback( $lastModifiedCallback )
+			->callback( $callback )
+			->fetch();
 		return array_map(
 			static fn ( array $row ) => new TitleValue( $row['ns'], $row['dbkey'] ),
 			$rows
