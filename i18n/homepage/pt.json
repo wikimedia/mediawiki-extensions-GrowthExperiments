@@ -225,6 +225,10 @@
 	"growthexperiments-homepage-suggestededits-select-other-topic-mode-cta": "Atualizar filtro",
 	"growthexperiments-homepage-suggestededits-footer": "Outros utilizadores notaram que estes artigos precisam de trabalho. Ajude a tornar a wiki '''{{SITENAME}}''' melhor para os seus '''$1 leitores''' todos os dias.",
 	"growthexperiments-homepage-suggestededits-footer-noviews": "Outros utilizadores notaram que estes artigos precisam de trabalho. Ajude a melhorar a wiki '''{{SITENAME}}'''.",
+	"growthexperiments-homepage-suggestededits-footer-kilosuffix": "$1 mil",
+	"growthexperiments-homepage-suggestededits-footer-megasuffix": "$1 M",
+	"growthexperiments-homepage-suggestededits-footer-gigasuffix": "$1 B",
+	"growthexperiments-homepage-suggestededits-footer-terasuffix": "$1 T",
 	"growthexperiments-homepage-suggestededits-mobilesummary-notasks-title": "Atualmente não há tarefas estruturadas disponíveis.",
 	"growthexperiments-homepage-suggestededits-mobilesummary-notasks-subtitle": "Tente selecionar mais tópicos e tipos de tarefas ou volte mais tarde.",
 	"growthexperiments-homepage-suggestededits-mobilesummary-footer": "Voluntários como você contribuíram para melhorar a wiki {{SITENAME}} hoje. Junte-se a eles!",
@@ -625,10 +629,12 @@
 	"growthexperiments-homepage-special-contribute-cta": "Ver edições sugeridas",
 	"growthexperiments-homepage-impact-contributions-link": "Ver todas as edições",
 	"growthexperiments-levelingup-getstarted-notification-header": "Experimente uma edição sugerida e comece a desenvolver as suas competências de edição{{GENDER:$2|}}",
-	"growthexperiments-levelingup-getstarted-notification-call-to-action-label": "Tentar outras edições",
+	"growthexperiments-levelingup-getstarted-notification-call-to-action-label": "Tentar edições sugeridas",
 	"growthexperiments-levelingup-getstarted-notification-learnmore-label": "Saber mais",
 	"growthexperiments-levelingup-keepgoing-notification-header": "Fez $3 {{PLURAL:$3|edição sugerida|edições sugeridas}}. Continue para desenvolver mais competências novas.{{GENDER:$2|}}",
 	"growthexperiments-levelingup-keepgoing-notification-call-to-action-label": "Fazer uma edição sugerida",
 	"echo-category-title-ge-newcomer": "Funcionalidades de crescimento",
-	"echo-pref-tooltip-ge-newcomer": "Notificar-me sobre tarefas para recém-chegados e outras funcionalidades desenvolvidas para ajudar utilizadores novos."
+	"echo-pref-tooltip-ge-newcomer": "Notificar-me sobre tarefas para recém-chegados e outras funcionalidades desenvolvidas para ajudar utilizadores novos.",
+	"growthexperiments-homepage-community-updates-header": "Atualizações da comunidade",
+	"growthexperiments-homepage-communityupdates-calltoaction-button": "Saiba mais"
 }
