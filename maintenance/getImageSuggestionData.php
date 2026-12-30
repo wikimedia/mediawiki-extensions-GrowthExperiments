@@ -8,8 +8,8 @@ use GrowthExperiments\NewcomerTasks\TaskType\ImageRecommendationTaskTypeHandler;
 use GrowthExperiments\NewcomerTasks\TaskType\SectionImageRecommendationTaskTypeHandler;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Json\FormatJson;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Maintenance\Maintenance;
+use MediaWiki\Title\LinkTarget;
 use StatusValue;
 
 // @codeCoverageIgnoreStart

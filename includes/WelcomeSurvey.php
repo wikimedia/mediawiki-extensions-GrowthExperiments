@@ -7,6 +7,7 @@ use LogicException;
 use MediaWiki\Config\ConfigException;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Html\HtmlHelper;
+use MediaWiki\HTMLForm\HTMLForm;
 use MediaWiki\Json\FormatJson;
 use MediaWiki\Language\LanguageNameUtils;
 use MediaWiki\User\Options\UserOptionsManager;
@@ -202,7 +203,7 @@ class WelcomeSurvey {
 	 * Format is HTMLForm configuration, with two special keys 'placeholder-message'
 	 * and 'other-message' for type=select (see SpecialWelcomeSurvey::getFormFields()).
 	 *
-	 * @see \HTMLForm::$typeMappings for the values to use for "type"
+	 * @see HTMLForm::$typeMappings for the values to use for "type"
 	 * @return array
 	 */
 	protected function getQuestionBank(): array {

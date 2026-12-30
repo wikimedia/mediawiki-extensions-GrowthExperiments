@@ -4,7 +4,7 @@ namespace GrowthExperiments\NewcomerTasks\AddLink;
 
 use GrowthExperiments\NewcomerTasks\TaskType\LinkRecommendationTaskType;
 use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use OutOfBoundsException;
 use StatusValue;
 use Wikimedia\Assert\Assert;

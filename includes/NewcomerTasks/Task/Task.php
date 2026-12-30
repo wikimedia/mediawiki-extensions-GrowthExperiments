@@ -5,7 +5,7 @@ namespace GrowthExperiments\NewcomerTasks\Task;
 use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
 use GrowthExperiments\NewcomerTasks\Topic\Topic;
 use GrowthExperiments\Util;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 use Wikimedia\JsonCodec\Hint;
 use Wikimedia\JsonCodec\JsonCodecable;

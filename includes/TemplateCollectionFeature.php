@@ -13,7 +13,7 @@ use CirrusSearch\WarningCollector;
 use Closure;
 use Elastica\Query\AbstractQuery;
 use GrowthExperiments\Config\Schemas\SuggestedEditsSchema;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleFactory;
 use MediaWiki\Title\TitleValue;
 use Wikimedia\Assert\Assert;

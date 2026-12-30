@@ -3,7 +3,7 @@
 namespace GrowthExperiments\NewcomerTasks\AddImage;
 
 use JsonSerializable;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 
 /**

@@ -2,7 +2,7 @@
 namespace GrowthExperiments\NewcomerTasks\ReviseTone;
 
 use GrowthExperiments\NewcomerTasks\Recommendation;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 class ReviseToneRecommendation implements Recommendation {
 

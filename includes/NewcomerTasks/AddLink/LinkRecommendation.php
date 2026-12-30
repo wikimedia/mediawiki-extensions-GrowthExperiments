@@ -3,7 +3,7 @@
 namespace GrowthExperiments\NewcomerTasks\AddLink;
 
 use GrowthExperiments\NewcomerTasks\Recommendation;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * Value object for machine-generated link recommendations. A link recommendation is a set of

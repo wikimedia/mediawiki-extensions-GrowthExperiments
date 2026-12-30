@@ -5,8 +5,8 @@ declare( strict_types = 1 );
 namespace GrowthExperiments\ReadingRecommendations;
 
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 use MediaWiki\User\UserIdentity;
 use Wikimedia\ObjectCache\WANObjectCache;

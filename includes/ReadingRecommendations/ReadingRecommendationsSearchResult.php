@@ -4,7 +4,7 @@ declare( strict_types = 1 );
 
 namespace GrowthExperiments\ReadingRecommendations;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * The outcome of a reading recommendations search.

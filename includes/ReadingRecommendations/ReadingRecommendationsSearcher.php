@@ -5,9 +5,9 @@ declare( strict_types = 1 );
 namespace GrowthExperiments\ReadingRecommendations;
 
 use GrowthExperiments\NewcomerTasks\TaskType\Util;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Search\ISearchResultSet;
 use MediaWiki\Search\SearchEngineFactory;
+use MediaWiki\Title\LinkTarget;
 use Psr\Log\LoggerInterface;
 use StatusValue;
 use Throwable;

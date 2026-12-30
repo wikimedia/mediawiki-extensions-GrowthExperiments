@@ -5,7 +5,7 @@ namespace GrowthExperiments\Tests\Unit;
 use CirrusSearch\Query\SimpleKeywordFeature;
 use CirrusSearch\WarningCollector;
 use GrowthExperiments\TemplateCollectionFeature;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\Title;
 use MediaWiki\Title\TitleFactory;
 use MediaWiki\Title\TitleValue;

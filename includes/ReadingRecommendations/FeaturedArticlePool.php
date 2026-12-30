@@ -5,7 +5,7 @@ declare( strict_types = 1 );
 namespace GrowthExperiments\ReadingRecommendations;
 
 use MediaWiki\Config\ServiceOptions;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\MalformedTitleException;
 use MediaWiki\Title\TitleParser;
 use MediaWiki\Title\TitleValue;

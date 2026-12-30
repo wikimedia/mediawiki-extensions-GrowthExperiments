@@ -6,8 +6,8 @@ namespace GrowthExperiments\NewcomerTasks\Topic;
 use LogicException;
 use MediaWiki\Language\MessageLocalizer;
 use MediaWiki\Language\RawMessage;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Message\Message;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 
 /**

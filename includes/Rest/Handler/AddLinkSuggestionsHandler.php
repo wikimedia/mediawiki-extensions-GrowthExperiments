@@ -5,11 +5,11 @@ namespace GrowthExperiments\Rest\Handler;
 use GrowthExperiments\ErrorException;
 use GrowthExperiments\FeatureManager;
 use GrowthExperiments\NewcomerTasks\AddLink\LinkRecommendationHelper;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\ParamValidator\TypeDef\TitleDef;
 use MediaWiki\Rest\HttpException;
 use MediaWiki\Rest\Response;
 use MediaWiki\Rest\SimpleHandler;
+use MediaWiki\Title\LinkTarget;
 use Wikimedia\ParamValidator\ParamValidator;
 
 /**

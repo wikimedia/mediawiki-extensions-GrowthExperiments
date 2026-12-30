@@ -4,8 +4,8 @@ namespace GrowthExperiments\NewcomerTasks\TaskType;
 
 use GrowthExperiments\NewcomerTasks\TaskSuggester\QualityGateDecorator;
 use MediaWiki\Language\MessageLocalizer;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Message\Message;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleValue;
 use Wikimedia\JsonCodec\JsonCodecable;
 use Wikimedia\JsonCodec\JsonCodecableTrait;

@@ -6,7 +6,7 @@ namespace GrowthExperiments\ReadingRecommendations;
 
 use GrowthExperiments\AccountSetup\AccountSetupHooks;
 use MediaWiki\Json\FormatJson;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\MalformedTitleException;
 use MediaWiki\Title\TitleParser;
 use MediaWiki\User\Options\UserOptionsLookup;

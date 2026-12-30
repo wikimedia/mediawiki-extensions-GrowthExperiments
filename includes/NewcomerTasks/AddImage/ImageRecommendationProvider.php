@@ -5,7 +5,7 @@ namespace GrowthExperiments\NewcomerTasks\AddImage;
 use GrowthExperiments\NewcomerTasks\RecommendationProvider;
 use GrowthExperiments\NewcomerTasks\TaskType\ImageRecommendationTaskType;
 use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use StatusValue;
 
 /** @inheritDoc */

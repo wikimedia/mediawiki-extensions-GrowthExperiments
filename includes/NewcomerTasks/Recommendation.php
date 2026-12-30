@@ -2,7 +2,7 @@
 
 namespace GrowthExperiments\NewcomerTasks;
 
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 
 /**
  * Shared base interface for recommendations for structured tasks.

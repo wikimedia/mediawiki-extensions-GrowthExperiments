@@ -4,7 +4,7 @@ namespace GrowthExperiments\NewcomerTasks\AddImage;
 
 use GrowthExperiments\NewcomerTasks\TaskType\ImageRecommendationBaseTaskType;
 use GrowthExperiments\NewcomerTasks\TaskType\TaskType;
-use MediaWiki\Linker\LinkTarget;
+use MediaWiki\Title\LinkTarget;
 use StatusValue;
 use Wikimedia\Assert\Assert;
 use Wikimedia\ObjectCache\WANObjectCache;
