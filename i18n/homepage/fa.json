@@ -382,7 +382,7 @@
 	"growthexperiments-addlink-onboarding-content-intro-body-paragraph2": "برای انجام این کار دانش خاصی درباره مقاله لازم نیست.",
 	"growthexperiments-addlink-onboarding-content-intro-image-alt-text": "تصویری از مقالهٔ ماه، و پیشنهاد مقاله‌های زمین و ماهواره به‌عنوان پیوندهایی که می‌توانند به متن مرتبط اضافه شوند.",
 	"growthexperiments-addlink-onboarding-content-about-suggested-links-title": "پیوندهای پیشنهادی توسط دستگاه تولید می‌شوند و می‌توانند نادرست باشند.",
-	"growthexperiments-addlink-onboarding-content-about-suggested-links-body": "این پیشنهادات ممکن است در مورد کلماتی باشد که به آن‌ها نیازی نیست یا ممکن است به مقالهٔ اشتباه پیوند داشته باشند. از قضاوت {{GENDER:$1|خود}} برای تعیین صحت یا غلط بودن آن‌ها استفاده کنید.",
+	"growthexperiments-addlink-onboarding-content-about-suggested-links-body": "پیشنهادها ممکن است مربوط به واژه‌هایی باشند که نیازی به پیوند ندارند، یا به مقالهٔ اشتباه پیوند داشته باشند. از قوهٔ تشخیص {{GENDER:$1|خود}} برای تصمیم‌گیری دربارهٔ درست یا اشتباه بودن آن‌ها استفاده کنید.",
 	"growthexperiments-addlink-onboarding-content-about-suggested-links-body-learn-more-link-text": "اطلاعات بیشتر پیرامون پیشنهادهای ماشینی",
 	"growthexperiments-addlink-onboarding-content-about-image-alt-text": "تصویری از مقالهٔ ماه که در کنار آن رباتی قرار گرفته یک پیشنهاد ماشینی را ارائه کرده است-سؤال می‌کند که یک واژه در مقالهٔ ماه باید به مقالهٔ پنیر پیوند داده شود یا خیر.",
 	"growthexperiments-addlink-onboarding-content-linking-guidelines-title": "رهنمودها",

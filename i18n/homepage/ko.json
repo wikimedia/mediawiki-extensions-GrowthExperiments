@@ -19,11 +19,14 @@
 			"Ykhwong",
 			"렌즈",
 			"밝은소년",
-			"아라"
+			"아라",
+			"Suleiman the Magnificent Television"
 		]
 	},
+	"growthexperiments-home-specialpage-title": "{{bidi:$1}}님, {{GENDER:$1|안녕하세요}}!",
 	"growthexperiments-homepage-specialpage-title": "{{GENDER:$1|안녕하세요}}, {{bidi:$1}}님!",
 	"growthexperiments-homepage-specialpage-list": "신입 사용자 홈페이지",
+	"growthexperiments-home-tab": "홈",
 	"growthexperiments-homepage-tab": "홈페이지",
 	"tooltip-pt-homepage": "{{GENDER:|홈페이지}}",
 	"prefs-homepage": "새 편집자 기능",
@@ -174,6 +177,7 @@
 	"growthexperiments-homepage-claimmentee-no-user": "멘티가 존재하지 않습니다",
 	"growthexperiments-homepage-claimmentee-already-mentor": "{{GENDER:$2|당신은}} 이미 {{GENDER:$1|$1}}님의 멘토입니다",
 	"growthexperiments-homepage-claimmentee-opt-out": "{{GENDER:$1|$1}}님이 멘토십에서 제외됨",
+	"growthexperiments-home-enable-preference": "홈을 활성화하려면 [[Special:Preferences#mw-prefsection-personal-homepage|환경 설정]]에서 '초보 편집자 기능' 설정으로 이동하세요.",
 	"growthexperiments-homepage-enable-preference": "새 사용자 홈페이지를 활성화하려면, [[Special:Preferences#mw-prefsection-personal-homepage|환경 설정]]의 \"새 편집자 기능\" 설정을 확인하십시오.",
 	"growthexperiments-homepage-contributions-zero-title": "{{GENDER:$1|}}아직 기여가 없습니다.",
 	"growthexperiments-homepage-contributions-zero-subtitle": "{{GENDER:$1|홈페이지}}에 방문해서 편집을 시작하기 위한 도움을 받아 보세요!",
