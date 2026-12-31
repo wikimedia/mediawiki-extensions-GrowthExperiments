@@ -26,6 +26,7 @@ function debugLog( ...args: unknown[] ): void {
 function mwApiCommands( cypressConfig: Cypress.PluginConfigOptions ): {
 	'MwApi:CreateUser': ( param1: { usernamePrefix: string } ) => Promise<{ username: string; password: string }>;
 	'MwApi:Edit': ( param1: { username: string; title: string; text: string; summary: string } ) => Promise<null>;
+	'MwApi:EditAsAdmin': ( param1: { title: string; text: string; summary: string } ) => Promise<null>;
 } {
 	// TODO: replace the `any` once the api-testing library type definitions available
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -49,6 +50,23 @@ function mwApiCommands( cypressConfig: Cypress.PluginConfigOptions ): {
 
 		state.users.root = rootClient;
 		return rootClient;
+	}
+
+	async function edit(
+		// TODO: replace the `any` once the api-testing library type definitions available
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		client: any, title: string, text: string, summary: string,
+	): Promise<null> {
+		const token = await client.token( 'csrf' );
+
+		const editResult = await client.action( 'edit', { title, text, summary, token }, true );
+
+		if ( editResult.edit.result !== 'Success' ) {
+			console.error( 'Edit failed', editResult );
+			throw new Error( 'edit failed: ' + editResult.edit.result );
+		}
+
+		return editResult.edit;
 	}
 
 	return {
@@ -76,16 +94,11 @@ function mwApiCommands( cypressConfig: Cypress.PluginConfigOptions ): {
 			if ( !userClient ) {
 				throw new Error( 'User not found.' );
 			}
-			const token = await userClient.token( 'csrf' );
+			return edit( userClient, title, text, summary );
+		},
 
-			const editResult = await userClient.action( 'edit', { title, text, summary, token }, true );
-
-			if ( editResult.edit.result !== 'Success' ) {
-				console.error( 'Edit failed', editResult );
-				throw new Error( 'edit failed: ' + editResult.edit.result );
-			}
-
-			return editResult.edit;
+		async 'MwApi:EditAsAdmin'( { title, text, summary } ) {
+			return edit( await root(), title, text, summary );
 		},
 	};
 }

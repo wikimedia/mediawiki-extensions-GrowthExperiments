@@ -18,18 +18,31 @@ const negativeModelPrediction = {
 };
 /* eslint-enable camelcase */
 
-// The parts of the VE API that moveVECaretToEndOf() uses
+// The parts of the VE API that moveVECaretToEndOf() and replaceVEParagraph() use
 interface VEWindow {
 	ve: {
 		init: { target: { getSurface(): {
-			getModel(): { setLinearSelection( range: unknown ): void };
+			getModel(): {
+				setLinearSelection( range: unknown ): void;
+				getLinearFragment( range: unknown ): { insertContent( content: string ): void };
+			};
 			getView(): { focus(): void };
 		}; }; };
-		Range: new ( offset: number ) => unknown;
+		Range: new ( from: number, to?: number ) => unknown;
 	};
 	$: ( element: HTMLElement ) => {
-		data( key: 'view' ): { getModel(): { getRange(): { end: number } } };
+		data( key: 'view' ): { getModel(): { getRange(): { start: number; end: number } } };
 	};
+}
+
+function getVEContext( $paragraph: JQuery<HTMLElement> ): {
+	win: VEWindow;
+	range: { start: number; end: number };
+} {
+	const win = $paragraph[ 0 ].ownerDocument.defaultView as unknown as VEWindow;
+	// Use the jQuery of the page, because VE keeps its data there.
+	const range = win.$( $paragraph[ 0 ] ).data( 'view' ).getModel().getRange();
+	return { win, range };
 }
 
 /**
@@ -42,12 +55,22 @@ interface VEWindow {
  * @param {jQuery} $paragraph The paragraph in the VE surface
  */
 function moveVECaretToEndOf( $paragraph: JQuery<HTMLElement> ): void {
-	const win = $paragraph[ 0 ].ownerDocument.defaultView as unknown as VEWindow;
+	const { win, range } = getVEContext( $paragraph );
 	const surface = win.ve.init.target.getSurface();
-	// Use the jQuery of the page, because VE keeps its data there.
-	const range = win.$( $paragraph[ 0 ] ).data( 'view' ).getModel().getRange();
 	surface.getModel().setLinearSelection( new win.ve.Range( range.end ) );
 	surface.getView().focus();
+}
+
+/**
+ * Replace the content of a paragraph in the VE surface through the VE model.
+ *
+ * @param {jQuery} $paragraph The paragraph in the VE surface
+ * @param {string} text The new content
+ */
+function replaceVEParagraph( $paragraph: JQuery<HTMLElement>, text: string ): void {
+	const { win, range } = getVEContext( $paragraph );
+	win.ve.init.target.getSurface().getModel()
+		.getLinearFragment( new win.ve.Range( range.start, range.end ) ).insertContent( text );
 }
 
 // The VE toolbar is always in the viewport, because it floats when the page scrolls.
@@ -59,6 +82,11 @@ const saveButtonClickOptions = { scrollBehavior: false as const };
 describe( 'Revise Tone', () => {
 
 	beforeEach( () => {
+		for ( const title of [ 'Kristallsee', 'Eldfjall' ] ) {
+			cy.readFile( `cypress/support/setupFixtures/pages/${ title }` ).then( ( text: string ) => {
+				cy.task( 'MwApi:EditAsAdmin', { title, text, summary: 'Reset the Revise Tone test page' } );
+			} );
+		}
 		cy.loginAsUser( 'GE-Alice' );
 		// This spec tests Special:Homepage. Turn off Home, so that Special:Homepage
 		// does not redirect to Special:Home. See GrowthExperiments.LocalSettings.php.
@@ -67,6 +95,7 @@ describe( 'Revise Tone', () => {
 		cy.setUserOptions( {
 			'growthexperiments-revisetone-onboarding': '0',
 			'growthexperiments-homepage-se-filters': JSON.stringify( [ 'revise-tone', 'image-recommendation' ] ),
+			'growthexperiments-levelingup-tasktype-prompt-optouts': JSON.stringify( [ 'revise-tone' ] ),
 		} );
 	} );
 
@@ -117,9 +146,9 @@ describe( 'Revise Tone', () => {
 
 			const response = { predictions: [ negativeModelPrediction ] };
 			cy.intercept( 'POST', '**/models/edit-check:predict*', { body: response } ).as( 'getEditCheckPrediction' );
-			const peacockParagraphLength = 109;
-			const deleteParagraph = '{backspace}'.repeat( peacockParagraphLength );
-			cy.contains( '.ve-ce-surface h2', 'Tourism and Recreation' ).next( 'p' ).then( moveVECaretToEndOf ).type( deleteParagraph + 'Kristallsee attracts approximately 25,000 visitors annually, primarily during the summer months from June to September.' );
+			const newParagraph = 'Kristallsee attracts approximately 25,000 visitors annually, primarily during the summer months from June to September.';
+			cy.contains( '.ve-ce-surface h2', 'Tourism and Recreation' ).next( 'p' ).then( ( $p ) => replaceVEParagraph( $p, newParagraph ) );
+			cy.contains( '.ve-ce-surface h2', 'Tourism and Recreation' ).next( 'p' ).should( 'have.text', newParagraph );
 
 			cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click( saveButtonClickOptions );
 			cy.get( '.ve-ui-mwSaveDialog .oo-ui-processDialog-actions-primary' ).should( 'be.visible' ).click();
@@ -131,6 +160,7 @@ describe( 'Revise Tone', () => {
 			cy.window().its( 'mw.config' ).invoke( 'get', 'wgCurRevisionId' ).then( ( taskRevisionId ) => {
 				cy.scrollTo( 'top' );
 				cy.get( '#ca-ve-edit' ).should( 'be.visible' ).click();
+				cy.get( 'html.ve-active' );
 				cy.contains( '.ve-ce-surface h2', 'Ecology' ).next( 'p' ).then( moveVECaretToEndOf ).type( ' Follow-up edit.' );
 				cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click( saveButtonClickOptions );
 				cy.get( '.ve-ui-mwSaveDialog .oo-ui-processDialog-actions-primary' ).should( 'be.visible' ).click();
@@ -213,9 +243,9 @@ describe( 'Revise Tone', () => {
 
 			const response = { predictions: [ negativeModelPrediction ] };
 			cy.intercept( 'POST', '**/models/edit-check:predict*', { body: response } ).as( 'getEditCheckPrediction' );
-			const peacockParagraphLength = 103;
-			const deleteParagraph = '{backspace}'.repeat( peacockParagraphLength );
-			cy.contains( '.ve-ce-surface h2', 'Tourism and Hiking' ).next( 'p' ).then( moveVECaretToEndOf ).type( deleteParagraph + 'Eldfjall attracts approximately 25,000 visitors annually, primarily during the summer months from June to September.' );
+			const newParagraph = 'Eldfjall attracts approximately 25,000 visitors annually, primarily during the summer months from June to September.';
+			cy.contains( '.ve-ce-surface h2', 'Tourism and Hiking' ).next( 'p' ).then( ( $p ) => replaceVEParagraph( $p, newParagraph ) );
+			cy.contains( '.ve-ce-surface h2', 'Tourism and Hiking' ).next( 'p' ).should( 'have.text', newParagraph );
 
 			cy.get( '.ve-ui-toolbar-saveButton' ).should( 'be.visible' ).click( saveButtonClickOptions );
 			cy.get( '.ve-ui-mwSaveDialog .oo-ui-processDialog-actions-primary' ).should( 'be.visible' ).click();
