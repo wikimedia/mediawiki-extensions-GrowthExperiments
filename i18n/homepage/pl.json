@@ -444,7 +444,7 @@
 	"growthexperiments-structuredtask-editmode-confirmation-dialog-action-confirm": "Przełącz bez zapisywania",
 	"growthexperiments-structuredtask-editmode-confirmation-dialog-action-cancel": "Anuluj",
 	"growthexperiments-structuredtask-summary-submit": "Zatwierdź",
-	"growthexperiments-addlink-suggestions-outdated": "Inny użytkownik edytował ten artykuł, kiedy przeglądał{{GENDER:|eś|aś|eś(-aś)}} sugestie. Twoje zmiany nie mogły zostać zapisane.",
+	"growthexperiments-addlink-suggestions-outdated": "Inny użytkownik edytował ten {{GENDER:|artykuł, kiedy przeglądałeś sugestie|artykuł, kiedy przeglądałaś sugestie|artykuł podczas przeglądania przez Ciebie sugestii}}. Twoje zmiany nie mogły zostać zapisane.",
 	"growthexperiments-addimage-inspector-title": "Dodaj ilustrację do artykułu bez zdjęć",
 	"growthexperiments-addimage-inspector-cta": "Czy dodać tę ilustrację na początek artykułu?",
 	"growthexperiments-addimage-inspector-yes-button": "Tak",
