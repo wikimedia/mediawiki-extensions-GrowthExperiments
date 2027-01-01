@@ -600,5 +600,12 @@
 	"growthexperiments-levelingup-reengage-notification-call-to-action-label": "Klaskit kemmoù aliet",
 	"growthexperiments-levelingup-keepgoing-notification-header": "$3 {{PLURAL:$3|kemm aliet}} {{GENDER:$2|hoc'h eus}} graet. Kendalc'hit evit deskiñ muioc'h a varregezhioù nevez.",
 	"growthexperiments-levelingup-keepgoing-notification-call-to-action-label": "Ober ur c'hemm aliet",
-	"echo-category-title-ge-newcomer": "Arc'hweladurioù Kreskiñ"
+	"growthexperiments-levelingup-keepgoing-exploring-notification-header": "Araokadennoù bras en {{GENDER:$2|ho}} {{PLURAL:$3| kemm|kemmoù}} ! Kendalc'hit da furchal muioc'h a alioù evit lakaat {{GENDER:$2|ho}} parregezhioù da greskiñ.",
+	"growthexperiments-levelingup-keepgoing-exploring-notification-call-to-action-label": "Klaskit ober kemmoù all",
+	"echo-category-title-ge-newcomer": "Arc'hweladurioù Kreskiñ",
+	"echo-pref-tooltip-ge-newcomer": "Kemenn din a-zivout labourioù evit implijerien nevez hag arc'hweladurioù all aozet evit o skoazellañ.",
+	"growthexperiments-homepage-community-updates-header": "Hizivadennoù ar gumuniezh",
+	"growthexperiments-homepage-communityupdates-calltoaction-button": "Gouzout hiroc'h",
+	"growthexperiments-addalink-milestone-notification-header": "$1 {{PLURAL:$1|kemm}}, gourc'hemennoù ! Ar pennadoù {{GENDER:$2|hoc'h eus}} kemmet zo bet gwelet $3 {{PLURAL:$3|gwech}} nevez zo. Kemmet eo bet ar c'hemmoù aliet.",
+	"growthexperiments-addalink-milestone-notification-call-to-action-label": "Klaskit ober kemmoù all"
 }
